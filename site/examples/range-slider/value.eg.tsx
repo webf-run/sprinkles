@@ -13,13 +13,13 @@ export default function Example() {
       <RangeSlider
         label='Cookies to buy'
         value={current()}
-        onChange={setCurrent}
-        onChangeEnd={setFinal}
+        onValueChange={setCurrent}
+        onValueChangeEnd={setFinal}
       />
       <p class='m-0 text-sm text-foreground-muted'>
-        onChange: {JSON.stringify(current())}
+        onValueChange: {JSON.stringify(current())}
         <br />
-        onChangeEnd: {JSON.stringify(final())}
+        onValueChangeEnd: {JSON.stringify(final())}
       </p>
     </div>
   );

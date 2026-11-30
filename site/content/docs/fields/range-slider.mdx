@@ -2,7 +2,7 @@
 title: RangeSlider
 description: Pick a range between two fixed bounds with two thumbs.
 sidebar:
-  order: 4.5
+  order: 6
 ---
 
 import Anatomy from '../../../playground/Anatomy.astro';
@@ -63,9 +63,10 @@ use two [NumberInputs](/fields/number-input) instead.
 
 The value is an object with `start` and `end`. Use `value` to control it, or
 `defaultValue` to set a starting range and let the slider keep it. Without
-either, the range covers the whole scale. `onChange` is called continuously
-while a thumb is dragged or moved with the keyboard, and `onChangeEnd` once the
-thumb is released, so you can search or save only when the user has settled.
+either, the range covers the whole scale. `onValueChange` is called
+continuously while a thumb is dragged or moved with the keyboard, and
+`onValueChangeEnd` once the thumb is released, so you can search or save only
+when the user has settled.
 
 <ExampleBlock code={valueCode}>
   <ValueOutput client:load />
@@ -73,9 +74,9 @@ thumb is released, so you can search or save only when the user has settled.
 
 ### Value scale
 
-Values run from 0 to 100 by default. Use `minValue`, `maxValue` and `step` to
-set the allowed values. Steps count from the minimum: with `minValue={2}` and
-`step={3}`, the allowed values are 2, 5, 8, 11 and so on. `minStepsBetweenThumbs`
+Values run from 0 to 100 by default. Use `min`, `max` and `step` to set the
+allowed values. Steps count from the minimum: with `min={2}` and `step={3}`,
+the allowed values are 2, 5, 8, 11 and so on. `minStepsBetweenThumbs`
 keeps the thumbs apart by at least that many steps. The thumbs can never cross.
 
 <ExampleBlock code={scaleCode}>
@@ -86,8 +87,8 @@ keeps the thumbs apart by at least that many steps. The thumbs can never cross.
 
 `formatOptions` takes the same options as `Intl.NumberFormat`, so the value can
 be a number, percentage, currency or unit. The same format is announced by
-screen readers. Numbers use the `en-US` locale unless you set `locale`; a fixed
-default keeps the page identical on the server and in the browser.
+screen readers. Numbers are written for `locale`, which defaults to the locale
+of Ark's `LocaleProvider` (en-US when the app sets none), like the other fields.
 
 <ExampleBlock code={formatCode}>
   <FormatOutput client:load />
@@ -97,7 +98,8 @@ default keeps the page identical on the server and in the browser.
 
 The label sits above the track by default, with the value at the far end of
 the same line. Set `labelPosition='side'` to put the label before the track and
-the value after it, for a compact row.
+the value after it, for a compact row. Without a visible label the value keeps
+its place, unless `hideValue` is set.
 
 <ExampleBlock code={labelPositionCode}>
   <LabelPositionOutput client:load />
@@ -148,8 +150,9 @@ has a hidden input, so a plain `<form>` posts both without any script.
 
 - Each thumb is a `role='slider'` with its own value: `aria-valuenow`, the
   minimum and the maximum.
-- A screen reader announces the formatted value with the thumb's name, such as
-  "Minimum $200". `thumbLabels` renames them (default: Minimum and Maximum), for
+- Each thumb is named after the label and the thumb, such as "Price range
+  Minimum", and a screen reader reads its formatted value, such as "$200".
+  `thumbLabels` renames the thumbs (default: Minimum and Maximum), for
   translation.
 - Keyboard: Tab moves to a thumb. Arrow keys change the value by one step, Page
   Up and Page Down by a larger step, and Home and End jump to the limits.
@@ -176,9 +179,9 @@ has a hidden input, so a plain `<form>` posts both without any script.
 | --------------------------------- | ------------------------------------ | ---------------- |
 | `value`                           | `{ start: number; end: number }`     |                  |
 | `defaultValue`                    | `{ start: number; end: number }`     | the whole scale  |
-| `onChange`                        | `(value) => void`; while moving      |                  |
-| `onChangeEnd`                     | `(value) => void`; after release     |                  |
-| `minValue`, `maxValue`            | `number`                             | `0`, `100`       |
+| `onValueChange`                   | `(value) => void`; while moving      |                  |
+| `onValueChangeEnd`                | `(value) => void`; after release     |                  |
+| `min`, `max`                      | `number`                             | `0`, `100`       |
 | `step`                            | `number`                             | `1`              |
 | `minStepsBetweenThumbs`           | `number`                             | `0`              |
 | `label`                           | `JSX.Element`                        |                  |
@@ -186,7 +189,7 @@ has a hidden input, so a plain `<form>` posts both without any script.
 | `errorText`                       | `JSX.Element`; shown while `invalid` |                  |
 | `labelPosition`                   | `'top' \| 'side'`                    | `'top'`          |
 | `formatOptions`                   | `Intl.NumberFormatOptions`           |                  |
-| `locale`                          | `string`                             | `'en-US'`        |
+| `locale`                          | `string`; BCP 47 tag                 | `'en-US'`        |
 | `hideValue`                       | `boolean`                            | `false`          |
 | `size`                            | `'s' \| 'm' \| 'l' \| 'xl'`          | `'m'`            |
 | `trackStyle`                      | `'thin' \| 'thick'`                  | `'thin'`         |

@@ -1,7 +1,7 @@
+import { useLocaleContext } from '@ark-ui/solid/locale';
 import { Slider as ArkSlider } from '@ark-ui/solid/slider';
 import CircleExclamationPoint from 'lucide-solid/icons/circle-exclamation-point';
 import {
-  type JSX,
   Show,
   children,
   createMemo,
@@ -18,6 +18,7 @@ import {
 } from '../core/control';
 import { ErrorText, HelperText, LabelText } from '../core/field';
 import { cn } from '../utils';
+import type { FieldOptions } from './Field';
 
 const TrackThin: Record<Size, string> = {
   s: 'h-1',
@@ -54,7 +55,7 @@ export interface RangeSliderValue {
   end: number;
 }
 
-interface Tone {
+interface SliderColours {
   /** The unfilled track. */
   track: string;
   /** The filled part of the track. */
@@ -65,12 +66,12 @@ interface Tone {
   fill: string;
 }
 
-function tone(state: {
+function sliderTone(state: {
   disabled?: boolean;
   readOnly?: boolean;
   invalid?: boolean;
   emphasized?: boolean;
-}): Tone {
+}): SliderColours {
   if (state.disabled) {
     return {
       track: 'bg-neutral-subtle',
@@ -114,35 +115,30 @@ function tone(state: {
   };
 }
 
-export interface RangeSliderProps {
+/** A range always has a value, so `required` doesn't apply. */
+export interface RangeSliderProps extends Omit<FieldOptions, 'required'> {
   size?: Size;
   /** The current range (controlled). */
   value?: RangeSliderValue;
   /** The starting range (uncontrolled). Defaults to the whole scale. */
   defaultValue?: RangeSliderValue;
   /** Called continuously while a thumb is dragged or moved with the keyboard. */
-  onChange?: (value: RangeSliderValue) => void;
+  onValueChange?: (value: RangeSliderValue) => void;
   /** Called once a drag ends, or after each keyboard step. */
-  onChangeEnd?: (value: RangeSliderValue) => void;
+  onValueChangeEnd?: (value: RangeSliderValue) => void;
   /** The lowest allowed value. Defaults to 0. */
-  minValue?: number;
+  min?: number;
   /** The highest allowed value. Defaults to 100. */
-  maxValue?: number;
-  /** The gap between allowed values, counted from `minValue`. Defaults to 1. */
+  max?: number;
+  /** The gap between allowed values, counted from `min`. Defaults to 1. */
   step?: number;
   /** The least the two thumbs must stay apart, in steps. Defaults to 0. */
   minStepsBetweenThumbs?: number;
-  /** Visible label. Every slider needs one; use `aria-label` only where a visible label truly can't fit. */
-  label?: JSX.Element;
-  /** Help shown under the slider; replaced by `errorText` while invalid. */
-  description?: JSX.Element;
-  /** Shown under the slider while `invalid`. */
-  errorText?: JSX.Element;
   /** Put the label above the track (default) or beside it. */
   labelPosition?: 'top' | 'side';
   /** How the value is shown, e.g. `{ style: 'currency', currency: 'USD' }`. */
   formatOptions?: Intl.NumberFormatOptions;
-  /** The language numbers are written in. Defaults to `en-US`, so the page renders the same on the server and in the browser. */
+  /** BCP 47 locale the value is written in. Defaults to Ark's locale (en-US). */
   locale?: string;
   /** Hide the value next to the label. */
   hideValue?: boolean;
@@ -150,9 +146,6 @@ export interface RangeSliderProps {
   thumbStyle?: 'default' | 'precise';
   /** Fill the range with the accent colour instead of neutral. */
   emphasized?: boolean;
-  disabled?: boolean;
-  readOnly?: boolean;
-  invalid?: boolean;
   /** Submitted with a plain form: the lower value. */
   startName?: string;
   /** Submitted with a plain form: the upper value. */
@@ -161,14 +154,13 @@ export interface RangeSliderProps {
   thumbLabels?: [string, string];
   /** Required when there is no visible `label`. */
   'aria-label'?: string;
-  id?: string;
   class?: string;
 }
 
 /**
- * Picks a range between two fixed bounds with two thumbs: a price range, dates
- * on a timeline. For a single value, use a plain slider; when the bounds are
- * open ended, use two NumberInputs.
+ * Picks a range between two fixed bounds with two thumbs: a price range, a
+ * time window. When the bounds are open ended or the numbers must be exact,
+ * use two NumberInputs.
  */
 export function RangeSlider(props: RangeSliderProps) {
   // JSX passed in these props is read once: reading it twice would create it
@@ -177,14 +169,20 @@ export function RangeSlider(props: RangeSliderProps) {
   const description = children(() => props.description);
   const errorText = children(() => props.errorText);
   const helpId = createUniqueId();
+  // Ark makes its own id only when `id` is missing, and an `undefined` id
+  // counts as present: every slider would share `slider:undefined`.
+  const sliderId = createUniqueId();
+  const baseId = () => props.id ?? sliderId;
+  const labelId = () => `${baseId()}-label`;
+  const thumbId = (index: number) => `${baseId()}-thumb-${index}`;
   const showDescription = () => Boolean(description()) && !props.invalid;
   const showError = () => Boolean(errorText()) && Boolean(props.invalid);
   const describedBy = () =>
     showDescription() || showError() ? helpId : undefined;
 
   const size = () => props.size ?? 'm';
-  const min = () => props.minValue ?? 0;
-  const max = () => props.maxValue ?? 100;
+  const min = () => props.min ?? 0;
+  const max = () => props.max ?? 100;
   const thumbLabels = () => props.thumbLabels ?? ['Minimum', 'Maximum'];
 
   const [inner, setInner] = createSignal<RangeSliderValue>(
@@ -192,9 +190,10 @@ export function RangeSlider(props: RangeSliderProps) {
   );
   const current = () => props.value ?? inner();
 
+  const arkLocale = useLocaleContext();
   const format = createMemo(() => {
     const formatter = new Intl.NumberFormat(
-      props.locale ?? 'en-US',
+      props.locale ?? arkLocale().locale,
       props.formatOptions
     );
     return (n: number) => formatter.format(n);
@@ -203,7 +202,7 @@ export function RangeSlider(props: RangeSliderProps) {
     `${format()(current().start)}–${format()(current().end)}`;
 
   const colours = () =>
-    tone({
+    sliderTone({
       disabled: props.disabled,
       readOnly: props.readOnly,
       invalid: props.invalid,
@@ -211,19 +210,26 @@ export function RangeSlider(props: RangeSliderProps) {
     });
   const precise = () => props.thumbStyle === 'precise';
   const side = () => props.labelPosition === 'side';
+  const showValue = () => !props.hideValue;
 
   const toValue = (v: number[]): RangeSliderValue => ({
     start: v[0] ?? min(),
     end: v[1] ?? max(),
   });
-  const ariaLabel = (index: 0 | 1) =>
-    props['aria-label']
+
+  // Each thumb is named "<label> <thumb>": "Price range Minimum". It points at
+  // the label and at itself, and its own part comes from its `aria-label`.
+  const thumbAriaLabel = (index: 0 | 1) =>
+    !label() && props['aria-label']
       ? `${props['aria-label']} ${thumbLabels()[index]}`
       : thumbLabels()[index];
+  const thumbLabelledBy = (index: 0 | 1) =>
+    label() ? `${labelId()} ${thumbId(index)}` : thumbId(index);
 
   return (
     <ArkSlider.Root
-      id={props.id}
+      id={baseId()}
+      ids={{ label: labelId(), thumb: thumbId }}
       min={min()}
       max={max()}
       step={props.step ?? 1}
@@ -237,35 +243,36 @@ export function RangeSlider(props: RangeSliderProps) {
       disabled={props.disabled}
       readOnly={props.readOnly}
       invalid={props.invalid}
-      aria-label={[ariaLabel(0), ariaLabel(1)]}
-      getAriaValueText={({ value, index }) =>
-        `${thumbLabels()[index === 0 ? 0 : 1]} ${format()(value)}`
-      }
+      aria-label={[thumbAriaLabel(0), thumbAriaLabel(1)]}
+      aria-labelledby={[thumbLabelledBy(0), thumbLabelledBy(1)]}
+      getAriaValueText={({ value }) => format()(value)}
       onValueChange={(details) => {
         const next = toValue(details.value);
         setInner(next);
-        props.onChange?.(next);
+        props.onValueChange?.(next);
       }}
       onValueChangeEnd={(details) => {
-        props.onChangeEnd?.(toValue(details.value));
+        props.onValueChangeEnd?.(toValue(details.value));
       }}
-      class={cn('grid w-full gap-1', props.class)}
+      class={cn('flex w-full flex-col gap-1', props.class)}
     >
-      <div class={side() ? 'flex items-center gap-3' : 'grid gap-1'}>
-        <Show when={label()}>
+      <div class={side() ? 'flex items-center gap-3' : 'flex flex-col gap-1'}>
+        <Show when={label() || (showValue() && !side())}>
           <div
             class={cn(
               'flex items-baseline justify-between gap-2',
               side() && 'shrink-0 justify-start'
             )}
           >
-            <ArkSlider.Label class={cn(LabelText, ControlText[size()])}>
-              {label()}
-            </ArkSlider.Label>
-            <Show when={!props.hideValue && !side()}>
+            <Show when={label()}>
+              <ArkSlider.Label class={cn(LabelText, ControlText[size()])}>
+                {label()}
+              </ArkSlider.Label>
+            </Show>
+            <Show when={showValue() && !side()}>
               <ArkSlider.ValueText
                 class={cn(
-                  'tabular-nums text-foreground-muted data-disabled:text-foreground-subtle',
+                  'ml-auto tabular-nums text-foreground-muted data-disabled:text-foreground-subtle',
                   ControlText[size()]
                 )}
               >
@@ -304,7 +311,9 @@ export function RangeSlider(props: RangeSliderProps) {
                   : ['bg-surface', ThumbDefault[size()], colours().border],
                 props.disabled
                   ? 'cursor-not-allowed'
-                  : 'cursor-grab data-dragging:cursor-grabbing',
+                  : props.readOnly
+                    ? 'cursor-default'
+                    : 'cursor-grab data-dragging:cursor-grabbing',
                 FocusRing,
                 Transition
               )}
@@ -316,7 +325,7 @@ export function RangeSlider(props: RangeSliderProps) {
           ))}
         </ArkSlider.Control>
 
-        <Show when={!props.hideValue && label() && side()}>
+        <Show when={showValue() && side()}>
           <ArkSlider.ValueText
             class={cn(
               'shrink-0 tabular-nums text-foreground-muted data-disabled:text-foreground-subtle',
@@ -328,12 +337,12 @@ export function RangeSlider(props: RangeSliderProps) {
         </Show>
       </div>
       <Show when={showDescription()}>
-        <p id={helpId} class={HelperText}>
+        <p id={helpId} class={cn('m-0', HelperText)}>
           {description()}
         </p>
       </Show>
       <Show when={showError()}>
-        <p id={helpId} aria-live='polite' class={ErrorText}>
+        <p id={helpId} aria-live='polite' class={cn('m-0', ErrorText)}>
           {/* A line-high box, so the icon stays on the first line when the text wraps. */}
           <span aria-hidden='true' class='flex h-4 shrink-0 items-center'>
             <CircleExclamationPoint class='size-3' />

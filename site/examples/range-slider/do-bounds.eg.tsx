@@ -5,7 +5,7 @@ export default function Example() {
     <RangeSlider
       class='max-w-xs'
       label='Price'
-      maxValue={500}
+      max={500}
       step={10}
       defaultValue={{ start: 100, end: 300 }}
       formatOptions={{
