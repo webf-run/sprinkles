@@ -74,12 +74,13 @@ export type {
 } from './components/Tabs';
 export type { ToggleProps } from './components/Toggle';
 
-// Fields (TextArea, NumberInput, Select, Combobox, Checkbox, Switch, DatePicker, TimeField, FileUpload).
+// Fields (TextArea, NumberInput, RangeSlider, Select, Combobox, Checkbox, Switch, DatePicker, TimeField, FileUpload).
 export { Checkbox } from './components/Checkbox';
 export { Combobox } from './components/Combobox';
 export { DatePicker } from './components/DatePicker';
 export { FileUpload } from './components/FileUpload';
 export { NumberInput } from './components/NumberInput';
+export { RangeSlider } from './components/RangeSlider';
 export { Select } from './components/Select';
 export { Switch } from './components/Switch';
 export { TextArea } from './components/TextArea';
@@ -89,6 +90,10 @@ export type { ComboboxProps } from './components/Combobox';
 export type { DatePickerProps } from './components/DatePicker';
 export type { FileUploadProps } from './components/FileUpload';
 export type { NumberInputProps } from './components/NumberInput';
+export type {
+  RangeSliderProps,
+  RangeSliderValue,
+} from './components/RangeSlider';
 export type {
   MultipleSelectProps,
   SelectItem,
