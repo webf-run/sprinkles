@@ -33,7 +33,7 @@ export default function Example() {
       note='Flexible learning · Need help choosing? Call +91 98765 43210'
       bottomContent={
         <ul class='m-0 grid list-none gap-3 p-0 @xl:grid-cols-2 @5xl:grid-cols-4'>
-          <li class='flex items-center gap-3 rounded-2xl bg-highlight p-3 text-highlight-foreground shadow-elevated'>
+          <li class='flex items-center gap-3 rounded-2xl bg-highlight p-3 text-highlight-foreground shadow-raised'>
             <span class='grid size-10 shrink-0 place-items-center rounded-xl bg-highlight-foreground/10'>
               <Tag class='size-5' aria-hidden='true' />
             </span>
@@ -44,7 +44,7 @@ export default function Example() {
           </li>
           <For each={highlights}>
             {(item) => (
-              <li class='flex items-center gap-3 rounded-2xl border border-border-muted bg-surface/95 p-3 shadow-elevated backdrop-blur-md'>
+              <li class='flex items-center gap-3 rounded-2xl border border-border-muted bg-surface/95 p-3 shadow-raised backdrop-blur-md'>
                 <span class='grid size-10 shrink-0 place-items-center rounded-xl bg-informative-subtle text-informative-subtle-foreground'>
                   <item.icon class='size-5' aria-hidden='true' />
                 </span>

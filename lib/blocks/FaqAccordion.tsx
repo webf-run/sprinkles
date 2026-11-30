@@ -38,7 +38,7 @@ export function FaqAccordion(props: FaqAccordionProps) {
         {(item) => (
           <details
             {...group()}
-            class='group rounded-lg border border-border-subtle bg-surface'
+            class='group rounded-lg border border-border-subtle bg-surface-raised shadow-raised'
           >
             <summary
               class={cn(

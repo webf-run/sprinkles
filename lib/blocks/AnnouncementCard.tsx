@@ -1,6 +1,7 @@
 import ArrowRight from 'lucide-solid/icons/arrow-right';
+import { Show } from 'solid-js';
 
-import { Badge } from '../components/Badge';
+import { Badge, type BadgeVariant } from '../components/Badge';
 import { Button } from '../components/Button';
 import type { IconComponent } from '../types';
 import { cn } from '../utils';
@@ -12,8 +13,13 @@ export interface AnnouncementCardProps {
   eyebrow: string;
   /** Fainter second line under the eyebrow. */
   caption: string;
-  /** Label above the title. */
-  tag: string;
+  /** A short label above the title, such as a category. Leave it out for none. */
+  tag?: string;
+  /**
+   * Shows the tag in a colour, for a real status (`positive` for "Open").
+   * Without it the tag is a quiet, grey label.
+   */
+  tagVariant?: BadgeVariant;
   title: string;
   subtitle: string;
   description: string;
@@ -29,7 +35,7 @@ export function AnnouncementCard(props: AnnouncementCardProps) {
   return (
     <article
       class={cn(
-        'flex flex-col items-start justify-center gap-4 rounded-2xl border border-accent bg-surface p-8 xl:py-10',
+        'flex flex-col items-start justify-center gap-4 rounded-2xl border border-accent bg-surface-raised p-8 shadow-raised xl:py-10',
         props.class
       )}
     >
@@ -42,9 +48,15 @@ export function AnnouncementCard(props: AnnouncementCardProps) {
         </div>
       </div>
 
-      <Badge variant='accent' fillStyle='outline' size='l'>
-        {props.tag}
-      </Badge>
+      <Show when={props.tag}>
+        <Badge
+          variant={props.tagVariant}
+          fillStyle={props.tagVariant ? 'outline' : 'quiet'}
+          size='l'
+        >
+          {props.tag}
+        </Badge>
+      </Show>
 
       <h3 class='m-0 flex flex-col gap-1 font-heading text-accent'>
         <span class='text-3xl leading-110 font-bold xl:leading-126'>

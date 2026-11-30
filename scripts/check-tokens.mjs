@@ -6,18 +6,22 @@
  *   3. no palette primitive that shadows one of Tailwind's own colours
  *      (`red-600` would silently restyle an app's `bg-red-600`);
  *   4. WCAG 2.2 AA contrast for every text/background pair the roles define
- *      (4.5:1), and 3:1 for control borders and the focus ring, in the light
+ *      (4.5:1), and 3:1 for control borders and the focus rings, in the light
  *      AND the dark scheme: a `light-dark(a, b)` value is checked as `a`,
- *      then as `b`.
+ *      then as `b`. White text over a photo is checked on the scrim at 56%
+ *      over a white photo, the least the blocks lay over one.
  *
  * Usage:
  *   node scripts/check-tokens.mjs [lib/theme.css] [--theme site/style/themes/x.css …]
  *
  * Each `--theme` file holds a site's overrides (any selector); its values are
  * laid over the base tokens and every contrast pair is checked again, so a
- * second site's theme can't ship an unreadable pairing either.
+ * site's theme can't ship an unreadable pairing either. The generator meets
+ * these by construction; this checks what it wrote, and any hand-made theme.
  */
 import { readFileSync } from 'node:fs';
+
+import { contrast, isHex, over } from '../theme/colour.js';
 
 const args = process.argv.slice(2);
 const themes = [];
@@ -37,7 +41,7 @@ if (files.length === 0) files.push('lib/theme.css');
 const FORBIDDEN =
   /(?<![a-z])(card|badge|tile|banner|button|btn|doc|document|cta|hero|footer|header|navbar|nav|stat|institution|announcement|profile|tab|step|modal|dialog|brand|ink)(?![a-z])/;
 const CATEGORY =
-  /^--(color|text|leading|tracking|radius|shadow|container|font|background-image|ease|animate)-/;
+  /^--(color|text|leading|tracking|radius|shadow|container|font|background-image|ease|animate|spacing)-/;
 const TAILWIND_HUES =
   /^--color-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-(50|100|200|300|400|500|600|700|800|900|950)$/;
 
@@ -138,24 +142,6 @@ function resolve(tokens, name, scheme, trail = []) {
   return ref ? resolve(tokens, ref[1], scheme, [...trail, name]) : value;
 }
 
-function rgb(hex) {
-  let h = hex.replace('#', '');
-  if (h.length === 3) h = [...h].map((c) => c + c).join('');
-  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-}
-
-function luminance(hex) {
-  const [r, g, b] = rgb(hex).map((c) =>
-    c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
-  );
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function ratio(a, b) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
 const ROLES = [
   'accent',
   'neutral',
@@ -163,10 +149,15 @@ const ROLES = [
   'positive',
   'notice',
   'negative',
-  'highlight',
 ];
 const CATEGORICAL = ['seafoam', 'indigo', 'purple', 'fuchsia', 'yellow'];
-const SURFACES = ['surface', 'surface-muted', 'surface-tint', 'surface-soft'];
+/** Every surface text sits on in a page: the page, quiet fills, cards. */
+const SURFACES = [
+  'surface',
+  'surface-muted',
+  'surface-quiet',
+  'surface-raised',
+];
 const TEXT = [
   'foreground-strongest',
   'foreground-strong',
@@ -174,6 +165,8 @@ const TEXT = [
   'foreground-muted',
   'foreground-subtle',
 ];
+/** The bands: the same in both schemes, and dark enough for white text. */
+const BANDS = ['surface-inverse', 'surface-accent'];
 
 /** [foreground, background, minimum ratio] */
 function pairs() {
@@ -183,36 +176,41 @@ function pairs() {
     for (const fill of [role, `${role}-hover`, `${role}-down`])
       list.push([`${role}-foreground`, fill, 4.5]);
     list.push([`${role}-subtle-foreground`, `${role}-subtle`, 4.5]);
-    // A role's own colour is also text on a surface, except highlight, which
-    // is only ever text on the inverse surface.
-    list.push(
-      role === 'highlight'
-        ? [role, 'surface-inverse', 4.5]
-        : [role, 'surface', 4.5]
-    );
+    // A role's colour is also text on every surface, and so is its quiet
+    // text colour (Timeline labels, outline badges).
+    for (const surface of SURFACES) {
+      list.push([role, surface, 4.5]);
+      list.push([`${role}-subtle-foreground`, surface, 4.5]);
+    }
   }
+
+  // The highlight is a fill with its own text, and text on the inverse band.
+  for (const fill of ['highlight', 'highlight-hover', 'highlight-down'])
+    list.push(['highlight-foreground', fill, 4.5]);
+  list.push(['highlight-subtle-foreground', 'highlight-subtle', 4.5]);
+  list.push(['highlight', 'surface-inverse', 4.5]);
 
   for (const colour of CATEGORICAL) {
     list.push([`${colour}-foreground`, colour, 4.5]);
     list.push([`${colour}-subtle-foreground`, `${colour}-subtle`, 4.5]);
+    for (const surface of SURFACES)
+      list.push([`${colour}-subtle-foreground`, surface, 4.5]);
   }
 
-  for (const text of TEXT)
+  for (const text of TEXT) {
     for (const surface of SURFACES) list.push([text, surface, 4.5]);
+    list.push([text, 'neutral-subtle', 4.5]);
+  }
 
-  // Role colours as text on the page background, and text on tinted chips.
-  for (const role of ROLES)
-    if (role !== 'highlight') list.push([role, 'surface-muted', 4.5]);
-  list.push(['foreground', 'surface-emphasis', 4.5]);
+  for (const band of BANDS) {
+    list.push(['foreground-inverse', band, 4.5]);
+    list.push(['focus-ring-inverse', band, 3]);
+  }
 
-  // Tone colours as text on the page: Timeline labels and outline badges.
-  for (const tone of [...ROLES, ...CATEGORICAL])
-    for (const surface of ['surface', 'surface-muted'])
-      list.push([`${tone}-subtle-foreground`, surface, 4.5]);
-
-  list.push(['foreground-inverse', 'surface-inverse', 4.5]);
-  list.push(['border-strong', 'surface', 3]);
-  list.push(['focus-ring', 'surface', 3]);
+  for (const surface of SURFACES) {
+    list.push(['border-strong', surface, 3]);
+    list.push(['focus-ring', surface, 3]);
+  }
 
   return list;
 }
@@ -238,22 +236,33 @@ function checkScheme(label, tokens, scheme) {
       continue;
     }
 
-    if (
-      !/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(a) ||
-      !/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(b)
-    ) {
+    if (!isHex(a) || !isHex(b)) {
       fail(
         `${label}: can't check ${fg} on ${bg} (${a} / ${b}); use hex colours`
       );
       continue;
     }
 
-    const contrast = ratio(a, b);
+    const ratio = contrast(a, b);
     checked += 1;
 
-    if (contrast < min)
+    if (ratio < min)
       fail(
-        `${label}: ${fg} on ${bg} is ${contrast.toFixed(2)}:1, needs ${min}:1 (${a} on ${b})`
+        `${label}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${min}:1 (${a} on ${b})`
+      );
+  }
+
+  // White text over a photo: the scrim at 56% over a white photo.
+  const scrim = resolve(tokens, '--color-scrim', scheme);
+  const text = resolve(tokens, '--color-foreground-inverse', scheme);
+  if (!scrim || !text) fail(`${label}: --color-scrim is missing`);
+  else {
+    const photo = over(scrim, '#ffffff', 0.56);
+    const ratio = contrast(text, photo);
+    checked += 1;
+    if (ratio < 4.5)
+      fail(
+        `${label}: foreground-inverse on the scrim over a white photo is ${ratio.toFixed(2)}:1, needs 4.5:1 (${scrim} at 56%)`
       );
   }
 

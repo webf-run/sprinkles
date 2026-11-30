@@ -26,7 +26,7 @@ export default function Example() {
       secondaryAction={{ label: 'See today’s bakes', href: '#today' }}
       note='Order by 6 pm for tomorrow · Collect from 7 am'
       mediaContent={
-        <div class='box-border w-full max-w-xs rounded-2xl border border-border-muted bg-surface/90 p-5 shadow-elevated'>
+        <div class='box-border w-full max-w-xs rounded-2xl border border-border-muted bg-surface/90 p-5 shadow-raised'>
           <p class='m-0 text-xs font-semibold tracking-wide-130 text-foreground-muted uppercase'>
             Out of the oven today
           </p>

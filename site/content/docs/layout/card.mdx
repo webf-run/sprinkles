@@ -14,8 +14,6 @@ import DoFlat from '../../../examples/card/do-flat.eg.tsx';
 import DoLink from '../../../examples/card/do-link.eg.tsx';
 import DontLink from '../../../examples/card/dont-link.eg.tsx';
 import DontNested from '../../../examples/card/dont-nested.eg.tsx';
-import ElevatedOutput from '../../../examples/card/elevated.eg.tsx';
-import elevatedCode from '../../../examples/card/elevated.eg.tsx?raw';
 import HeaderActionsOutput from '../../../examples/card/header-actions.eg.tsx';
 import headerActionsCode from '../../../examples/card/header-actions.eg.tsx?raw';
 import LinkOutput from '../../../examples/card/link.eg.tsx';
@@ -77,19 +75,15 @@ in a row. Pass `class='justify-end'` to push footer buttons to the end.
   <HeaderActionsOutput />
 </ExampleBlock>
 
-## Elevated
+## Flat or raised
 
-`elevated` lifts the card off the page with the `elevated` shadow. Keep it
-for the one card that should stand out; flat cards are the default.
-
-<ExampleBlock code={elevatedCode}>
-  <ElevatedOutput />
-</ExampleBlock>
+Cards are flat: a border sets them off the page. A site whose theme sets
+`"cards": "raised"` gives every card a soft shadow instead, so there's no
+prop for it. See [Make a theme](/advanced/make-a-theme).
 
 ## As a link
 
-With `href`, the whole card is one link: its edge darkens and it lifts on
-hover, and it shows the focus ring on keyboard focus. The link's name is the
+With `href`, the whole card is one link: its edge darkens on hover, and it shows the focus ring on keyboard focus. The link's name is the
 card's text, so keep it short, or give the card an `aria-label`.
 
 <ExampleBlock code={linkCode}>
@@ -141,7 +135,6 @@ have no interactive states.
 | Prop                    | Type                                                 | Default |
 | ----------------------- | ---------------------------------------------------- | ------- |
 | `as`                    | `'div' \| 'article' \| 'section' \| 'li'` (unlinked) | `'div'` |
-| `elevated`              | `boolean`                                            | `false` |
 | `href`, `target`, `rel` | `string`; `href` makes the card one link             |         |
 | `aria-label`            | `string`; names a linked card                        |         |
 

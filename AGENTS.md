@@ -12,6 +12,16 @@ Spectrum 2; the token rules are in `doc/design-tokens.md`.
   - `blocks/` — marketing sections and cards for websites.
   - `icons/` — brand marks only. Every other icon comes from `lucide-solid`,
     imported one by one (`lucide-solid/icons/arrow-right`).
+- `eslint/` — the `design-scale` lint rule, shipped as
+  `@webf/sprinkles/eslint` so sites stay on the scale too. It lives outside
+  `lib/` because Tailwind scans `lib/`, and the rule's example class names
+  would become utilities. `pnpm test` runs its fixtures.
+- `theme/` — the theme generator (`generate.js`), the `sprinkles theme` CLI
+  (`cli.js`), Spectrum 2's palette data (`spectrum.json`) and the default
+  theme's inputs (`default.json`). Ships; outside `lib/` for the same reason
+  as `eslint/`. See `doc/themes.md`.
+- `scripts/` — `sync-spectrum.mjs`, `build-tokens.mjs` and
+  `check-tokens.mjs`. Nothing in here ships.
 - `site/` — the docs site. Nothing in here ships.
 
 The site imports from `lib/`; nothing in `lib/` refers to `site/`.
@@ -58,6 +68,18 @@ site/style/
 Add new tokens here. Don't create another token file. Components use
 semantic and categorical tokens only, never palette primitives, and stay on
 the scale: `pnpm lint` and `pnpm check:tokens` enforce both.
+
+Colour tokens, fonts, section spacing and the card shadow are **generated**:
+they sit between the `generated` markers and come from `theme/default.json`
+through `theme/generate.js`. Never edit that region; change the inputs or the
+generator and run the scripts:
+
+| Script               | Does                                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `pnpm tokens`        | Writes the generated regions and `site/style/themes/<name>.css` from `<name>.json`            |
+| `pnpm sync:spectrum` | Reads the pinned `@adobe/spectrum-tokens` into `theme/spectrum.json`; run `pnpm tokens` after |
+| `pnpm check:tokens`  | Fails on stale generated files, then checks names and contrast for every theme                |
+| `pnpm test`          | The generator's and the lint rule's tests                                                     |
 
 ### `lib/style.css`: precompiled stylesheet
 
@@ -111,6 +133,6 @@ props.label)`.
 - Overlays animate with the `animate-*-in/-out` keyframe tokens under
   `motion-safe:`; Ark waits for an animation, not a transition, before it
   unmounts closing content.
-- `pnpm lint`, `pnpm check:tokens`, `pnpm exec astro check` and Prettier must
+- `pnpm lint`, `pnpm test`, `pnpm check:tokens`, `pnpm exec astro check` and Prettier must
   pass; every component has a docs page (anatomy, options, states,
   accessibility, do and don't, props).

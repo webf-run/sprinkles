@@ -29,7 +29,7 @@ export default function Example() {
       primaryAction={{ label: 'Support the work', href: '#donate' }}
       secondaryAction={{ label: 'See our impact', href: '#impact' }}
     >
-      <Card elevated>
+      <Card>
         <CardBody>
           <ul class='m-0 grid list-none grid-cols-2 gap-4 p-0 @4xl:grid-flow-col @4xl:auto-cols-fr @4xl:grid-cols-none'>
             <For each={stats}>

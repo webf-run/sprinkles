@@ -29,7 +29,7 @@ export default function Example() {
         <ul class='m-0 grid list-none gap-3 p-0 @xl:grid-cols-3'>
           <For each={perks}>
             {(perk) => (
-              <li class='flex items-center gap-3 rounded-2xl border border-highlight/50 bg-surface/90 p-4 shadow-elevated backdrop-blur-md'>
+              <li class='flex items-center gap-3 rounded-2xl border border-highlight/50 bg-surface/90 p-4 shadow-raised backdrop-blur-md'>
                 <span class='grid size-10 shrink-0 place-items-center rounded-xl bg-highlight text-highlight-foreground'>
                   <perk.icon class='size-5' aria-hidden='true' />
                 </span>

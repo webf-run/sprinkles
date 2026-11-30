@@ -226,13 +226,13 @@ const Title =
   'm-0 font-heading text-lg leading-snug font-semibold text-balance @2xl:text-xl';
 
 /**
- * Text over a photo sits on at least 56% black, so white text keeps 4.5:1
- * even on a white photo. The scrim grows with the caption and fades out
+ * Text over a photo sits on at least 56% of the scrim (near black), so white
+ * text keeps 4.5:1 even on a white photo; `pnpm check:tokens` checks it. The scrim grows with the caption and fades out
  * above it.
  */
 const Scrim = cn(
-  'bg-linear-to-t from-black/72 to-black/56',
-  'before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-12 before:bg-linear-to-t before:from-black/56 before:to-transparent'
+  'bg-linear-to-t from-scrim/72 to-scrim/56',
+  'before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-12 before:bg-linear-to-t before:from-scrim/56 before:to-transparent'
 );
 
 interface CardTileProps {
@@ -409,7 +409,7 @@ function PhotoTile(props: PhotoTileProps) {
   return (
     <figure
       class={cn(
-        'relative isolate m-0 min-h-0 scheme-light overflow-hidden rounded-2xl bg-black',
+        'on-inverse relative isolate m-0 min-h-0 scheme-light overflow-hidden rounded-2xl bg-scrim',
         place(props.slot, props.mirror)
       )}
     >
@@ -444,7 +444,7 @@ function PhotoTile(props: PhotoTileProps) {
           aria-label={`Save ${props.image.title ?? props.image.alt}`}
           onClick={toggle}
           class={cn(
-            'absolute top-3 right-3 z-20 m-0 box-border inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-0 bg-black/56 p-0 text-white backdrop-blur-sm hover:bg-black/72 active:bg-black/80 @2xl:top-4 @2xl:right-4',
+            'absolute top-3 right-3 z-20 m-0 box-border inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-0 bg-scrim/56 p-0 text-white backdrop-blur-sm hover:bg-scrim/72 active:bg-scrim/80 @2xl:top-4 @2xl:right-4',
             FocusRing,
             Transition
           )}

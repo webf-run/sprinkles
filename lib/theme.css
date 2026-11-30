@@ -2,24 +2,31 @@
  * Sprinkles design tokens, written as Tailwind v4 source.
  * Published as-is as `dist/theme.css`: a Tailwind app imports it and
  * compiles Sprinkles' classes itself. This is the single source of design
- * tokens for Sprinkles AND every app that uses it.
+ * tokens for Sprinkles AND every app that uses it. Rules:
+ * doc/design-tokens.md. Themes: doc/themes.md.
  *
- * The design follows Adobe Spectrum 2's principles (not its look): a small
- * set of tokens, semantic names, one size scale, every state designed, and
- * accessibility built in. Full rules: doc/design-tokens.md.
+ * THREE LAYERS
+ *  - Foundation, the same on every site: the status roles and categorical
+ *    colours (Spectrum 2), the type and spacing scales, motion, and the
+ *    overlay shadow.
+ *  - App tokens, for lib/components: the `accent` and `neutral` roles, the
+ *    surfaces, text, borders and focus ring (Spectrum 2).
+ *  - Website tokens, for lib/blocks: the quiet, raised, inverse and accent
+ *    bands, the photo scrim, the highlight (the spark), fonts, the fluid
+ *    type scale, section spacing and the card shadow.
  *
- * TIERS
- *  1. Palette primitives, `--color-<hue>-<shade>`. Only tokens reference
- *     them; components never do.
- *  2. Semantic roles (`accent`, `neutral`, `informative`, `positive`,
- *     `notice`, `negative`, `highlight`), surfaces, foregrounds and borders.
- *  3. Categorical colours, for labels that carry no meaning.
+ * GENERATED
+ *  The colours, fonts, section spacing and card shadow between the
+ *  `generated` markers come from `pnpm tokens`: Spectrum 2's palette
+ *  (theme/spectrum.json, from `pnpm sync:spectrum`) and the default theme's
+ *  inputs (theme/default.json). Don't edit them by hand.
  *
  * THEMING
- *  `@theme` output is emitted in a cascade layer, so an app's own unlayered
- *  `:root { --color-accent: …; }` always wins. A site re-skins everything by
- *  overriding the values of semantic tokens, never by adding new names.
- *  The same overrides on any element re-skin just that subtree.
+ *  A site writes its brand decisions in a theme file and runs
+ *  `sprinkles theme theme.json > theme.css`: a plain `:root { … }` that
+ *  overrides these values. `@theme` output sits in a cascade layer, so the
+ *  site's unlayered rule always wins. Components use semantic tokens only,
+ *  so a theme re-skins all of them.
  *
  * LIGHT AND DARK
  *  Every colour token is `light-dark(<light>, <dark>)`, so it follows the
@@ -27,9 +34,10 @@
  *  app opts in to dark with `color-scheme` on <html> (Tailwind:
  *  `scheme-light-dark` to follow the system, `scheme-dark` to force it), or
  *  on any element for a dark subtree. Components need no `dark:` variants.
+ *  Bands (inverse, accent, scrim) and the highlight look the same in both.
  *
- * Every text/background pair in tiers 2 and 3 is checked for WCAG 2.2 AA
- * contrast by `pnpm check:tokens` (scripts/check-tokens.mjs).
+ * Every text/background pair is checked for WCAG 2.2 AA contrast by
+ * `pnpm check:tokens` (scripts/check-tokens.mjs).
  */
 
 /* Resolves to `lib/` here and to `dist/` once published, so Tailwind finds
@@ -61,327 +69,471 @@
   transform-origin: var(--transform-origin);
 }
 
+/* A card's shadow: none when the theme's cards are flat, a lift when they
+   are raised. Tailwind writes a shadow token's value into its class, so
+   this reads the variable instead, letting a theme switch it. */
+@utility shadow-raised {
+  box-shadow: var(--shadow-raised);
+}
+
+/* Anything on a dark band or a photo takes the pale focus ring, so keyboard
+   focus stays visible on it. The inverse and accent bands do it themselves
+   (below); add `on-inverse` to anything else dark, such as a photo. */
+@utility on-inverse {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+}
+
+@layer base {
+  .bg-surface-inverse,
+  .bg-surface-accent {
+    --color-focus-ring: var(--color-focus-ring-inverse);
+  }
+}
+
+/* Tokens outside `@theme`: Tailwind writes a shadow token's value into its
+   class, so a card's shadow is a plain variable that `shadow-raised` reads
+   (above), and a theme switches it at run time. */
+@layer theme {
+  :root,
+  :host {
+    /* generated-root:start: `pnpm tokens` writes this from theme/default.json; don't edit it */
+    --shadow-raised: 0 0 #0000;
+    /* generated-root:end */
+  }
+}
+
+/* The viewport's height less N grid steps, e.g. `max-h-dvh-15` for a menu
+   that opens under a 15-step (3.75rem) bar. */
+@utility max-h-dvh-* {
+  max-height: calc(100dvh - var(--spacing) * --value(integer));
+}
+
+/* A share of the small viewport's height, e.g. `min-h-svh-70` for a hero
+   70% of the screen tall. */
+@utility min-h-svh-* {
+  min-height: calc(1svh * --value(integer));
+}
+
 /* `static`: always emit every variable, so components and apps can also read
    them through `var(--color-accent)`. */
 @theme static {
-  /* ------------------------------------------------------------------ */
-  /* 1. Palette primitives: hue + shade. The shade is 1000 − 10 × L*     */
-  /*    (CIELAB lightness): 0 is white, 1000 is black.                   */
-  /* ------------------------------------------------------------------ */
+  /* generated:start: `pnpm tokens` writes this from theme/default.json; don't edit it */
+  /* Palette primitives: the Spectrum 2 swatches the tokens use
+     (@adobe/spectrum-tokens 15.9.1). Only tokens refer to them. */
+  --color-blue-56: #e5f0fe; /* blue-200 */
+  --color-blue-231: #98c0fc; /* blue-1200 dark */
+  --color-blue-255: #8eb9fc; /* blue-500 */
+  --color-blue-308: #7ca9fc; /* blue-1100 dark */
+  --color-blue-369: #6995fe; /* blue-1000 dark */
+  --color-blue-466: #4b75ff; /* blue-800 */
+  --color-blue-502: #4069fd; /* blue-800 dark */
+  --color-blue-593: #274dea; /* blue-1000 */
+  --color-blue-656: #1d3ecf; /* blue-1100 */
+  --color-blue-720: #1532ad; /* blue-1200 */
+  --color-blue-823: #0c2175; /* blue-300 dark */
 
-  --color-blue-45: #edf2fc;
-  --color-blue-80: #dbeafe;
-  --color-blue-201: #adc6ff;
-  --color-blue-226: #a2bfff;
-  --color-blue-295: #86abff;
-  --color-blue-361: #7099f2;
-  --color-blue-610: #1d4ed8;
-  --color-blue-681: #1e40af;
-  --color-blue-729: #1e3a8a;
-  --color-blue-839: #1c2744;
-  --color-blue-896: #0a1a40;
+  --color-fuchsia-55: #fde9ff; /* fuchsia-200 */
+  --color-fuchsia-369: #e85bfd; /* fuchsia-1000 dark */
+  --color-fuchsia-504: #ba3cce; /* fuchsia-800 dark */
+  --color-fuchsia-518: #b539c8; /* fuchsia-900 */
+  --color-fuchsia-593: #9c28af; /* fuchsia-1000 */
+  --color-fuchsia-821: #4f005f; /* fuchsia-300 dark */
 
-  --color-fuchsia-60: #fae8ff;
-  --color-fuchsia-189: #f7b3f7;
-  --color-fuchsia-279: #f08df0;
-  --color-fuchsia-594: #a21caf;
-  --color-fuchsia-844: #3a1b3d;
-  --color-fuchsia-913: #2e0830;
+  --color-gray-24: #f8f8f8; /* gray-50 */
+  --color-gray-42: #f3f3f3; /* gray-75 */
+  --color-gray-45: #f2f2f2; /* gray-900 dark */
+  --color-gray-77: #e9e9e9; /* gray-100 */
+  --color-gray-105: #e1e1e1; /* gray-200 */
+  --color-gray-126: #dbdbdb; /* gray-800 dark */
+  --color-gray-129: #dadada; /* gray-300 */
+  --color-gray-285: #afafaf; /* gray-700 dark */
+  --color-gray-425: #8a8a8a; /* gray-600 dark */
+  --color-gray-524: #717171; /* gray-600 */
+  --color-gray-660: #505050; /* gray-700 */
+  --color-gray-711: #444444; /* gray-400 dark */
+  --color-gray-760: #393939; /* gray-300 dark */
+  --color-gray-792: #323232; /* gray-200 dark */
+  --color-gray-820: #2c2c2c; /* gray-100 dark */
+  --color-gray-834: #292929; /* gray-800 */
+  --color-gray-868: #222222; /* gray-75 dark */
+  --color-gray-902: #1b1b1b; /* gray-50 dark */
+  --color-gray-941: #131313; /* gray-900 */
+  --color-gray-949: #111111; /* gray-25 dark */
 
-  --color-green-40: #dcfce7;
-  --color-green-45: #ebf5ef;
-  --color-green-164: #8fe2ae;
-  --color-green-192: #7ddca1;
-  --color-green-243: #5fd08a;
-  --color-green-311: #4bbd77;
-  --color-green-385: #00ad1a;
-  --color-green-530: #15803d;
-  --color-green-627: #166534;
-  --color-green-693: #14532d;
-  --color-green-826: #16301f;
-  --color-green-881: #05250f;
+  --color-green-55: #d7f7e1; /* green-200 */
+  --color-green-232: #39d786; /* green-1200 dark */
+  --color-green-309: #18c16e; /* green-1100 dark */
+  --color-green-370: #0eaf62; /* green-1000 dark */
+  --color-green-594: #036e45; /* green-1000 */
+  --color-green-657: #025d3c; /* green-1100 */
+  --color-green-721: #014c34; /* green-1200 */
+  --color-green-820: #003326; /* green-300 dark */
 
-  --color-indigo-82: #e0e7ff;
-  --color-indigo-201: #bcc2ff;
-  --color-indigo-290: #9ea7ff;
-  --color-indigo-654: #4338ca;
-  --color-indigo-849: #1f2346;
-  --color-indigo-923: #0f1338;
+  --color-indigo-57: #ebeeff; /* indigo-200 */
+  --color-indigo-369: #8b8dfe; /* indigo-1000 dark */
+  --color-indigo-502: #745bfc; /* indigo-800 dark */
+  --color-indigo-519: #7155fa; /* indigo-900 */
+  --color-indigo-593: #6338ee; /* indigo-1000 */
+  --color-indigo-821: #2f008c; /* indigo-300 dark */
 
-  --color-neutral-32: #f7f5fa;
-  --color-neutral-39: #f5f3f7;
-  --color-neutral-40: #f4f4f5;
-  --color-neutral-72: #ece9f1;
-  --color-neutral-85: #e5e7eb;
-  --color-neutral-94: #e6e3ea;
-  --color-neutral-150: #d1d5db;
-  --color-neutral-152: #d6d2dd;
-  --color-neutral-167: #d2ced8;
-  --color-neutral-256: #bab5c2;
-  --color-neutral-348: #a29ca9;
-  --color-neutral-385: #97929e;
-  --color-neutral-431: #8c8695;
-  --color-neutral-445: #8a8390;
-  --color-neutral-520: #6b7280;
-  --color-neutral-550: #6f6875;
-  --color-neutral-605: #625b68;
-  --color-neutral-615: #5e5863;
-  --color-neutral-650: #52525b;
-  --color-neutral-685: #4d4852;
-  --color-neutral-705: #464646;
-  --color-neutral-715: #46414e;
-  --color-neutral-720: #444147;
-  --color-neutral-760: #3b3740;
-  --color-neutral-784: #36323d;
-  --color-neutral-823: #2d2a32;
-  --color-neutral-859: #26222d;
-  --color-neutral-870: #222222;
-  --color-neutral-875: #202226;
-  --color-neutral-881: #211e27;
-  --color-neutral-890: #211b28;
-  --color-neutral-913: #1a181e;
-  --color-neutral-930: #17151b;
+  --color-orange-58: #ffeccf; /* orange-200 */
+  --color-orange-180: #ffc15e; /* orange-400 */
+  --color-orange-231: #ffad2d; /* orange-1200 dark */
+  --color-orange-257: #ffa213; /* orange-500 */
+  --color-orange-311: #ff8900; /* orange-1100 dark */
+  --color-orange-340: #fc7d00; /* orange-600 */
+  --color-orange-368: #f37500; /* orange-1000 dark */
+  --color-orange-593: #a73e00; /* orange-1000 */
+  --color-orange-654: #903300; /* orange-1100 */
+  --color-orange-721: #762900; /* orange-1200 */
+  --color-orange-821: #501b00; /* orange-300 dark */
 
-  --color-orange-30: #fcf6eb;
-  --color-orange-40: #fff2dc;
-  --color-orange-55: #ffedd5;
-  --color-orange-162: #ffc77d;
-  --color-orange-176: #ffc091;
-  --color-orange-203: #ffb67d;
-  --color-orange-215: #ffb35c;
-  --color-orange-253: #ffa25a;
-  --color-orange-260: #ffa037;
-  --color-orange-318: #f28d40;
-  --color-orange-325: #f28a1f;
-  --color-orange-540: #c2410c;
-  --color-orange-633: #9a3412;
-  --color-orange-701: #7c2d12;
-  --color-orange-816: #3a2a14;
-  --color-orange-832: #3a2513;
-  --color-orange-911: #2d1200;
+  --color-purple-58: #f4ebfc; /* purple-200 */
+  --color-purple-369: #ba7fed; /* purple-1000 dark */
+  --color-purple-502: #9d4ee4; /* purple-800 dark */
+  --color-purple-519: #9a47e2; /* purple-900 */
+  --color-purple-594: #8628d9; /* purple-1000 */
+  --color-purple-821: #40007a; /* purple-300 dark */
 
-  --color-pink-65: #fce7f3;
-  --color-pink-505: #db2777;
+  --color-red-55: #ffebe8; /* red-200 */
+  --color-red-231: #ffa79d; /* red-1200 dark */
+  --color-red-308: #ff8678; /* red-1100 dark */
+  --color-red-370: #ff6756; /* red-1000 dark */
+  --color-red-593: #b72818; /* red-1000 */
+  --color-red-656: #9c2113; /* red-1100 */
+  --color-red-719: #811b0e; /* red-1200 */
+  --color-red-823: #571107; /* red-300 dark */
 
-  --color-purple-20: #fbf9ff;
-  --color-purple-35: #f8f4fc;
-  --color-purple-40: #f9f3ff;
-  --color-purple-45: #f6f1fc;
-  --color-purple-55: #f5eefc;
-  --color-purple-60: #f3eff6;
-  --color-purple-65: #f6ebff;
-  --color-purple-70: #f4ecfb;
-  --color-purple-75: #ededff;
-  --color-purple-80: #f0e7fb;
-  --color-purple-85: #efe5ff;
-  --color-purple-90: #ece5f0;
-  --color-purple-95: #ece3f2;
-  --color-purple-105: #e9e1ef;
-  --color-purple-110: #eeddff;
-  --color-purple-115: #e8dfef;
-  --color-purple-120: #e7dfef;
-  --color-purple-125: #e7dfed;
-  --color-purple-130: #e7d8f7;
-  --color-purple-135: #ddd6fe;
-  --color-purple-140: #e3d0f6;
-  --color-purple-178: #dcc1ff;
-  --color-purple-196: #d2bdff;
-  --color-purple-230: #cab6e8;
-  --color-purple-235: #c9b4e6;
-  --color-purple-257: #c5a8ff;
-  --color-purple-288: #c79aff;
-  --color-purple-321: #b991ff;
-  --color-purple-330: #b48fff;
-  --color-purple-385: #a77bff;
-  --color-purple-399: #a07cf0;
-  --color-purple-575: #76569a;
-  --color-purple-625: #6d28d9;
-  --color-purple-685: #51455f;
-  --color-purple-690: #5b21b6;
-  --color-purple-705: #5d13b7;
-  --color-purple-709: #4e3c6a;
-  --color-purple-735: #4e13a6;
-  --color-purple-769: #3b3446;
-  --color-purple-775: #48108c;
-  --color-purple-785: #3e2a55;
-  --color-purple-788: #3a2c52;
-  --color-purple-820: #3d0080;
-  --color-purple-831: #2f2348;
-  --color-purple-841: #2c2438;
-  --color-purple-850: #2d1e44;
-  --color-purple-880: #2c0062;
-  --color-purple-920: #1f0449;
-  --color-purple-929: #1c0840;
-  --color-purple-931: #200838;
+  --color-seafoam-58: #d3f6ea; /* seafoam-200 */
+  --color-seafoam-367: #0cad8e; /* seafoam-1000 dark */
+  --color-seafoam-502: #088670; /* seafoam-800 dark */
+  --color-seafoam-519: #07816d; /* seafoam-900 */
+  --color-seafoam-595: #056c5c; /* seafoam-1000 */
+  --color-seafoam-822: #00322c; /* seafoam-300 dark */
 
-  --color-red-36: #fef2f2;
-  --color-red-224: #ffa9a9;
-  --color-red-258: #ff9b9b;
-  --color-red-318: #ff8080;
-  --color-red-385: #f26868;
-  --color-red-601: #b91c1c;
-  --color-red-668: #991b1b;
-  --color-red-719: #7f1d1d;
-  --color-red-850: #3e1b1e;
-  --color-red-912: #360808;
+  --color-yellow-55: #fff197; /* yellow-200 */
+  --color-yellow-180: #f5c700; /* yellow-400 */
+  --color-yellow-307: #da9f00; /* yellow-1100 dark */
+  --color-yellow-369: #cb8d00; /* yellow-1000 dark */
+  --color-yellow-595: #865500; /* yellow-1000 */
+  --color-yellow-823: #3d2700; /* yellow-300 dark */
 
-  --color-seafoam-48: #ccfbf1;
-  --color-seafoam-157: #83e3d6;
-  --color-seafoam-233: #4fd1bf;
-  --color-seafoam-555: #0f766e;
-  --color-seafoam-824: #12302c;
-  --color-seafoam-890: #04221d;
-
-  --color-yellow-29: #fef9c3;
-  --color-yellow-119: #f7dc72;
-  --color-yellow-147: #f5d34b;
-  --color-yellow-163: #facc15;
-  --color-yellow-616: #854d0e;
-  --color-yellow-826: #332a0f;
-  --color-yellow-835: #422006;
-  --color-yellow-872: #2a2000;
-
-  /* ------------------------------------------------------------------ */
-  /* 2. Semantic roles. Each role has:                                  */
-  /*      <role>                     bold fill; text and icons on a     */
-  /*                                 surface                            */
-  /*      <role>-hover, <role>-down  the bold fill, hovered and pressed */
-  /*      <role>-foreground          text and icons on the bold fill    */
-  /*      <role>-subtle              quiet fill                         */
-  /*      <role>-subtle-foreground   text and icons on the quiet fill   */
-  /* ------------------------------------------------------------------ */
-
-  /* Accent: the call to action and the product's identity. */
-  --color-accent: light-dark(var(--color-purple-705), var(--color-purple-330));
-  --color-accent-hover: light-dark(var(--color-purple-735), var(--color-purple-257));
-  --color-accent-down: light-dark(var(--color-purple-775), var(--color-purple-399));
-  --color-accent-foreground: light-dark(var(--color-white), var(--color-purple-929));
-  --color-accent-subtle: light-dark(var(--color-purple-65), var(--color-purple-831));
-  --color-accent-subtle-foreground: light-dark(var(--color-purple-705), var(--color-purple-196));
-
-  /* Neutral: emphasis without colour (primary buttons, quiet controls). */
-  --color-neutral: light-dark(var(--color-neutral-870), var(--color-neutral-94));
-  --color-neutral-hover: light-dark(var(--color-neutral-930), var(--color-neutral-39));
-  --color-neutral-down: light-dark(var(--color-black), var(--color-neutral-167));
-  --color-neutral-foreground: light-dark(var(--color-white), var(--color-neutral-913));
-  --color-neutral-subtle: light-dark(var(--color-neutral-40), var(--color-neutral-823));
-  --color-neutral-subtle-foreground: light-dark(var(--color-neutral-870), var(--color-neutral-94));
-
-  /* Informative: help and neutral status. */
-  --color-informative: light-dark(var(--color-blue-610), var(--color-blue-295));
-  --color-informative-hover: light-dark(var(--color-blue-681), var(--color-blue-226));
-  --color-informative-down: light-dark(var(--color-blue-729), var(--color-blue-361));
-  --color-informative-foreground: light-dark(var(--color-white), var(--color-blue-896));
-  --color-informative-subtle: light-dark(var(--color-blue-80), var(--color-blue-839));
-  --color-informative-subtle-foreground: light-dark(var(--color-blue-610), var(--color-blue-201));
-
-  /* Positive: success and approval. */
-  --color-positive: light-dark(var(--color-green-530), var(--color-green-243));
-  --color-positive-hover: light-dark(var(--color-green-627), var(--color-green-192));
-  --color-positive-down: light-dark(var(--color-green-693), var(--color-green-311));
-  --color-positive-foreground: light-dark(var(--color-white), var(--color-green-881));
-  --color-positive-subtle: light-dark(var(--color-green-40), var(--color-green-826));
-  --color-positive-subtle-foreground: light-dark(var(--color-green-530), var(--color-green-164));
-
-  /* Notice: caution, things that need attention soon. */
-  --color-notice: light-dark(var(--color-orange-540), var(--color-orange-253));
-  --color-notice-hover: light-dark(var(--color-orange-633), var(--color-orange-203));
-  --color-notice-down: light-dark(var(--color-orange-701), var(--color-orange-318));
-  --color-notice-foreground: light-dark(var(--color-white), var(--color-orange-911));
-  --color-notice-subtle: light-dark(var(--color-orange-55), var(--color-orange-832));
-  --color-notice-subtle-foreground: light-dark(var(--color-orange-540), var(--color-orange-176));
-
-  /* Negative: errors and destructive actions. */
-  --color-negative: light-dark(var(--color-red-601), var(--color-red-318));
-  --color-negative-hover: light-dark(var(--color-red-668), var(--color-red-258));
-  --color-negative-down: light-dark(var(--color-red-719), var(--color-red-385));
-  --color-negative-foreground: light-dark(var(--color-white), var(--color-red-912));
-  --color-negative-subtle: light-dark(var(--color-red-36), var(--color-red-850));
-  --color-negative-subtle-foreground: light-dark(var(--color-red-601), var(--color-red-224));
-
-  /* Highlight: a second emphasis colour for marketing calls to action and
-     decorative marks, for designs that have one. A fill (with its
-     foreground), or text on `surface-inverse`; never text on a light
-     surface. Sprinkles' one addition to Spectrum's roles. */
-  --color-highlight: var(--color-orange-260);
-  --color-highlight-hover: var(--color-orange-215);
-  --color-highlight-down: var(--color-orange-325);
-  --color-highlight-foreground: var(--color-black);
-  --color-highlight-subtle: light-dark(var(--color-orange-40), var(--color-orange-816));
-  --color-highlight-subtle-foreground: light-dark(var(--color-orange-701), var(--color-orange-162));
-
-  /* Surfaces (backgrounds), lightest first. `surface-inverse` is a dark
-     band (hero, banner, footer) that takes `foreground-inverse`. */
-  --color-surface: light-dark(var(--color-white), var(--color-neutral-881));
-  --color-surface-muted: light-dark(var(--color-purple-35), var(--color-neutral-930));
-  --color-surface-tint: light-dark(var(--color-purple-60), var(--color-neutral-859));
-  --color-surface-soft: light-dark(var(--color-purple-65), var(--color-purple-841));
-  --color-surface-emphasis: light-dark(var(--color-purple-140), var(--color-purple-788));
-  --color-surface-inverse: var(--color-purple-880);
-
-  /* Foreground (text, icons), strongest to weakest. */
-  --color-foreground-strongest: light-dark(var(--color-neutral-930), var(--color-neutral-32));
-  --color-foreground-strong: light-dark(var(--color-neutral-870), var(--color-neutral-72));
-  --color-foreground: light-dark(var(--color-neutral-705), var(--color-neutral-152));
-  --color-foreground-muted: light-dark(var(--color-neutral-615), var(--color-neutral-256));
-  --color-foreground-subtle: light-dark(var(--color-neutral-550), var(--color-neutral-348));
-  --color-foreground-inverse: var(--color-white);
-
-  /* Borders and dividers. `border-strong` outlines form controls, which
-     need 3:1 against the surface. */
-  --color-border-strong: light-dark(var(--color-neutral-520), var(--color-neutral-431));
-  --color-border: light-dark(var(--color-neutral-150), var(--color-neutral-715));
-  --color-border-muted: light-dark(var(--color-neutral-85), var(--color-neutral-784));
-  --color-border-subtle: light-dark(var(--color-purple-95), var(--color-purple-769));
-  --color-border-accent: light-dark(var(--color-purple-130), var(--color-purple-709));
-  --color-border-inverse: var(--color-white);
-
-  /* Focus: one ring for every control, shown on :focus-visible only
-     (`outline-2 outline-offset-2 outline-focus-ring`). */
-  --color-focus-ring: light-dark(var(--color-purple-625), var(--color-purple-321));
-
-  /* Backdrop: dims the page behind a modal dialog or drawer. */
-  --color-backdrop: light-dark(
-    color-mix(in srgb, var(--color-neutral-930) 48%, transparent),
-    color-mix(in srgb, var(--color-black) 64%, transparent)
+  /* Status roles (Spectrum): informative, positive, notice, negative */
+  --color-informative: light-dark(var(--color-blue-593), var(--color-blue-369));
+  --color-informative-hover: light-dark(
+    var(--color-blue-656),
+    var(--color-blue-308)
+  );
+  --color-informative-down: light-dark(
+    var(--color-blue-720),
+    var(--color-blue-231)
+  );
+  --color-informative-foreground: light-dark(
+    var(--color-white),
+    var(--color-gray-949)
+  );
+  --color-informative-subtle: light-dark(
+    var(--color-blue-56),
+    var(--color-blue-823)
+  );
+  --color-informative-subtle-foreground: light-dark(
+    var(--color-blue-593),
+    var(--color-blue-369)
+  );
+  --color-positive: light-dark(var(--color-green-594), var(--color-green-370));
+  --color-positive-hover: light-dark(
+    var(--color-green-657),
+    var(--color-green-309)
+  );
+  --color-positive-down: light-dark(
+    var(--color-green-721),
+    var(--color-green-232)
+  );
+  --color-positive-foreground: light-dark(
+    var(--color-white),
+    var(--color-gray-949)
+  );
+  --color-positive-subtle: light-dark(
+    var(--color-green-55),
+    var(--color-green-820)
+  );
+  --color-positive-subtle-foreground: light-dark(
+    var(--color-green-594),
+    var(--color-green-370)
+  );
+  --color-notice: light-dark(var(--color-orange-593), var(--color-orange-368));
+  --color-notice-hover: light-dark(
+    var(--color-orange-654),
+    var(--color-orange-311)
+  );
+  --color-notice-down: light-dark(
+    var(--color-orange-721),
+    var(--color-orange-231)
+  );
+  --color-notice-foreground: light-dark(
+    var(--color-white),
+    var(--color-gray-949)
+  );
+  --color-notice-subtle: light-dark(
+    var(--color-orange-58),
+    var(--color-orange-821)
+  );
+  --color-notice-subtle-foreground: light-dark(
+    var(--color-orange-593),
+    var(--color-orange-368)
+  );
+  --color-negative: light-dark(var(--color-red-593), var(--color-red-370));
+  --color-negative-hover: light-dark(
+    var(--color-red-656),
+    var(--color-red-308)
+  );
+  --color-negative-down: light-dark(var(--color-red-719), var(--color-red-231));
+  --color-negative-foreground: light-dark(
+    var(--color-white),
+    var(--color-gray-949)
+  );
+  --color-negative-subtle: light-dark(
+    var(--color-red-55),
+    var(--color-red-823)
+  );
+  --color-negative-subtle-foreground: light-dark(
+    var(--color-red-593),
+    var(--color-red-370)
   );
 
-  /* ------------------------------------------------------------------ */
-  /* 3. Categorical colours: labels that carry no meaning (categories,   */
-  /*    tags). Same shape as a role, without hover and down.             */
-  /* ------------------------------------------------------------------ */
+  /* Categorical colours (Spectrum): labels that carry no meaning */
+  --color-seafoam: light-dark(
+    var(--color-seafoam-519),
+    var(--color-seafoam-502)
+  );
+  --color-seafoam-foreground: var(--color-white);
+  --color-seafoam-subtle: light-dark(
+    var(--color-seafoam-58),
+    var(--color-seafoam-822)
+  );
+  --color-seafoam-subtle-foreground: light-dark(
+    var(--color-seafoam-595),
+    var(--color-seafoam-367)
+  );
+  --color-indigo: light-dark(var(--color-indigo-519), var(--color-indigo-502));
+  --color-indigo-foreground: var(--color-white);
+  --color-indigo-subtle: light-dark(
+    var(--color-indigo-57),
+    var(--color-indigo-821)
+  );
+  --color-indigo-subtle-foreground: light-dark(
+    var(--color-indigo-593),
+    var(--color-indigo-369)
+  );
+  --color-purple: light-dark(var(--color-purple-519), var(--color-purple-502));
+  --color-purple-foreground: var(--color-white);
+  --color-purple-subtle: light-dark(
+    var(--color-purple-58),
+    var(--color-purple-821)
+  );
+  --color-purple-subtle-foreground: light-dark(
+    var(--color-purple-594),
+    var(--color-purple-369)
+  );
+  --color-fuchsia: light-dark(
+    var(--color-fuchsia-518),
+    var(--color-fuchsia-504)
+  );
+  --color-fuchsia-foreground: var(--color-white);
+  --color-fuchsia-subtle: light-dark(
+    var(--color-fuchsia-55),
+    var(--color-fuchsia-821)
+  );
+  --color-fuchsia-subtle-foreground: light-dark(
+    var(--color-fuchsia-593),
+    var(--color-fuchsia-369)
+  );
+  --color-yellow: light-dark(var(--color-yellow-180), var(--color-yellow-307));
+  --color-yellow-foreground: light-dark(
+    var(--color-gray-941),
+    var(--color-gray-949)
+  );
+  --color-yellow-subtle: light-dark(
+    var(--color-yellow-55),
+    var(--color-yellow-823)
+  );
+  --color-yellow-subtle-foreground: light-dark(
+    var(--color-yellow-595),
+    var(--color-yellow-369)
+  );
 
-  --color-seafoam: light-dark(var(--color-seafoam-555), var(--color-seafoam-233));
-  --color-seafoam-foreground: light-dark(var(--color-white), var(--color-seafoam-890));
-  --color-seafoam-subtle: light-dark(var(--color-seafoam-48), var(--color-seafoam-824));
-  --color-seafoam-subtle-foreground: light-dark(var(--color-seafoam-555), var(--color-seafoam-157));
+  /* Backdrop: dims the page behind a modal dialog or drawer */
+  --color-backdrop: light-dark(
+    color-mix(in srgb, var(--color-black) 40%, transparent),
+    color-mix(in srgb, var(--color-black) 60%, transparent)
+  );
 
-  --color-indigo: light-dark(var(--color-indigo-654), var(--color-indigo-290));
-  --color-indigo-foreground: light-dark(var(--color-white), var(--color-indigo-923));
-  --color-indigo-subtle: light-dark(var(--color-indigo-82), var(--color-indigo-849));
-  --color-indigo-subtle-foreground: light-dark(var(--color-indigo-654), var(--color-indigo-201));
+  /* Accent: links, primary buttons, small marks */
+  --color-accent: light-dark(var(--color-blue-593), var(--color-blue-369));
+  --color-accent-hover: light-dark(
+    var(--color-blue-656),
+    var(--color-blue-308)
+  );
+  --color-accent-down: light-dark(var(--color-blue-720), var(--color-blue-231));
+  --color-accent-foreground: light-dark(
+    var(--color-white),
+    var(--color-gray-949)
+  );
+  --color-accent-subtle: light-dark(
+    var(--color-gray-42),
+    var(--color-gray-820)
+  );
+  --color-accent-subtle-foreground: light-dark(
+    var(--color-blue-593),
+    var(--color-blue-369)
+  );
 
-  --color-purple: light-dark(var(--color-purple-705), var(--color-purple-288));
-  --color-purple-foreground: light-dark(var(--color-white), var(--color-purple-931));
-  --color-purple-subtle: light-dark(var(--color-purple-55), var(--color-purple-850));
-  --color-purple-subtle-foreground: light-dark(var(--color-purple-735), var(--color-purple-178));
+  /* Neutral: emphasis without colour */
+  --color-neutral: light-dark(var(--color-gray-834), var(--color-gray-126));
+  --color-neutral-hover: light-dark(
+    var(--color-gray-941),
+    var(--color-gray-45)
+  );
+  --color-neutral-down: light-dark(var(--color-black), var(--color-white));
+  --color-neutral-foreground: light-dark(
+    var(--color-white),
+    var(--color-gray-949)
+  );
+  --color-neutral-subtle: light-dark(
+    var(--color-gray-77),
+    var(--color-gray-760)
+  );
+  --color-neutral-subtle-foreground: light-dark(
+    var(--color-gray-834),
+    var(--color-gray-126)
+  );
 
-  --color-fuchsia: light-dark(var(--color-fuchsia-594), var(--color-fuchsia-279));
-  --color-fuchsia-foreground: light-dark(var(--color-white), var(--color-fuchsia-913));
-  --color-fuchsia-subtle: light-dark(var(--color-fuchsia-60), var(--color-fuchsia-844));
-  --color-fuchsia-subtle-foreground: light-dark(var(--color-fuchsia-594), var(--color-fuchsia-189));
+  /* Surfaces: the page and quiet fills */
+  --color-surface: light-dark(var(--color-white), var(--color-gray-902));
+  --color-surface-muted: light-dark(
+    var(--color-gray-24),
+    var(--color-gray-949)
+  );
 
-  --color-yellow: light-dark(var(--color-yellow-163), var(--color-yellow-147));
-  --color-yellow-foreground: light-dark(var(--color-yellow-835), var(--color-yellow-872));
-  --color-yellow-subtle: light-dark(var(--color-yellow-29), var(--color-yellow-826));
-  --color-yellow-subtle-foreground: light-dark(var(--color-yellow-616), var(--color-yellow-119));
+  /* Text and icons, strongest first */
+  --color-foreground-strongest: light-dark(
+    var(--color-gray-941),
+    var(--color-gray-45)
+  );
+  --color-foreground-strong: light-dark(
+    var(--color-gray-834),
+    var(--color-gray-126)
+  );
+  --color-foreground: light-dark(var(--color-gray-834), var(--color-gray-126));
+  --color-foreground-muted: light-dark(
+    var(--color-gray-660),
+    var(--color-gray-285)
+  );
+  --color-foreground-subtle: light-dark(
+    var(--color-gray-660),
+    var(--color-gray-285)
+  );
 
-  /* ------------------------------------------------------------------ */
-  /* 4. Typography                                                      */
-  /* ------------------------------------------------------------------ */
+  /* Borders. `border-strong` outlines form controls (3:1) */
+  --color-border-strong: light-dark(
+    var(--color-gray-524),
+    var(--color-gray-425)
+  );
+  --color-border: light-dark(var(--color-gray-129), var(--color-gray-711));
+  --color-border-muted: light-dark(
+    var(--color-gray-105),
+    var(--color-gray-760)
+  );
+  --color-border-subtle: light-dark(
+    var(--color-gray-77),
+    var(--color-gray-792)
+  );
 
+  /* Focus: one ring for every control, on :focus-visible only */
+  --color-focus-ring: light-dark(var(--color-blue-466), var(--color-blue-502));
+
+  /* Bands, cards and photos */
+  --color-surface-quiet: light-dark(
+    var(--color-gray-42),
+    var(--color-gray-868)
+  );
+  --color-surface-raised: light-dark(var(--color-white), var(--color-gray-820));
+  --color-surface-inverse: var(--color-gray-941);
+  --color-surface-accent: var(--color-blue-593);
+  --color-foreground-inverse: var(--color-white);
+  --color-border-inverse: var(--color-white);
+  --color-focus-ring-inverse: var(--color-blue-255);
+  --color-scrim: var(--color-black);
+
+  /* Highlight, the spark: a call to action on the inverse band only */
+  --color-highlight: var(--color-orange-257);
+  --color-highlight-hover: var(--color-orange-180);
+  --color-highlight-down: var(--color-orange-340);
+  --color-highlight-foreground: var(--color-gray-941);
+  --color-highlight-subtle: light-dark(
+    var(--color-gray-42),
+    var(--color-gray-820)
+  );
+  --color-highlight-subtle-foreground: light-dark(
+    var(--color-gray-834),
+    var(--color-gray-126)
+  );
+
+  /* Fonts */
   --font-heading: Georgia, 'Times New Roman', serif;
-  --font-ui: Inter, sans-serif;
+  --font-body: Inter, sans-serif;
+
+  /* Space between sections, fluid from 375 px to 1440 px */
+  --spacing-section: clamp(4rem, 3.296rem + 3.005vw, 6rem);
+  /* generated:end */
+
+  /* ------------------------------------------------------------------ */
+  /* Foundation: motion, depth and layout                               */
+  /* ------------------------------------------------------------------ */
+
+  /* Radius: Tailwind's scale. Controls use rounded-md (S), rounded-lg (M)
+     and rounded-xl (L, XL); surfaces use rounded-2xl. A theme's `radius`
+     scales all of it. */
+
+  /* Floats popovers, menus and dialogs above everything (Spectrum's
+     "elevated"). A card's shadow is `--shadow-raised`, above. */
+  --shadow-overlay:
+    0 12px 32px -4px
+      light-dark(
+        color-mix(in srgb, var(--color-black) 16%, transparent),
+        color-mix(in srgb, var(--color-black) 56%, transparent)
+      ),
+    0 2px 6px 0
+      light-dark(
+        color-mix(in srgb, var(--color-black) 8%, transparent),
+        color-mix(in srgb, var(--color-black) 32%, transparent)
+      );
+
+  /* Motion: two curves; durations use Tailwind's duration-100 (fast),
+     duration-200 (standard) and duration-300 (slow). Components animate
+     through `motion-safe:`, so prefers-reduced-motion turns motion off. */
+  --ease-standard: cubic-bezier(0.45, 0, 0.4, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  /* Enter and exit animations for overlays. Ark keeps a closing overlay
+     mounted until its animation (not a transition) ends, so exits need
+     keyframes. Use them under `motion-safe:` with `state-open:` and
+     `state-closed:`. */
+  --animate-fade-in: fade-in 150ms var(--ease-standard);
+  --animate-fade-out: fade-out 100ms var(--ease-standard) forwards;
+  --animate-pop-in: pop-in 200ms var(--ease-emphasized);
+  --animate-pop-out: pop-out 100ms var(--ease-standard) forwards;
+  --animate-slide-in-start: slide-in-start 250ms var(--ease-emphasized);
+  --animate-slide-out-start: slide-out-start 200ms var(--ease-standard) forwards;
+
+  /* Page-width containers: continue Tailwind's scale (7xl = 80rem). */
+  --container-8xl: 100rem;
+  --container-9xl: 120rem;
+
+  /* ------------------------------------------------------------------ */
+  /* Website: type and the inverse band's glow                          */
+  /* ------------------------------------------------------------------ */
 
   /* Fluid font-size scale (375px to 1440px viewports). Each step carries
      its own line-height and letter-spacing. Named `fluid` so it never
@@ -430,53 +582,12 @@
   --tracking-wide-130: 0.13em;
   --tracking-wide-140: 0.14em;
 
-  /* ------------------------------------------------------------------ */
-  /* 5. Shape, depth, motion and layout                                 */
-  /* ------------------------------------------------------------------ */
-
-  /* Radius: Tailwind's scale. Controls use rounded-md (S), rounded-lg (M)
-     and rounded-xl (L, XL); surfaces use rounded-2xl. The px steps below
-     are kept for 0.3.x so existing sites don't change; components don't
-     use them, and 0.4 removes them. */
-  --radius-10: 10px;
-  --radius-15: 15px;
-  --radius-20: 20px;
-  --radius-30: 30px;
-  --radius-5xl: 3.125rem;
-
-  /* Elevation, named by role: `elevated` lifts a card off the page,
-     `overlay` floats popovers, menus and dialogs above everything. */
-  /* On dark surfaces a shadow barely shows; it darkens instead of tinting. */
-  --shadow-elevated: 5px 5px 17.3px 0px
-    light-dark(color-mix(in srgb, var(--color-accent) 10%, transparent), color-mix(in srgb, var(--color-black) 40%, transparent));
-  --shadow-overlay:
-    0 12px 32px -4px light-dark(color-mix(in srgb, var(--color-neutral-930) 18%, transparent), color-mix(in srgb, var(--color-black) 56%, transparent)),
-    0 2px 6px 0 light-dark(color-mix(in srgb, var(--color-neutral-930) 8%, transparent), color-mix(in srgb, var(--color-black) 32%, transparent));
-
-  /* Motion: two curves; durations use Tailwind's duration-100 (fast),
-     duration-200 (standard) and duration-300 (slow). Components animate
-     through `motion-safe:`, so prefers-reduced-motion turns motion off. */
-  --ease-standard: cubic-bezier(0.45, 0, 0.4, 1);
-  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
-  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
-
-  /* Enter and exit animations for overlays. Ark keeps a closing overlay
-     mounted until its animation (not a transition) ends, so exits need
-     keyframes. Use them under `motion-safe:` with `state-open:` and
-     `state-closed:`. */
-  --animate-fade-in: fade-in 150ms var(--ease-standard);
-  --animate-fade-out: fade-out 100ms var(--ease-standard) forwards;
-  --animate-pop-in: pop-in 200ms var(--ease-emphasized);
-  --animate-pop-out: pop-out 100ms var(--ease-standard) forwards;
-  --animate-slide-in-start: slide-in-start 250ms var(--ease-emphasized);
-  --animate-slide-out-start: slide-out-start 200ms var(--ease-standard) forwards;
-
-  /* Page-width containers: continue Tailwind's scale (7xl = 80rem). */
-  --container-8xl: 100rem;
-  --container-9xl: 120rem;
-
-  /* Derived from surface-inverse, so a site's dark band brings its own glow. */
-  --background-image-glow: radial-gradient(50% 50% at 50% 50%, var(--color-surface-inverse) 0%, color-mix(in srgb, var(--color-surface-inverse) 70%, black) 100%);
+  /* Derived from surface-inverse, so a theme's dark band brings its own glow. */
+  --background-image-glow: radial-gradient(
+    50% 50% at 50% 50%,
+    var(--color-surface-inverse) 0%,
+    color-mix(in srgb, var(--color-surface-inverse) 70%, black) 100%
+  );
 
   @keyframes fade-in {
     from {

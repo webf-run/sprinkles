@@ -3,8 +3,8 @@ title: HeroBanner
 description: A photo-led introduction that gives visitors a clear message and a next step.
 ---
 
-import Anatomy from '../../../playground/Anatomy.astro';
 import AnatomyOutput from '../../../examples/hero-banner/anatomy.eg.tsx';
+import Anatomy from '../../../playground/Anatomy.astro';
 
 ```tsx
 import { HeroBanner } from '@webf/sprinkles';
@@ -26,7 +26,10 @@ Want to see how the component can look across different websites?
       name: 'Banner image',
       note: 'The photo behind the content, under a readable colour treatment.',
     },
-    { name: 'Eyebrow (optional)', note: 'A short label that adds context above the title.' },
+    {
+      name: 'Eyebrow (optional)',
+      note: 'A short label that adds context above the title.',
+    },
     { name: 'Title', note: 'The page heading and main message.' },
     {
       name: 'Description (optional)',
@@ -89,16 +92,21 @@ Use `contentSide='end'` to place the copy on the right in split layouts.
 `imageFit` controls how the photo fills its area, and `imagePosition` anchors
 the subject within the frame.
 
-## Variants
+## Surface
 
-The `variant` prop selects a semantic colour treatment for the banner band
-and its actions. Available variants are `inverse`, `neutral`, `positive`,
-`informative`, `indigo`, `highlight` and `light`. Choose the variant that
-supports the content and contrast of the image. The component uses semantic
-theme tokens, so site-level theme changes are reflected automatically.
+`surface` picks the band laid over the photo behind the copy. It fades out
+across the photo, so the copy always sits on a solid colour.
 
-The `imageTone` prop can apply a `natural`, `cool` or `warm` treatment to
-the photo independently of the variant.
+| Surface   | Band                                                              |
+| --------- | ----------------------------------------------------------------- |
+| `inverse` | The theme's dark band, with white text (default).                 |
+| `accent`  | The theme's accent band, with white text.                         |
+| `muted`   | The theme's quiet band, with dark text, for a lighter page start. |
+
+The bands come from the theme, so a site restyles them without changing
+this prop, and they look the same in light and dark mode. On `inverse` and
+`accent`, the focus ring turns pale by itself. `scrim='soft'` shows more of
+the photo and narrows the copy to half the banner.
 
 ## Image credits
 
@@ -120,11 +128,11 @@ Credits for the photos used in the examples are listed in
 - The banner renders a `<section>` labelled by its title, creating a named
   region landmark. The title is an `<h1>` by default; set `headingLevel={2}`
   when the page already has a level-one heading.
-- The photo is decorative (`alt=""`). Include important information in the
-  text rather than relying on the image.
-- In the overlay layout, a colour scrim sits between the photo and text.
-  Each variant pairs its band with the matching foreground token. Check
-  especially bright photos to ensure text remains readable.
+- Give `imageAlt` when the photo carries meaning; leave it out when it's
+  decoration. Put important information in the text, not the photo.
+- The copy sits on the band, at least 90% opaque in the overlay layout, so
+  its contrast comes from the theme, not the photo.
+- An image credit sits on the theme's scrim and takes the pale focus ring.
 - Actions render as links and provide visible keyboard focus. Keep action
   labels descriptive so their purpose is clear out of context.
 - Overlapping children are placed after the banner section, outside its
@@ -132,29 +140,28 @@ Credits for the photos used in the examples are listed in
 
 ## Props
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `image` | `string` | |
-| `imageFit` | `'cover' \| 'contain'` | `'cover'` |
-| `imagePosition` | `'center' \| 'left' \| 'right' \| 'top'` | `'center'` |
-| `title` | `string` | |
-| `description` | `string` | |
-| `primaryAction` | `{ label: string; href: string }` | |
-| `secondaryAction` | `{ label: string; href: string }` | |
-| `variant` | `'inverse' \| 'neutral' \| 'positive' \| 'informative' \| 'indigo' \| 'purple' \| 'highlight' \| 'light'` | `'inverse'` |
-| `align` | `'start' \| 'center'` | `'start'` |
-| `layout` | `'overlay' \| 'split' \| 'framed'` | `'overlay'` |
-| `contentSide` | `'start' \| 'end'` | `'start'` |
-| `eyebrow` | `string` | |
-| `eyebrowVariant` | `BadgeVariant` | |
-| `scrim` | `'default' \| 'soft'` | `'default'` |
-| `mediaContent` | Content rendered in the photo column | |
-| `bottomContent` | Content rendered over the photo, along the bottom edge | |
-| `note` | `string` | |
-| `fullWidth` | `boolean` | `false` |
-| `imageTone` | `'natural' \| 'cool' \| 'warm' \| 'purple'` | `'natural'` |
-| `imageCredit` | `{ text: string; href?: string }` | |
-| `headingLevel` | `1 \| 2` | `1` |
-| `children` | Content that overlaps the bottom edge | |
-| `items` | `string[]` (deprecated; accepted for compatibility but not displayed) | |
-| `class` | `string` | |
+| Prop              | Type                                          | Default     |
+| ----------------- | --------------------------------------------- | ----------- |
+| `image`           | `string`                                      |             |
+| `imageAlt`        | `string`; leave it out for a decorative photo |             |
+| `imageFit`        | `'cover' \| 'contain'`                        | `'cover'`   |
+| `imagePosition`   | `'center' \| 'left' \| 'right' \| 'top'`      | `'center'`  |
+| `title`           | `string`                                      |             |
+| `description`     | `string`                                      |             |
+| `primaryAction`   | `{ label: string; href: string }`             |             |
+| `secondaryAction` | `{ label: string; href: string }`             |             |
+| `surface`         | `'inverse' \| 'accent' \| 'muted'`            | `'inverse'` |
+| `scrim`           | `'default' \| 'soft'`                         | `'default'` |
+| `align`           | `'start' \| 'center'`                         | `'start'`   |
+| `layout`          | `'overlay' \| 'split' \| 'framed'`            | `'overlay'` |
+| `contentSide`     | `'start' \| 'end'`                            | `'start'`   |
+| `eyebrow`         | `string`                                      |             |
+| `eyebrowVariant`  | `BadgeVariant`                                |             |
+| `mediaContent`    | content in the photo column                   |             |
+| `bottomContent`   | content over the photo, along the bottom edge |             |
+| `note`            | `string`                                      |             |
+| `fullWidth`       | `boolean`                                     | `false`     |
+| `imageCredit`     | `{ text: string; href?: string }`             |             |
+| `headingLevel`    | `1 \| 2`                                      | `1`         |
+| `children`        | content that overlaps the bottom edge         |             |
+| `class`           | `string`                                      |             |

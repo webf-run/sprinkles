@@ -22,7 +22,7 @@ export interface FooterSocial {
   icon: IconComponent;
 }
 
-/** The band a footer sits on: the page surface, the muted one, or a dark band. */
+/** The band a footer sits on: the page surface, the quiet band (`muted`), or the dark band. */
 export type FooterSurface = 'default' | 'muted' | 'inverse';
 
 /** Colours for each footer surface. Text colour is set on the footer and inherited. */
@@ -49,7 +49,7 @@ export const FooterSurfaces: Record<
     social: { fillStyle: 'bold' },
   },
   muted: {
-    root: 'bg-surface-muted text-foreground',
+    root: 'bg-surface-quiet text-foreground',
     strong: 'text-foreground-strongest',
     muted: 'text-foreground-muted',
     link: 'hover:text-foreground-strongest',

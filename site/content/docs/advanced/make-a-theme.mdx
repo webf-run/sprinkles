@@ -1,0 +1,274 @@
+---
+title: Make a theme
+description: Generate a site's design tokens from a few brand decisions, contrast-checked in light and dark.
+sidebar:
+  order: 1
+---
+
+import ExampleBlock from '../../../playground/ExampleBlock.astro';
+
+import PreviewOutput from '../../../examples/theme/preview.eg.tsx';
+import previewCode from '../../../examples/theme/preview.eg.tsx?raw';
+
+A theme is a short JSON file of brand decisions: an accent colour, a
+highlight, how warm the greys are, the fonts and a few more. The
+`sprinkles theme` command turns it into a CSS file that sets every token
+those decisions touch, light and dark, with every text and background pair
+checked for WCAG 2.2 AA contrast. You don't pick colour values by hand.
+
+Flip the **Theme** switcher in the header between Sprinkles and Studio to see
+one set of components in two themes. Studio is the worked example on this
+page.
+
+<ExampleBlock code={previewCode}>
+  <PreviewOutput />
+</ExampleBlock>
+
+## Quick start
+
+1. Write your decisions in `theme.json`. This is Studio's, a dance studio:
+
+   ```json title="theme.json"
+   {
+     "accent": "#9d174d",
+     "highlight": "#f59e0b",
+     "neutral": "warm",
+     "inverse": "neutral",
+     "radius": "3xl",
+     "cards": "raised",
+     "density": "roomy"
+   }
+   ```
+
+2. Generate the CSS:
+
+   ```sh
+   npx sprinkles theme theme.json > src/styles/theme.css
+   ```
+
+3. Import it after Sprinkles' CSS (see [Load the theme](#load-the-theme)).
+
+Commit both files. When a decision changes, edit `theme.json` and run the
+command again; don't edit the CSS by hand.
+
+## Inputs
+
+Every input is optional. One you leave out keeps Sprinkles' default, and the
+generated file sets only the tokens that differ from the default theme.
+
+| Input       | Type                                                       | Default        | What it changes                                                                                      |
+| ----------- | ---------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
+| `accent`    | hex colour                                                 | `#3b63fb`      | Links, primary buttons, selected states, small marks, the focus ring and the accent band.            |
+| `highlight` | hex colour                                                 | `#ffa213`      | The spark: the call to action on the dark band (`variant='highlight'`).                              |
+| `neutral`   | `'pure' \| 'warm' \| 'cool'`                               | `'pure'`       | The greys of surfaces, text and borders: Spectrum's pure greys, or a touch warm or cool.             |
+| `inverse`   | `'neutral' \| 'accent'`                                    | `'neutral'`    | The dark band behind heroes, calls to action and footers: near black, or a deep shade of the accent. |
+| `scrim`     | hex colour                                                 | `#000000`      | The colour laid over photos under text. It must be near black.                                       |
+| `fonts`     | `{ heading?: string, body?: string }`                      | Georgia, Inter | `--font-heading` (block headings) and `--font-body` (yours to apply).                                |
+| `radius`    | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'2xl'`        | A card’s corner. Every radius, from fields to dialogs, scales with it.                               |
+| `cards`     | `'flat' \| 'raised'`                                       | `'flat'`       | Flat cards are set off by a border; raised cards also cast a soft shadow.                            |
+| `density`   | `'compact' \| 'default' \| 'roomy'`                        | `'default'`    | The space above and below a section (`py-section`), fluid from phone to desktop.                     |
+
+Fonts are font stacks: `"'Merriweather', Georgia, serif"`. Sprinkles doesn't
+load fonts; load yours with `@font-face`, a font service or Fontsource.
+Components take the page's font, so apply the body font yourself:
+
+```css
+body {
+  font-family: var(--font-body);
+}
+```
+
+## The generated file
+
+The output is a plain rule on `:root`, grouped by what each token is for.
+This is part of Studio's:
+
+```css title="theme.css"
+:root {
+  /* Accent: links, primary buttons, small marks */
+  --color-accent: light-dark(#9d174d, #f26c94);
+  --color-accent-hover: light-dark(#820f3f, #f787a5);
+  --color-accent-down: light-dark(#6a0831, #fca6ba);
+
+  /* Bands, cards and photos */
+  --color-surface-inverse: #16120e;
+  --color-surface-accent: #9d174d;
+  --color-focus-ring-inverse: #f4789c;
+
+  /* Space between sections, fluid from 375 px to 1440 px */
+  --spacing-section: clamp(5rem, 3.944rem + 4.507vw, 8rem);
+}
+```
+
+Sprinkles' own tokens sit in a cascade layer (`theme`), so this unlayered
+rule always wins, with no `!important`.
+
+## Load the theme
+
+Load your theme **after** Sprinkles' CSS. Use one of the two ways to load
+Sprinkles, not both.
+
+With the precompiled stylesheet (no Tailwind):
+
+```css title="src/styles/global.css"
+@import '@webf/sprinkles/style.css';
+@import './theme.css';
+```
+
+With Tailwind CSS v4:
+
+```css title="src/styles/global.css"
+@import 'tailwindcss';
+@import '@webf/sprinkles/theme.css';
+@import './theme.css';
+```
+
+## Light and dark
+
+Every colour the generator writes has a light and a dark value, so a theme
+works in both. `color-scheme` on `<html>` picks which one shows; light is the
+default. See [Styling and theming](/getting-started/styling#light-and-dark-mode).
+
+The bands and the highlight look the same in both schemes: the dark band, the
+accent band, the photo scrim and the spark that sits on the dark band.
+
+To let visitors choose light, dark or the system setting, set `color-scheme`
+from their choice and remember it:
+
+```js
+const Key = 'color-scheme';
+
+// choice: 'light' | 'dark' | 'system'
+function applyScheme(choice) {
+  document.documentElement.style.colorScheme =
+    choice === 'system' ? 'light dark' : choice;
+}
+
+function setScheme(choice) {
+  try {
+    localStorage.setItem(Key, choice);
+  } catch {
+    // Storage can be blocked; the choice still applies for this visit.
+  }
+  applyScheme(choice);
+}
+
+let saved = 'light';
+try {
+  saved = localStorage.getItem(Key) ?? 'light';
+} catch {}
+applyScheme(saved);
+```
+
+Run the last lines in a small inline script in `<head>`, before the page
+paints, so a returning visitor doesn't see a flash of the wrong scheme.
+
+## Contrast, by construction
+
+Every colour comes from a ramp of 16 steps built to the same contrast steps
+as Spectrum 2's palette. A colour that is a Spectrum swatch uses Spectrum's
+own ramp; any other gets one generated around it. Each token then takes the
+first step that reads on every surface it sits on: 4.5:1 for text, 3:1 for
+focus rings.
+
+- **Your accent is used as it is** when it reads on the page, the quiet band
+  and cards, and takes white text. When it doesn't, the generator moves it to
+  the nearest darker step that does: a pale pink comes back as a deeper rose.
+  Hover and pressed are the next steps along the ramp.
+- **The highlight** moves to a lighter step if it doesn't read on the dark
+  band, and gets dark or white text, whichever reads on all its states.
+- **The scrim** must keep white text at 4.5:1 when it's laid at 56% over a
+  white photo, the least any block lays over one. A scrim that is too light
+  is an error, not a silent change.
+- An unknown input, or a value of the wrong kind, is an error that names it.
+
+## Colour rules
+
+The generator gives you accessible colours; these rules keep a site calm.
+
+- **No tinted fills.** No lilac, peach or cream backgrounds as decoration.
+  Surfaces are grey; `neutral` only warms or cools them a touch.
+- **One accent.** Links, primary buttons and small marks, and the accent
+  band where a site wants one.
+- **The spark only on the dark band.** The highlight never sits on the page
+  ground.
+- **No decorative chips.** A coloured [Badge](/feedback/badge) is for a real
+  status; categorical colours for real categories; `fillStyle='quiet'` for
+  descriptors.
+- **Flat by default.** Shadows only on layers that float (menus, dialogs),
+  unless the theme turns on raised cards.
+
+## Scope a theme to part of a page
+
+`--selector` writes the theme on any selector instead of `:root`. Only the
+elements inside it change:
+
+```sh
+npx sprinkles theme partner.json --selector '.partner' > src/styles/partner.css
+```
+
+```html
+<section class="partner">
+  <!-- Sprinkles components in here use the partner's theme. -->
+</section>
+```
+
+Use it for a landing page with its own look, or to preview a theme.
+
+## Switch between themes
+
+Generate each theme on an attribute of `<html>`, and set the attribute:
+
+```sh
+npx sprinkles theme studio.json --selector ":root[data-brand='studio']" > studio.css
+npx sprinkles theme gallery.json --selector ":root[data-brand='gallery']" > gallery.css
+```
+
+```js
+document.documentElement.dataset.brand = 'studio';
+
+// Back to the default theme.
+delete document.documentElement.dataset.brand;
+```
+
+The theme and the colour scheme are independent: `data-brand` picks the
+palette, `color-scheme` picks its light or dark half. Set both before the
+page paints. These docs switch themes the same way, with
+`data-sprinkles-theme`.
+
+## Keep classes on the scale
+
+Sprinkles' lint rule flags classes that leave the design scale in your own
+code too: arbitrary values (`text-[15px]`), fractional spacing (`gap-2.5`)
+and palette shades (`bg-purple-705`), in `class`, `class:list`, `classList`,
+props like `imageClass`, and class names kept in `cva()` tables.
+
+```js title="eslint.config.mjs"
+import sprinkles from '@webf/sprinkles/eslint';
+
+export default [
+  {
+    files: ['src/**/*.{ts,tsx,astro}'],
+    plugins: { sprinkles },
+    rules: { 'sprinkles/design-scale': 'error' },
+  },
+];
+```
+
+## Troubleshooting
+
+| Problem                                        | Cause and fix                                                                                                                       |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Nothing changes                                | The theme loads before Sprinkles, or sits in a layer earlier than `theme`. Import it after Sprinkles' CSS and keep it unlayered.    |
+| My edits to `theme.css` are gone               | It's generated. Change `theme.json` and run `sprinkles theme` again.                                                                |
+| The accent is darker than the brand colour     | The brand colour doesn't reach 4.5:1 on every surface, so the generator moved it to the nearest step that does.                     |
+| `scrim: … under 4.5:1`                         | Pick a darker scrim; near black with a hint of the brand works.                                                                     |
+| The page is light though dark values are there | Set `color-scheme` on `<html>`, for example `light dark` to follow the system. Light is the default.                                |
+| Cards have no shadow                           | Cards are flat by default. Set `"cards": "raised"`.                                                                                 |
+| A token I added has no effect                  | Components only read Sprinkles' token names. Use an input instead of inventing a token such as `--color-brand`.                     |
+| A scoped theme's call to action keeps the glow | The dark band's glow is worked out on `:root`. Scope the theme on `:root` with an attribute (above) when the band's colour changes. |
+
+The full token list and the rules behind it are in
+[`doc/design-tokens.md`](https://github.com/webf-run/sprinkles/blob/main/doc/design-tokens.md),
+and how the generator picks each colour is in
+[`doc/themes.md`](https://github.com/webf-run/sprinkles/blob/main/doc/themes.md).

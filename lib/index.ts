@@ -7,7 +7,11 @@ export { SearchField } from './components/SearchField';
 export { Spinner } from './components/Spinner';
 export { TextField } from './components/TextField';
 
-export type { BadgeProps, BadgeVariant } from './components/Badge';
+export type {
+  BadgeFillStyle,
+  BadgeProps,
+  BadgeVariant,
+} from './components/Badge';
 export type {
   ButtonProps,
   ButtonVariant,

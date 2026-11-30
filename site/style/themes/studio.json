@@ -1,0 +1,12 @@
+{
+  "accent": "#9d174d",
+  "highlight": "#f59e0b",
+  "neutral": "warm",
+  "inverse": "neutral",
+  "fonts": {
+    "heading": "ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', 'Arial Rounded MT Bold', Calibri, sans-serif"
+  },
+  "radius": "3xl",
+  "cards": "raised",
+  "density": "roomy"
+}

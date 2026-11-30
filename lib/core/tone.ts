@@ -150,3 +150,19 @@ export const ToneIconOnSubtle: Record<Tone, string> = {
   fuchsia: 'bg-surface text-fuchsia-subtle-foreground',
   yellow: 'bg-surface text-yellow-subtle-foreground',
 };
+
+/** A dot in the tone's bold colour. */
+export const ToneDot: Record<Tone, string> = {
+  accent: 'bg-accent',
+  neutral: 'bg-neutral',
+  informative: 'bg-informative',
+  positive: 'bg-positive',
+  notice: 'bg-notice',
+  negative: 'bg-negative',
+  highlight: 'bg-highlight',
+  seafoam: 'bg-seafoam',
+  indigo: 'bg-indigo',
+  purple: 'bg-purple',
+  fuchsia: 'bg-fuchsia',
+  yellow: 'bg-yellow',
+};

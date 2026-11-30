@@ -7,6 +7,8 @@ import ExampleBlock from '../../../playground/ExampleBlock.astro';
 
 import BasicOutput from '../../../examples/dot-tag/basic.eg.tsx';
 import basicCode from '../../../examples/dot-tag/basic.eg.tsx?raw';
+import VariantsOutput from '../../../examples/dot-tag/variants.eg.tsx';
+import variantsCode from '../../../examples/dot-tag/variants.eg.tsx?raw';
 
 ```tsx
 import { DotTag } from '@webf/sprinkles';
@@ -16,16 +18,30 @@ A quiet tag for a topic or a subject area. It isn't interactive; for a status, u
 
 ## Basic
 
+The bullet takes the text's colour.
+
 <ExampleBlock code={basicCode}>
   <BasicOutput />
 </ExampleBlock>
 
+## Dot colour
+
+`variant` colours the bullet with a tone. Use it only when the colour means
+something, such as `positive` for open and `negative` for closed; a topic
+needs no colour.
+
+<ExampleBlock code={variantsCode}>
+  <VariantsOutput />
+</ExampleBlock>
+
 ## Accessibility
 
-- The bullet is decorative and hidden from screen readers.
+- The bullet is decorative and hidden from screen readers, so the label must
+  say what a coloured bullet means ("Admissions open", not just a green dot).
 
 ## Props
 
-| Prop    | Type     | Default |
-| ------- | -------- | ------- |
-| `label` | `string` |         |
+| Prop      | Type                                           | Default         |
+| --------- | ---------------------------------------------- | --------------- |
+| `label`   | `string`                                       |                 |
+| `variant` | a role, `'highlight'`, or a categorical colour | the text colour |

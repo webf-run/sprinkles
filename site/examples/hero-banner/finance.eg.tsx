@@ -55,7 +55,7 @@ export default function Example() {
             {(service) => (
               <a
                 href={service.href}
-                class='group flex items-start gap-4 rounded-2xl border border-border-inverse bg-surface-inverse/90 p-5 text-foreground-inverse no-underline shadow-elevated motion-safe:transition-colors hover:bg-surface-inverse'
+                class='group flex items-start gap-4 rounded-2xl border border-border-inverse bg-surface-inverse/90 p-5 text-foreground-inverse no-underline shadow-raised motion-safe:transition-colors hover:bg-surface-inverse'
               >
                 <span class='grid size-11 shrink-0 place-items-center rounded-xl bg-foreground-inverse/20'>
                   <service.icon class='size-5' aria-hidden='true' />

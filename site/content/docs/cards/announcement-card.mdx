@@ -9,6 +9,8 @@ import CardOutput from '../../../examples/announcement-card/card.eg.tsx';
 import cardCode from '../../../examples/announcement-card/card.eg.tsx?raw';
 import ListOutput from '../../../examples/announcement-card/list.eg.tsx';
 import listCode from '../../../examples/announcement-card/list.eg.tsx?raw';
+import StatusOutput from '../../../examples/announcement-card/status.eg.tsx';
+import statusCode from '../../../examples/announcement-card/status.eg.tsx?raw';
 
 ```tsx
 import { AnnouncementCard, AnnouncementListItem } from '@webf/sprinkles';
@@ -18,8 +20,20 @@ import { AnnouncementCard, AnnouncementListItem } from '@webf/sprinkles';
 
 ## Card
 
+The `tag` above the title is a quiet, grey label, such as a category. Leave
+it out for none.
+
 <ExampleBlock code={cardCode}>
   <CardOutput />
+</ExampleBlock>
+
+## Status tag
+
+When the tag is a real status, `tagVariant` shows it as an outline badge in
+that colour: `notice` for "Closing soon", `positive` for "Open".
+
+<ExampleBlock code={statusCode}>
+  <StatusOutput />
 </ExampleBlock>
 
 ## List
@@ -40,7 +54,9 @@ Render the items inside a `<ul>`.
 | Prop                                              | Type                | Default |
 | ------------------------------------------------- | ------------------- | ------- |
 | `icon`                                            | a lucide-solid icon |         |
-| `eyebrow, caption, tag (card)`                    | `string`            |         |
+| `eyebrow, caption (card)`                         | `string`            |         |
+| `tag (card)`                                      | `string`, optional  |         |
+| `tagVariant (card)`                               | a Badge `variant`   | quiet   |
 | `title, subtitle, description`                    | `string`            |         |
 | `dateLabel, date, actionLabel, actionHref (card)` | `string`            |         |
 | `category, title, description, date (list item)`  | `string`            |         |

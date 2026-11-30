@@ -11,9 +11,13 @@ import AnatomyOutput from '../../../examples/badge/anatomy.eg.tsx';
 import CategoricalOutput from '../../../examples/badge/categorical.eg.tsx';
 import categoricalCode from '../../../examples/badge/categorical.eg.tsx?raw';
 import DoMeaning from '../../../examples/badge/do-meaning.eg.tsx';
+import DoQuiet from '../../../examples/badge/do-quiet.eg.tsx';
+import DontDecorative from '../../../examples/badge/dont-decorative.eg.tsx';
 import DontMeaning from '../../../examples/badge/dont-meaning.eg.tsx';
 import FillStylesOutput from '../../../examples/badge/fill-styles.eg.tsx';
 import fillStylesCode from '../../../examples/badge/fill-styles.eg.tsx?raw';
+import QuietOutput from '../../../examples/badge/quiet.eg.tsx';
+import quietCode from '../../../examples/badge/quiet.eg.tsx?raw';
 import SemanticOutput from '../../../examples/badge/semantic.eg.tsx';
 import semanticCode from '../../../examples/badge/semantic.eg.tsx?raw';
 import SizesOutput from '../../../examples/badge/sizes.eg.tsx';
@@ -74,6 +78,17 @@ that must stand out. `outline` draws only the border.
   <FillStylesOutput />
 </ExampleBlock>
 
+## Quiet
+
+`fillStyle='quiet'` is a grey hairline and muted text, whatever the
+`variant`. Use it for descriptors (a course's styles, a programme's
+subjects): they scan as a set without competing with the accent or with a
+real status.
+
+<ExampleBlock code={quietCode}>
+  <QuietOutput />
+</ExampleBlock>
+
 ## Sizes
 
 Badges are labels, not controls, so they sit half a step below the control
@@ -96,8 +111,8 @@ theme. The subtle fill turns into frosted glass.
 
 - A badge is plain text in a `<span>`; screen readers read its label in
   place. Don't rely on colour alone: the label must say the status.
-- Text and fill pass 4.5:1 in every variant and fill style in the default
-  theme (`pnpm check:tokens`).
+- Text and fill pass 4.5:1 in every variant and fill style, in every theme
+  the generator writes (`pnpm check:tokens`).
 - The icon is hidden from screen readers, since the label already says it.
 
 ## Do and don't
@@ -110,12 +125,20 @@ theme. The subtle fill turns into frosted glass.
   <DontMeaning slot='dont' />
 </DoDont>
 
+<DoDont
+  doText='Use quiet badges for descriptors; keep colour for a real status.'
+  dontText='Colour descriptors for decoration: they compete with the status badges and the accent.'
+>
+  <DoQuiet slot='do' />
+  <DontDecorative slot='dont' />
+</DoDont>
+
 ## Props
 
-| Prop          | Type                                           | Default     |
-| ------------- | ---------------------------------------------- | ----------- |
-| `variant`     | a role, `'highlight'`, or a categorical colour | `'neutral'` |
-| `fillStyle`   | `'bold' \| 'subtle' \| 'outline'`              | `'subtle'`  |
-| `size`        | `'s' \| 'm' \| 'l' \| 'xl'`                    | `'m'`       |
-| `staticColor` | `'white' \| 'black'`                           |             |
-| `icon`        | a lucide-solid icon                            |             |
+| Prop          | Type                                                           | Default     |
+| ------------- | -------------------------------------------------------------- | ----------- |
+| `variant`     | a role, `'highlight'`, or a categorical colour                 | `'neutral'` |
+| `fillStyle`   | `BadgeFillStyle`: `'bold' \| 'subtle' \| 'outline' \| 'quiet'` | `'subtle'`  |
+| `size`        | `'s' \| 'm' \| 'l' \| 'xl'`                                    | `'m'`       |
+| `staticColor` | `'white' \| 'black'`                                           |             |
+| `icon`        | a lucide-solid icon                                            |             |
