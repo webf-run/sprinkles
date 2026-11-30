@@ -5,7 +5,7 @@ export default function Example() {
     <Slider
       class='max-w-xs'
       label='Number of followers'
-      maxValue={1000000}
+      max={1000000}
       defaultValue={250000}
     />
   );

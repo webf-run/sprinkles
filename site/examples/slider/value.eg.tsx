@@ -10,13 +10,13 @@ export default function Example() {
       <Slider
         label='Cookies to buy'
         value={current()}
-        onChange={setCurrent}
-        onChangeEnd={setFinal}
+        onValueChange={setCurrent}
+        onValueChangeEnd={setFinal}
       />
       <p class='m-0 text-sm text-foreground-muted'>
-        onChange: {current()}
+        onValueChange: {current()}
         <br />
-        onChangeEnd: {final()}
+        onValueChangeEnd: {final()}
       </p>
     </div>
   );

@@ -5,7 +5,7 @@ export default function Example() {
     <Slider
       class='max-w-sm'
       label='Amount'
-      maxValue={150}
+      max={150}
       step={5}
       defaultValue={50}
     />

@@ -2,7 +2,7 @@
 title: RangeSlider
 description: Pick a range between two fixed bounds with two thumbs.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 import Anatomy from '../../../playground/Anatomy.astro';
@@ -35,8 +35,9 @@ import { RangeSlider } from '@webf/sprinkles';
 
 A range slider lets people pick a subset of a scale quickly, by dragging two
 thumbs: a price range, a time window. Use it when the lower and upper bounds
-never change. When the bounds are open ended, or people need an exact number,
-use two [NumberInputs](/fields/number-input) instead.
+never change. To pick one number, use a [Slider](/fields/slider). When the
+bounds are open ended, or people need an exact number, use two
+[NumberInputs](/fields/number-input) instead.
 
 ## Anatomy
 
@@ -101,17 +102,26 @@ the same line. Set `labelPosition='side'` to put the label before the track and
 the value after it, for a compact row. Without a visible label the value keeps
 its place, unless `hideValue` is set.
 
+The value is as wide as its longest possible text, so the track doesn't change
+length, and the thumbs don't jump, as the numbers grow or shrink.
+
 <ExampleBlock code={labelPositionCode}>
   <LabelPositionOutput client:load />
 </ExampleBlock>
 
 ## Track and thumb styles
 
-- `trackStyle`: `thin` (default) or `thick`. A thick track is easier to see and
-  to hit.
+- `trackStyle`: `thin` (4 px, the default) or `thick` (16 px). A thick track is
+  easier to see and to hit.
 - `thumbStyle`: `default` is a round handle; `precise` is a narrow bar, which
-  shows exactly where the value sits when choosing values close together.
-- `emphasized` fills the range with the accent colour instead of neutral.
+  shows exactly where the value sits when choosing values close together. Its
+  grab area is as wide as it is tall, so it is no harder to catch than the
+  round one.
+- `emphasized` fills the range with the accent colour instead of neutral. The
+  thumbs stay neutral.
+
+When both thumbs reach the maximum, the lower one comes to the front, since
+only it can move from there.
 
 <ExampleBlock code={stylesCode}>
   <StylesOutput client:load />
@@ -119,8 +129,10 @@ its place, unless `hideValue` is set.
 
 ## Sizes
 
-S, M, L and XL scale the label, the value, the track and the thumbs, and match
-the size scale of buttons and other fields. M is the default. The slider is as tall as those controls (24, 32, 40 and 48 px), so it lines up with a button or field beside it.
+S, M, L and XL scale the label, the value, the thumbs and the gaps, and match
+the size scale of buttons and other fields; the track keeps its thickness. M is
+the default. The slider is as tall as those controls (24, 32, 40 and 48 px), so
+it lines up with a button or field beside it.
 
 <ExampleBlock code={sizesCode}>
   <SizesOutput client:load />
