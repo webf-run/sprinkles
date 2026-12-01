@@ -21,7 +21,7 @@ export default defineConfig({
   outExtensions: () => ({ js: '.jsx', dts: '.d.ts' }),
 
   // Design tokens as Tailwind source, for apps that run Tailwind v4.
-  copy: 'lib/theme.css',
+  copy: ['lib/theme.css', { from: 'lib/tokens/*.css', to: 'dist/tokens' }],
 
   // Pre-compiled utilities for apps that don't run Tailwind.
   onSuccess: 'tailwindcss -i lib/style.css -o dist/style.css --minify',

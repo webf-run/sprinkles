@@ -14,7 +14,7 @@
  *     colour to them too.
  *   - `fills`: the step of `<hue>-background-color-default`, light and dark.
  *
- * Then run `pnpm tokens` to rebuild `lib/theme.css` and the docs' themes.
+ * Then run `pnpm tokens` to rebuild `lib/tokens/` and the docs' themes.
  *
  * Usage: node scripts/sync-spectrum.mjs
  */
@@ -135,8 +135,11 @@ const previous = (() => {
     return '';
   }
 })();
+
 const next = `${JSON.stringify(data, null, 2)}\n`;
+
 writeFileSync(out, next);
+
 console.log(
   previous === next
     ? `theme/spectrum.json is current (${data.source})`

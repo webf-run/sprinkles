@@ -1,85 +1,92 @@
 # Sprinkles
 
-Solid.js component library styled with Tailwind CSS v4, plus an Astro
-Starlight site that documents it. The design system is inspired by Adobe
-Spectrum 2; the token rules are in `doc/design-tokens.md`.
+Solid.js component library styled with Tailwind CSS v4, plus an Astro Starlight site that documents it. The design system is inspired by Adobe Spectrum 2; the token rules are in `doc/design-tokens.md`.
 
-- `lib/` — the library. Everything in here ships in the package.
-  - `core/` — shared conventions: the size scale, focus ring and motion
+## Repository Structure & Organization
+
+- `lib/`: the library. Everything in here ships in the package.
+  - `core/`: shared conventions: the size scale, focus ring and motion
     (`control.ts`), input styles (`field.ts`), tones (`tone.ts`), the
     marketing cards' look (`card.ts`), popovers and lists (`popover.ts`).
-  - `components/` — app controls; interactive ones are built on Ark UI.
-  - `blocks/` — marketing sections and cards for websites.
-  - `icons/` — brand marks only. Every other icon comes from `lucide-solid`,
+  - `components/`: app controls; interactive ones are built on Ark UI.
+  - `blocks/`: marketing sections and cards for websites.
+  - `icons/`: brand marks only. Every other icon comes from `lucide-solid`,
     imported one by one (`lucide-solid/icons/arrow-right`).
-- `eslint/` — the `design-scale` lint rule, shipped as
+- `eslint/`: the `design-scale` lint rule, shipped as
   `@webf/sprinkles/eslint` so sites stay on the scale too. It lives outside
   `lib/` because Tailwind scans `lib/`, and the rule's example class names
   would become utilities. `pnpm test` runs its fixtures.
-- `theme/` — the theme generator (`generate.js`), the `sprinkles theme` CLI
+- `theme/`: the theme generator (`generate.js`), the `sprinkles theme` CLI
   (`cli.js`), Spectrum 2's palette data (`spectrum.json`) and the default
   theme's inputs (`default.json`). Ships; outside `lib/` for the same reason
   as `eslint/`. See `doc/themes.md`.
-- `scripts/` — `sync-spectrum.mjs`, `build-tokens.mjs` and
+- `scripts/`: `sync-spectrum.mjs`, `build-tokens.mjs` and
   `check-tokens.mjs`. Nothing in here ships.
-- `site/` — the docs site. Nothing in here ships.
+- `site/`: the docs site. Nothing in here ships.
 
 The site imports from `lib/`; nothing in `lib/` refers to `site/`.
 
 ## How the library is built
 
-`pnpm build:lib` runs tsdown (see `tsdown.config.ts`) and writes `dist/`:
+`pnpm build:lib` runs `tsdown` and writes `dist/`:
 
 | Output            | What it is                                                   |
 | ----------------- | ------------------------------------------------------------ |
 | `dist/index.jsx`  | All components, TypeScript stripped, **JSX left uncompiled** |
 | `dist/index.d.ts` | Bundled type declarations                                    |
-| `dist/theme.css`  | Copy of `lib/theme.css`                                      |
+| `dist/theme.css`  | Copy of `lib/theme.css`, with `lib/tokens/` in `dist/tokens` |
 | `dist/style.css`  | `lib/style.css` compiled by the Tailwind CLI                 |
 
-The JSX is left uncompiled on purpose. Solid compiles differently for the
-browser and the server, so the app using Sprinkles compiles it with its own
-Solid setup (vite-plugin-solid, `@astrojs/solid-js`, SolidStart). One build
-works for client rendering, SSR and hydration. Don't add a second build or a
-Solid compiler plugin to tsdown.
+The JSX is left uncompiled on purpose. Solid compiles differently for the browser and the server, so the app using Sprinkles compiles it with its own Solid setup (vite-plugin-solid, `@astrojs/solid-js`, SolidStart). One build works for client rendering, SSR and hydration. Don't add a second build or a Solid compiler plugin to tsdown.
 
 ## Stylesheets
 
 ```
 lib/
-  theme.css    design tokens: the single source of truth
+  theme.css    design tokens: imports tokens/, plus the Tailwind setup
+  tokens/      the tokens, one file per tier or scale
   style.css    entry for the precompiled dist/style.css
 site/style/
   custom.css   the docs site's stylesheet (Starlight + Tailwind)
 ```
 
-### `lib/theme.css`: design tokens
+### `lib/theme.css` and `lib/tokens/`: design tokens
+
+`lib/theme.css` is what apps import. It imports the token files, then sets up
+Tailwind: `@source`, the Ark state variants and the hand-written utilities.
+
+| File              | Holds                                                                         |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `primitives.css`  | generated: the Spectrum 2 swatches; only tokens refer to them                 |
+| `semantic.css`    | generated: colour with meaning (roles, surfaces, text, borders, focus, bands) |
+| `categorical.css` | generated: colour as a label (seafoam, indigo, purple, fuchsia, yellow)       |
+| `options.css`     | generated: the theme's fonts, section spacing and card shadow                 |
+| `scales.css`      | overlay shadow, containers, fluid type, leading, tracking, the band's glow    |
+| `motion.css`      | easing and overlay animations                                                 |
 
 - `@theme static` emits every token as a CSS variable on `:root` inside
   `@layer theme`, so an app's own unlayered `:root { --color-accent: … }`
   always overrides it.
 - Each `--color-*` token becomes Tailwind utilities (`--color-accent` →
   `bg-accent`, `text-accent`, …).
-- `@theme` holds the type, spacing, radius and shadow scales.
 - `@source '.'` points Tailwind at the components. It resolves to `lib/` in
   this repo and to `dist/` once published, so an app that imports
   `@webf/sprinkles/theme.css` needs no extra `@source` line.
 
-Add new tokens here. Don't create another token file. Components use
-semantic and categorical tokens only, never palette primitives, and stay on
-the scale: `pnpm lint` and `pnpm check:tokens` enforce both.
+Tokens live in `lib/tokens/` and nowhere else. Components use semantic and
+categorical tokens only, never palette primitives, and stay on the scale:
+`pnpm lint` and `pnpm check:tokens` enforce both.
 
-Colour tokens, fonts, section spacing and the card shadow are **generated**:
-they sit between the `generated` markers and come from `theme/default.json`
-through `theme/generate.js`. Never edit that region; change the inputs or the
-generator and run the scripts:
+The generated files come from `theme/default.json` through
+`theme/generate.js`. Never edit them; change the inputs or the generator and
+run the scripts:
 
-| Script               | Does                                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| `pnpm tokens`        | Writes the generated regions and `site/style/themes/<name>.css` from `<name>.json`            |
-| `pnpm sync:spectrum` | Reads the pinned `@adobe/spectrum-tokens` into `theme/spectrum.json`; run `pnpm tokens` after |
-| `pnpm check:tokens`  | Fails on stale generated files, then checks names and contrast for every theme                |
-| `pnpm test`          | The generator's and the lint rule's tests                                                     |
+| Script               | Does                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------- |
+| `pnpm tokens`        | Writes the generated files in `lib/tokens/` and `site/style/themes/<name>.css` from `<name>.json` |
+| `pnpm sync:spectrum` | Reads the pinned `@adobe/spectrum-tokens` into `theme/spectrum.json`; run `pnpm tokens` after     |
+| `pnpm check:tokens`  | Fails on stale generated files, then checks names and contrast for every theme                    |
+| `pnpm test`          | The generator's and the lint rule's tests                                                         |
 
 ### `lib/style.css`: precompiled stylesheet
 
@@ -115,8 +122,9 @@ links and lists instead of relying on Preflight:
 
 ## Watch mode
 
-`pnpm dev:lib` runs `tsdown --watch` and rebuilds on component and
-`lib/theme.css` changes. Restart it after editing `lib/style.css` itself.
+`pnpm dev:lib` runs `tsdown --watch` and rebuilds on component,
+`lib/theme.css` and `lib/tokens/` changes. Restart it after editing
+`lib/style.css` itself.
 
 ## Component rules
 

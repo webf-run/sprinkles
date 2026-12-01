@@ -14,12 +14,16 @@
  * Usage:
  *   node scripts/check-tokens.mjs [lib/theme.css] [--theme site/style/themes/x.css …]
  *
+ * A base file that imports others (`lib/theme.css`) is checked through the
+ * token files it imports; its own declarations are not tokens.
+ *
  * Each `--theme` file holds a site's overrides (any selector); its values are
  * laid over the base tokens and every contrast pair is checked again, so a
  * site's theme can't ship an unreadable pairing either. The generator meets
  * these by construction; this checks what it wrote, and any hand-made theme.
  */
 import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 import { contrast, isHex, over } from '../theme/colour.js';
 
@@ -54,13 +58,21 @@ const fail = (message) => {
   failed = true;
 };
 
-function declarations(file) {
-  const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const uncommented = (file) =>
+  readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-  return [...css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)].map((m) => [
-    m[1],
-    m[2].replace(/\s+/g, ' ').trim().toLowerCase(),
-  ]);
+function declarations(file) {
+  return [...uncommented(file).matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)].map(
+    (m) => [m[1], m[2].replace(/\s+/g, ' ').trim().toLowerCase()]
+  );
+}
+
+/** The files `file` imports by relative path, followed; `file` itself if none. */
+function tokenFiles(file) {
+  const imports = [
+    ...uncommented(file).matchAll(/@import\s+['"](\.\.?\/[^'"]+)['"]/g),
+  ].map((m) => join(dirname(file), m[1]));
+  return imports.length > 0 ? imports.flatMap(tokenFiles) : [file];
 }
 
 // ---------------------------------------------------------------------------
@@ -68,8 +80,10 @@ function declarations(file) {
 // ---------------------------------------------------------------------------
 
 const base = new Map();
+// Across every base file: one value, one token.
+const seen = new Map();
 
-for (const file of files) {
+for (const file of files.flatMap(tokenFiles)) {
   const tokens = declarations(file);
 
   for (const [name] of tokens) {
@@ -81,8 +95,6 @@ for (const file of files) {
       );
     }
   }
-
-  const seen = new Map();
 
   for (const [name, value] of tokens) {
     base.set(name, value);

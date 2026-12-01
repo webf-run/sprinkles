@@ -32,8 +32,10 @@ const separator = cva('m-0 box-border shrink-0 p-0', {
 
 export interface SeparatorProps {
   orientation?: 'horizontal' | 'vertical';
+
   /** `s` (1 px) for most breaks, `m` (2 px) between groups, `l` (4 px) under a page or section title. */
   size?: SeparatorSize;
+
   /** A purely visual line, hidden from screen readers. Use it when the line only echoes a break that headings or layout already make. */
   decorative?: boolean;
   class?: string;

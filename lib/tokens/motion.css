@@ -1,0 +1,65 @@
+/*
+ * Motion: two curves and the overlay animations. Durations are Tailwind's
+ * duration-100 (fast), duration-200 (standard) and duration-300 (slow).
+ * Components animate through `motion-safe:`, so prefers-reduced-motion
+ * turns motion off.
+ */
+@theme static {
+  --ease-standard: cubic-bezier(0.45, 0, 0.4, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  /* Enter and exit animations for overlays. Ark keeps a closing overlay
+     mounted until its animation (not a transition) ends, so exits need
+     keyframes. Use them under `motion-safe:` with `state-open:` and
+     `state-closed:`. */
+  --animate-fade-in: fade-in 150ms var(--ease-standard);
+  --animate-fade-out: fade-out 100ms var(--ease-standard) forwards;
+  --animate-pop-in: pop-in 200ms var(--ease-emphasized);
+  --animate-pop-out: pop-out 100ms var(--ease-standard) forwards;
+  --animate-slide-in-start: slide-in-start 250ms var(--ease-emphasized);
+  --animate-slide-out-start: slide-out-start 200ms var(--ease-standard) forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes slide-in-start {
+    from {
+      translate: -100% 0;
+    }
+  }
+  @keyframes slide-out-start {
+    to {
+      translate: -100% 0;
+    }
+  }
+
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}

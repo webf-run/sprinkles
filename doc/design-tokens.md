@@ -1,7 +1,7 @@
 # Design tokens
 
-`lib/theme.css` is the only source of design tokens for Sprinkles and for
-every app that uses it. The design follows **Adobe Spectrum 2**: its palette,
+`lib/tokens/`, imported by `lib/theme.css`, is the only source of design
+tokens for Sprinkles and for every app that uses it. The design follows **Adobe Spectrum 2**: its palette,
 its roles and states, one size scale, and accessibility built in. A site
 doesn't pick colour values; it gives a few brand decisions and the generator
 writes the rest ([themes.md](themes.md)).
@@ -32,7 +32,7 @@ app backgrounds (`layer-1`, `layer-2`, `pasteboard`) aren't adopted; its
 4. Names describe a role, never an appearance or a place: `accent`,
    `surface-quiet`, `foreground-subtle`. Website surfaces are named by their
    role on the page, not by depth.
-5. One value, one token. Check `theme.css` before adding anything.
+5. One value, one token. Check `lib/tokens/` before adding anything.
 6. A palette primitive may not reuse one of Tailwind's own colour names
    (`red-600` would silently restyle an app's `bg-red-600`); `check:tokens`
    enforces it.
@@ -146,9 +146,11 @@ themes (`site/style/themes/*.css`).
 
 ## Generated tokens
 
-The colours, fonts, section spacing and card shadow sit between the
-`generated` markers in `lib/theme.css`. Don't edit them; edit
-`theme/default.json` or `theme/generate.js` and run `pnpm tokens`.
+The colours, fonts, section spacing and card shadow are generated into
+`lib/tokens/`: `primitives.css`, `semantic.css`, `categorical.css` and
+`options.css`. Don't edit them; edit `theme/default.json` or
+`theme/generate.js` and run `pnpm tokens`. `scales.css` and `motion.css` are
+hand-written.
 
 - `pnpm sync:spectrum` reads the pinned `@adobe/spectrum-tokens` and writes
   `theme/spectrum.json`.
@@ -203,5 +205,5 @@ hand-picked palette.
 4. A colour goes through `theme/generate.js`: pick it from a ramp by
    contrast against what it sits on, add its pairs to
    `scripts/check-tokens.mjs`, and run `pnpm tokens`. Anything else is
-   hand-written in `lib/theme.css`, outside the generated regions.
+   hand-written in `lib/tokens/scales.css` or `lib/tokens/motion.css`.
 5. Run `pnpm check:tokens`, `pnpm lint` and `pnpm test`.

@@ -2,7 +2,7 @@
 
 A site's theme is a few brand decisions in a JSON file. `sprinkles theme`
 (`theme/cli.js`) turns them into every themed token, light and dark, checked
-for WCAG 2.2 AA. The default theme in `lib/theme.css` comes from the same code
+for WCAG 2.2 AA. The default theme in `lib/tokens/` comes from the same code
 (`theme/generate.js`), fed `theme/default.json`. The docs page "Make a theme"
 is the user's guide; this file is the reference.
 
@@ -88,12 +88,16 @@ lays over one; a lighter scrim is an error.
 
 ## Output
 
-- **Base** (`renderBase`, for `lib/theme.css`): the Spectrum swatches used,
-  as palette primitives `--color-<hue>-<shade>` where the shade is
-  1000 − 10 × L\* (moved up one if taken or if it's one of Tailwind's steps),
-  with the Spectrum name in a comment; then every themed token referring to
-  them. `--shadow-raised` goes in a separate region in plain `:root`,
-  because Tailwind writes a shadow token's value into its class.
+- **Base** (`renderBase`, for `lib/tokens/`): one file per tier.
+  - `primitives.css`: the Spectrum swatches used, as palette primitives
+    `--color-<hue>-<shade>` where the shade is 1000 − 10 × L\* (moved up one
+    if taken or if it's one of Tailwind's steps), with the Spectrum name in a
+    comment.
+  - `semantic.css` and `categorical.css`: the colour tokens referring to
+    them.
+  - `options.css`: fonts, section spacing and the radius scale, plus
+    `--shadow-raised` in plain `:root`, outside `@theme`, because Tailwind
+    writes a shadow token's value into its class.
 - **Site** (`renderSite`, the CLI): only the tokens whose values differ from
   the default theme, as hex, on `:root` or `--selector`.
 
@@ -103,9 +107,9 @@ lays over one; a lighter scrim is an error.
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `sprinkles theme x.json [--selector s] [--out f]` | Writes a site's theme to stdout or `f`.                                                                                                  |
 | `pnpm sync:spectrum`                              | Reads the pinned `@adobe/spectrum-tokens` and writes `theme/spectrum.json`. Then run `pnpm tokens`.                                      |
-| `pnpm tokens`                                     | Writes the generated regions of `lib/theme.css` and `site/style/themes/<name>.css` from `<name>.json`.                                   |
+| `pnpm tokens`                                     | Writes the generated files in `lib/tokens/` and `site/style/themes/<name>.css` from `<name>.json`.                                       |
 | `pnpm check:tokens`                               | Fails if a generated file is stale, then checks naming, duplicates and every contrast pair, light and dark, for the base and each theme. |
 | `pnpm test`                                       | Runs the generator's and the lint rule's tests.                                                                                          |
 
 To update Spectrum: bump `@adobe/spectrum-tokens` (an exact version), run
-`pnpm sync:spectrum && pnpm tokens`, and review the diff of `lib/theme.css`.
+`pnpm sync:spectrum && pnpm tokens`, and review the diff of `lib/tokens/`.

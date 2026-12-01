@@ -768,10 +768,19 @@ function grouped(list) {
  */
 const RootOnly = new Set(['shadow-raised']);
 
+/** The file in `lib/tokens/` each group goes in; any other group is `semantic`. */
+const BaseFiles = /** @type {const} */ ({
+  categorical: 'categorical',
+  type: 'options',
+  space: 'options',
+  shape: 'options',
+});
+
 /**
- * The default theme, for `lib/theme.css`: `theme` (inside `@theme static`)
- * holds its palette primitives and every themed token referring to them;
- * `root` holds the tokens that sit outside `@theme`.
+ * The default theme, for `lib/tokens/`: the body of each generated file.
+ * `primitives` holds the Spectrum swatches the tokens use; `semantic`,
+ * `categorical` and `options` the tokens referring to them (inside
+ * `@theme static`); `root` the option tokens that sit outside `@theme`.
  */
 export function renderBase() {
   const all = tokens();
@@ -784,10 +793,8 @@ export function renderBase() {
     return `var(--color-${/** @type {{ name: string }} */ (names.get(swatch.hex)).name})`;
   };
 
-  const lines = [
-    `/* Palette primitives: the Spectrum 2 swatches the tokens use`,
-    `   (${spectrum.source}). Only tokens refer to them. */`,
-  ];
+  /** @type {string[]} */
+  const palette = [];
   const sorted = [...names.entries()].sort(([, a], [, b]) => {
     const [fa, sa] = a.name.split('-');
     const [fb, sb] = b.name.split('-');
@@ -796,23 +803,43 @@ export function renderBase() {
   let family = '';
   for (const [hex, { name, sources }] of sorted) {
     const next = name.split('-')[0];
-    if (family && next !== family) lines.push('');
+    if (family && next !== family) palette.push('');
     family = next;
-    lines.push(`--color-${name}: ${hex}; /* ${[...sources].join(', ')} */`);
+    palette.push(`--color-${name}: ${hex}; /* ${[...sources].join(', ')} */`);
   }
 
-  for (const [group, members] of grouped(list)) {
-    lines.push(
-      '',
-      `/* ${Groups[/** @type {keyof typeof Groups} */ (group)]} */`
-    );
-    for (const token of members)
-      lines.push(`${property(token)}: ${render(token.value, ref)};`);
-  }
+  /** @type {Record<'semantic' | 'categorical' | 'options', [string, Token[]][]>} */
+  const files = { semantic: [], categorical: [], options: [] };
+  for (const [group, members] of grouped(list))
+    files[
+      BaseFiles[/** @type {keyof typeof BaseFiles} */ (group)] ?? 'semantic'
+    ].push([group, members]);
+  /** @param {[string, Token[]][]} groups */
+  const body = (groups) =>
+    groups
+      .map(([group, members]) => {
+        const lines = members.map(
+          (token) => `${property(token)}: ${render(token.value, ref)};`
+        );
+        // A file of one group: its header already says what it is.
+        if (groups.length > 1)
+          lines.unshift(
+            `/* ${Groups[/** @type {keyof typeof Groups} */ (group)]} */`
+          );
+        return lines.join('\n');
+      })
+      .join('\n\n');
+
   const root = all
     .filter((token) => RootOnly.has(token.name))
     .map((token) => `${property(token)}: ${render(token.value, ref)};`);
-  return { theme: lines.join('\n'), root: root.join('\n') };
+  return {
+    primitives: palette.join('\n'),
+    semantic: body(files.semantic),
+    categorical: body(files.categorical),
+    options: body(files.options),
+    root: root.join('\n'),
+  };
 }
 
 /**

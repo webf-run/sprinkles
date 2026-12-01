@@ -1,0 +1,89 @@
+/*
+ * Depth, layout and type scales, added to Tailwind's own (spacing, radius,
+ * text-xs … text-9xl), which are kept.
+ */
+@theme static {
+  /* ------------------------------------------------------------------ */
+  /* Foundation: depth and layout                                       */
+  /* ------------------------------------------------------------------ */
+
+  /* Radius: Tailwind's scale. Controls use rounded-md (S), rounded-lg (M)
+     and rounded-xl (L, XL); surfaces use rounded-2xl. A theme's `radius`
+     scales all of it. */
+
+  /* Floats popovers, menus and dialogs above everything (Spectrum's
+     "elevated"). A card's shadow is `--shadow-raised` (options.css). */
+  --shadow-overlay:
+    0 12px 32px -4px
+      light-dark(
+        color-mix(in srgb, var(--color-black) 16%, transparent),
+        color-mix(in srgb, var(--color-black) 56%, transparent)
+      ),
+    0 2px 6px 0
+      light-dark(
+        color-mix(in srgb, var(--color-black) 8%, transparent),
+        color-mix(in srgb, var(--color-black) 32%, transparent)
+      );
+
+  /* Page-width containers: continue Tailwind's scale (7xl = 80rem). */
+  --container-8xl: 100rem;
+  --container-9xl: 120rem;
+
+  /* ------------------------------------------------------------------ */
+  /* Website: type and the inverse band's glow                          */
+  /* ------------------------------------------------------------------ */
+
+  /* Fluid font-size scale (375px to 1440px viewports). Each step carries
+     its own line-height and letter-spacing. Named `fluid` so it never
+     collides with Tailwind's fixed text-xs ... text-9xl. */
+  --text-fluid-xs: clamp(0.75rem, 0.728rem + 0.094vw, 0.8125rem);
+  --text-fluid-xs--line-height: 1.3;
+  --text-fluid-xs--letter-spacing: 0.08em;
+  --text-fluid-sm: clamp(0.875rem, 0.853rem + 0.094vw, 0.9375rem);
+  --text-fluid-sm--line-height: 1.55;
+  --text-fluid-sm--letter-spacing: 0em;
+  --text-fluid-md: clamp(1rem, 0.978rem + 0.094vw, 1.0625rem);
+  --text-fluid-md--line-height: 1.65;
+  --text-fluid-md--letter-spacing: 0em;
+  --text-fluid-lg: clamp(1.0625rem, 0.996rem + 0.282vw, 1.25rem);
+  --text-fluid-lg--line-height: 1.55;
+  --text-fluid-lg--letter-spacing: 0em;
+  --text-fluid-xl: clamp(1.125rem, 1.081rem + 0.188vw, 1.25rem);
+  --text-fluid-xl--line-height: 1.35;
+  --text-fluid-xl--letter-spacing: 0em;
+  --text-fluid-2xl: clamp(1.375rem, 1.243rem + 0.563vw, 1.75rem);
+  --text-fluid-2xl--line-height: 1.25;
+  --text-fluid-2xl--letter-spacing: -0.01em;
+  --text-fluid-3xl: clamp(1.5rem, 1.324rem + 0.751vw, 2rem);
+  --text-fluid-3xl--line-height: 1.1;
+  --text-fluid-3xl--letter-spacing: -0.01em;
+  --text-fluid-4xl: clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem);
+  --text-fluid-4xl--line-height: 1.15;
+  --text-fluid-4xl--letter-spacing: -0.015em;
+  --text-fluid-5xl: clamp(2.25rem, 1.81rem + 1.878vw, 3.5rem);
+  --text-fluid-5xl--line-height: 1.08;
+  --text-fluid-5xl--letter-spacing: -0.02em;
+
+  /* Line-height and letter-spacing steps for the type roles. */
+  --leading-110: 1.1;
+  --leading-115: 1.15;
+  --leading-120: 1.2;
+  --leading-126: 1.26;
+  --leading-143: 1.43;
+  --leading-145: 1.45;
+  --leading-150: 1.5;
+  --leading-160: 1.6;
+  --leading-165: 1.65;
+  --tracking-tight-20: -0.02em;
+  --tracking-tight-30: -0.03em;
+  --tracking-tight-8: -0.008em;
+  --tracking-wide-130: 0.13em;
+  --tracking-wide-140: 0.14em;
+
+  /* Derived from surface-inverse, so a theme's dark band brings its own glow. */
+  --background-image-glow: radial-gradient(
+    50% 50% at 50% 50%,
+    var(--color-surface-inverse) 0%,
+    color-mix(in srgb, var(--color-surface-inverse) 70%, black) 100%
+  );
+}
