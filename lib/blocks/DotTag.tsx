@@ -1,11 +1,17 @@
+import { type Tone, ToneDot } from '../core/tone';
 import { cn } from '../utils';
 
 export interface DotTagProps {
   label: string;
+  /**
+   * The dot's colour. Leave it out for a dot in the text's colour; pick a
+   * tone only when the colour means something (`positive` for open).
+   */
+  variant?: Tone;
   class?: string;
 }
 
-/** Outlined tag with a bullet in the highlight colour. */
+/** Outlined tag with a bullet. */
 export function DotTag(props: DotTagProps) {
   return (
     <span
@@ -17,7 +23,10 @@ export function DotTag(props: DotTagProps) {
     >
       <span
         aria-hidden='true'
-        class='size-2 shrink-0 rounded-full bg-highlight'
+        class={cn(
+          'size-2 shrink-0 rounded-full',
+          props.variant ? ToneDot[props.variant] : 'bg-current'
+        )}
       />
       {props.label}
     </span>

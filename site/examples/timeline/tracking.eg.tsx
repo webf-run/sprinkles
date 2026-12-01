@@ -2,7 +2,7 @@ import { Card, CardBody, Timeline } from '@webf/sprinkles';
 
 export default function Example() {
   return (
-    <Card class='w-full max-w-md' elevated>
+    <Card class='w-full max-w-md'>
       <CardBody>
         <h3 class='m-0 font-heading text-fluid-xl font-semibold text-foreground-strongest'>
           Order #48213

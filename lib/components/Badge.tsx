@@ -8,16 +8,25 @@ import { cn } from '../utils';
 
 export type BadgeVariant = Tone;
 
-const StaticFills: Record<StaticColor, Record<FillStyle, string>> = {
+/**
+ * `bold`, `subtle` and `outline` show the variant's colour. `quiet` is a
+ * grey hairline and muted text whatever the variant: a descriptor (a
+ * programme, a skill), not a status.
+ */
+export type BadgeFillStyle = FillStyle | 'quiet';
+
+const StaticFills: Record<StaticColor, Record<BadgeFillStyle, string>> = {
   white: {
     bold: 'bg-white text-black',
     subtle: 'border-white/24 bg-white/16 text-white backdrop-blur-sm',
     outline: 'border-white text-white',
+    quiet: 'border-white/40 text-white',
   },
   black: {
     bold: 'bg-black text-white',
     subtle: 'border-black/16 bg-black/8 text-black backdrop-blur-sm',
     outline: 'border-black text-black',
+    quiet: 'border-black/24 text-black',
   },
 };
 
@@ -31,7 +40,12 @@ const badge = cva(
         l: 'h-7 gap-2 px-3 text-sm',
         xl: 'h-8 gap-2 px-4 text-sm',
       },
-      fillStyle: { bold: '', subtle: '', outline: 'bg-surface' },
+      fillStyle: {
+        bold: '',
+        subtle: '',
+        outline: 'bg-surface',
+        quiet: 'border-border font-normal',
+      },
     },
     defaultVariants: { size: 'm', fillStyle: 'subtle' },
   }
@@ -45,9 +59,9 @@ const IconSizes: Record<Size, string> = {
 };
 
 export interface BadgeProps {
-  /** A semantic role, `highlight`, or a categorical colour. */
+  /** A semantic role, `highlight`, or a categorical colour. `quiet` badges ignore it. */
   variant?: BadgeVariant;
-  fillStyle?: FillStyle;
+  fillStyle?: BadgeFillStyle;
   size?: Size;
   /** Over photos or colour: white or black regardless of the theme. */
   staticColor?: StaticColor;
@@ -64,10 +78,13 @@ export interface BadgeProps {
 export function Badge(props: BadgeProps) {
   const fill = () => props.fillStyle ?? 'subtle';
   const size = () => props.size ?? 'm';
-  const colour = () =>
-    props.staticColor
-      ? StaticFills[props.staticColor][fill()]
-      : ToneFill[toTone(props.variant)][fill()];
+  const colour = () => {
+    if (props.staticColor) return StaticFills[props.staticColor][fill()];
+    const style = fill();
+    return style === 'quiet'
+      ? 'text-foreground-muted'
+      : ToneFill[toTone(props.variant)][style];
+  };
 
   return (
     <span

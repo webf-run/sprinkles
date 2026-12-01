@@ -4,12 +4,13 @@ import { Dynamic } from 'solid-js/web';
 import { FocusRing } from '../core/control';
 import { cn } from '../utils';
 
+/** Flat or raised as the theme says (`cards` in doc/themes.md): `shadow-raised` is none on a flat theme. */
 const CardBase =
-  'box-border flex min-w-0 flex-col gap-4 rounded-2xl border border-border-muted bg-surface py-6 text-foreground';
+  'box-border flex min-w-0 flex-col gap-4 rounded-2xl border border-border-muted bg-surface py-6 text-foreground shadow-raised';
 
-/** A linked card answers the pointer as a whole: a stronger edge and a lift on hover, a tint while pressed. */
+/** A linked card answers the pointer as a whole: a stronger edge on hover, a tint while pressed. */
 const CardLink = [
-  'cursor-pointer no-underline hover:border-border hover:shadow-elevated active:bg-surface-muted active:shadow-none',
+  'cursor-pointer no-underline hover:border-border active:bg-surface-muted',
   'motion-safe:transition motion-safe:duration-200 motion-safe:ease-standard',
   FocusRing,
 ].join(' ');
@@ -17,8 +18,6 @@ const CardLink = [
 export interface CardProps {
   /** The element for an unlinked card: `article` for self-contained content, `li` inside a list of cards. */
   as?: 'div' | 'article' | 'section' | 'li';
-  /** Lifts the card off the page with the `elevated` shadow. */
-  elevated?: boolean;
   /** Makes the whole card one link. Don't put buttons or other links inside a linked card. */
   href?: string;
   target?: string;
@@ -36,20 +35,9 @@ export interface CardProps {
  * and the card spaces them evenly.
  */
 export function Card(props: CardProps) {
-  const [local, rest] = splitProps(props, [
-    'as',
-    'elevated',
-    'href',
-    'class',
-    'children',
-  ]);
+  const [local, rest] = splitProps(props, ['as', 'href', 'class', 'children']);
   const classes = () =>
-    cn(
-      CardBase,
-      local.elevated && 'shadow-elevated',
-      local.href !== undefined && CardLink,
-      local.class
-    );
+    cn(CardBase, local.href !== undefined && CardLink, local.class);
 
   return (
     <Show

@@ -6,7 +6,7 @@ import { Button } from '../components/Button';
 import { cn } from '../utils';
 
 /** The band a call-to-action section sits on. */
-export type CtaSectionSurface = 'inverse' | 'muted' | 'default';
+export type CtaSectionSurface = 'inverse' | 'accent' | 'muted' | 'default';
 
 const Surfaces: Record<
   CtaSectionSurface,
@@ -17,8 +17,13 @@ const Surfaces: Record<
     title: 'text-foreground-inverse',
     description: 'text-foreground-inverse/80',
   },
+  accent: {
+    root: 'bg-surface-accent',
+    title: 'text-foreground-inverse',
+    description: 'text-foreground-inverse/80',
+  },
   muted: {
-    root: 'bg-surface-muted',
+    root: 'bg-surface-quiet',
     title: 'text-foreground-strongest',
     description: 'text-foreground-muted',
   },
@@ -38,7 +43,10 @@ export interface CtaSectionProps {
   primaryHref: string;
   secondaryLabel?: string;
   secondaryHref?: string;
-  /** `inverse` (default) is a dark band; `muted` and `default` are light. */
+  /**
+   * `inverse` (default) is the dark band and `accent` the accent band, both
+   * with white text; `muted` (the quiet band) and `default` are light.
+   */
   surface?: CtaSectionSurface;
   class?: string;
 }
@@ -47,7 +55,8 @@ export interface CtaSectionProps {
 export function CtaSection(props: CtaSectionProps) {
   const surface = () => props.surface ?? 'inverse';
   const colours = () => Surfaces[surface()];
-  const inverse = () => surface() === 'inverse';
+  // White text and controls on either dark band.
+  const onBand = () => surface() === 'inverse' || surface() === 'accent';
   const titleId = `cta-section-${createUniqueId()}`;
 
   return (
@@ -55,12 +64,12 @@ export function CtaSection(props: CtaSectionProps) {
       aria-labelledby={titleId}
       class={cn('w-full', colours().root, props.class)}
     >
-      <div class='mx-auto box-border flex w-full max-w-4xl flex-col items-center px-4 py-16 text-center sm:px-6 md:py-24'>
+      <div class='mx-auto box-border flex w-full max-w-4xl flex-col items-center px-4 py-section text-center sm:px-6'>
         <Show when={props.eyebrow}>
           <Badge
             size='l'
             variant='accent'
-            staticColor={inverse() ? 'white' : undefined}
+            staticColor={onBand() ? 'white' : undefined}
             class='mb-6'
           >
             {props.eyebrow}
@@ -93,7 +102,7 @@ export function CtaSection(props: CtaSectionProps) {
             href={props.primaryHref}
             size='xl'
             iconEnd={ArrowRight}
-            staticColor={inverse() ? 'white' : undefined}
+            staticColor={onBand() ? 'white' : undefined}
           >
             {props.primaryLabel}
           </Button>
@@ -103,7 +112,7 @@ export function CtaSection(props: CtaSectionProps) {
               size='xl'
               variant='secondary'
               fillStyle='outline'
-              staticColor={inverse() ? 'white' : undefined}
+              staticColor={onBand() ? 'white' : undefined}
             >
               {props.secondaryLabel}
             </Button>

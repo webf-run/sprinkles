@@ -29,7 +29,7 @@ export default function Example() {
         >
           <For each={countdown}>
             {(unit) => (
-              <li class='rounded-2xl border border-border-inverse bg-surface-inverse/90 px-1 py-4 text-center text-foreground-inverse shadow-elevated'>
+              <li class='rounded-2xl border border-border-inverse bg-surface-inverse/90 px-1 py-4 text-center text-foreground-inverse shadow-raised'>
                 <span class='block text-3xl font-semibold tabular-nums'>
                   {unit.value}
                 </span>

@@ -15,7 +15,7 @@ export function CtaBanner(props: CtaBannerProps) {
   return (
     <div
       class={cn(
-        'flex w-full flex-col items-start justify-between gap-4 rounded-2xl border border-accent bg-surface p-5 shadow-elevated',
+        'flex w-full flex-col items-start justify-between gap-4 rounded-2xl border border-accent bg-surface-raised p-5 shadow-raised',
         'md:flex-row md:items-center md:px-8 md:py-6',
         'xl:px-12 xl:py-7',
         props.class

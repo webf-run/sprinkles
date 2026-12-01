@@ -1,0 +1,14 @@
+{
+  "accent": "#3b63fb",
+  "highlight": "#ffa213",
+  "neutral": "pure",
+  "inverse": "neutral",
+  "scrim": "#000000",
+  "fonts": {
+    "heading": "Georgia, 'Times New Roman', serif",
+    "body": "Inter, sans-serif"
+  },
+  "radius": "2xl",
+  "cards": "flat",
+  "density": "default"
+}

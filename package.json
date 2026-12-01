@@ -39,10 +39,25 @@
     },
     "./style.css": "./dist/style.css",
     "./theme.css": "./dist/theme.css",
+    "./eslint": {
+      "types": "./eslint/index.d.ts",
+      "default": "./eslint/index.js"
+    },
     "./package.json": "./package.json"
   },
+  "bin": {
+    "sprinkles": "./theme/cli.js"
+  },
   "files": [
-    "dist"
+    "dist",
+    "eslint/index.js",
+    "eslint/index.d.ts",
+    "eslint/design-scale.js",
+    "theme/cli.js",
+    "theme/generate.js",
+    "theme/colour.js",
+    "theme/spectrum.json",
+    "theme/default.json"
   ],
   "scripts": {
     "dev": "astro dev",
@@ -50,16 +65,20 @@
     "dev:lib": "tsdown --watch",
     "check": "astro check && pnpm run check:types",
     "check:types": "tsc --noEmit",
-    "check:tokens": "node scripts/check-tokens.mjs lib/theme.css --theme site/style/themes/studio.css",
+    "check:tokens": "node scripts/build-tokens.mjs --check && node scripts/check-tokens.mjs lib/theme.css --theme site/style/themes/studio.css --theme site/style/themes/shellino.css",
+    "tokens": "node scripts/build-tokens.mjs",
+    "sync:spectrum": "node scripts/sync-spectrum.mjs",
     "build": "pnpm run build:lib && pnpm run build:site",
     "build:lib": "tsdown",
     "build:site": "astro build",
     "preview": "astro preview",
     "lint": "eslint lib",
+    "test": "node --test \"eslint/*.test.js\" \"theme/*.test.js\"",
     "format:check": "prettier . --check",
     "prepack": "pnpm run build:lib"
   },
   "dependencies": {
+    "@adobe/leonardo-contrast-colors": "^1.1.0",
     "@ark-ui/solid": "^5.40.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -67,9 +86,16 @@
     "tailwind-merge": "^3.7.0"
   },
   "peerDependencies": {
+    "eslint": ">=9",
     "solid-js": "^1.9.14"
   },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@adobe/spectrum-tokens": "15.9.1",
     "@astrojs/check": "^0.9.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/solid-js": "^7.0.2",

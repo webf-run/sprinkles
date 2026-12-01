@@ -18,7 +18,7 @@ export default function Example() {
 
       bottomContent={
         <div class='mt-5 w-full @3xl:ml-auto @3xl:max-w-sm'>
-          <ul class='m-0 grid list-none gap-4 rounded-2xl border border-border-muted bg-surface/90 p-5 shadow-elevated'>
+          <ul class='m-0 grid list-none gap-4 rounded-2xl border border-border-muted bg-surface/90 p-5 shadow-raised'>
             <li class='flex items-start gap-3 text-foreground-strongest'>
               <Ticket
                 class='mt-1 size-5 shrink-0 text-accent'

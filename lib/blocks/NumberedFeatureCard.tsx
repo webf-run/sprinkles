@@ -21,7 +21,7 @@ export function NumberedFeatureCard(props: NumberedFeatureCardProps) {
       fallback={
         <div
           class={cn(
-            'box-border flex w-full flex-col gap-3 rounded-2xl border border-accent bg-surface p-6 shadow-elevated',
+            'box-border flex w-full flex-col gap-3 rounded-2xl border border-accent bg-surface-raised p-6 shadow-raised',
             'md:p-8 xl:px-12 xl:py-14',
             props.class
           )}
@@ -29,8 +29,8 @@ export function NumberedFeatureCard(props: NumberedFeatureCardProps) {
           <span
             aria-hidden='true'
             class={cn(
-              'flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-tint',
-              'text-fluid-md leading-120 font-semibold text-accent',
+              'flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-subtle',
+              'text-fluid-md leading-120 font-semibold text-accent-subtle-foreground',
               'xl:size-24 xl:text-fluid-2xl xl:leading-120'
             )}
           >
@@ -54,7 +54,7 @@ export function NumberedFeatureCard(props: NumberedFeatureCardProps) {
     >
       <div
         class={cn(
-          'box-border flex w-full items-center gap-3 rounded-xl border border-border-subtle bg-surface',
+          'box-border flex w-full items-center gap-3 rounded-xl border border-border-subtle bg-surface-raised shadow-raised',
           'px-4 py-3 md:px-6 md:py-4 2xl:px-8',
           props.class
         )}

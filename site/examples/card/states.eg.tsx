@@ -2,7 +2,7 @@ import { Card, CardBody, CardHeader } from '@webf/sprinkles';
 
 const states = [
   { label: 'Default', class: '' },
-  { label: 'Hover', class: 'border-border shadow-elevated' },
+  { label: 'Hover', class: 'border-border' },
   { label: 'Pressed', class: 'border-border bg-surface-muted' },
   {
     label: 'Keyboard focus',

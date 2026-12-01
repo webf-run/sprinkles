@@ -1,0 +1,14 @@
+{
+  "accent": "#5d00b1",
+  "highlight": "#ffa213",
+  "neutral": "pure",
+  "inverse": "accent",
+  "scrim": "#0b011a",
+  "fonts": {
+    "heading": "'Merriweather', serif",
+    "body": "'Inter', sans-serif"
+  },
+  "radius": "2xl",
+  "cards": "flat",
+  "density": "default"
+}

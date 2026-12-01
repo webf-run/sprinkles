@@ -7,6 +7,8 @@ import Anatomy from '../../../playground/Anatomy.astro';
 import DoDont from '../../../playground/DoDont.astro';
 import ExampleBlock from '../../../playground/ExampleBlock.astro';
 
+import AccentOutput from '../../../examples/cta-section/accent.eg.tsx';
+import accentCode from '../../../examples/cta-section/accent.eg.tsx?raw';
 import AnatomyOutput from '../../../examples/cta-section/anatomy.eg.tsx';
 import BasicOutput from '../../../examples/cta-section/basic.eg.tsx';
 import basicCode from '../../../examples/cta-section/basic.eg.tsx?raw';
@@ -67,17 +69,25 @@ action still stands out.
 
 ## Surface
 
-`surface` picks the band:
+`surface` picks the band. The bands' colours come from the theme.
 
-| Surface   | Use it for                                                                    |
-| --------- | ----------------------------------------------------------------------------- |
-| `inverse` | A dark band with a soft glow (default); buttons use their static white style. |
-| `muted`   | A quiet light band, for pages that already have a dark hero or footer.        |
-| `default` | The page's own surface, between tinted sections.                              |
+| Surface   | Use it for                                                                       |
+| --------- | -------------------------------------------------------------------------------- |
+| `inverse` | The dark band, with a soft glow (default); buttons use their static white style. |
+| `accent`  | The accent band, filled with the brand colour; buttons are white too.            |
+| `muted`   | The quiet band, for pages that already have a dark hero or footer.               |
+| `default` | The page's own surface, between quiet bands.                                     |
+
+<ExampleBlock code={accentCode}>
+  <AccentOutput />
+</ExampleBlock>
 
 <ExampleBlock code={mutedCode}>
   <MutedOutput />
 </ExampleBlock>
+
+The band's top and bottom padding is the theme's section spacing
+(`py-section`), so it follows the site's `density`.
 
 ## Accessibility
 
@@ -85,8 +95,9 @@ action still stands out.
   landmark with a name.
 - Buttons are links (`<a>`), 48 px tall, with the focus ring on keyboard
   focus only. The arrow icon is hidden from screen readers.
-- Text and buttons pass 4.5:1 contrast on every surface; on `inverse` they
-  switch to white, whatever the theme's colours.
+- Text and buttons pass 4.5:1 contrast on every surface; on `inverse` and
+  `accent` they switch to white, whatever the theme's colours, and the focus
+  ring turns pale.
 - Keep the eyebrow short: a Badge stays on one line.
 
 ## Do and don't
@@ -101,14 +112,14 @@ action still stands out.
 
 ## Props
 
-| Prop             | Type                                | Default     |
-| ---------------- | ----------------------------------- | ----------- |
-| `title`          | `string`                            |             |
-| `primaryLabel`   | `string`                            |             |
-| `primaryHref`    | `string`                            |             |
-| `secondaryLabel` | `string`                            |             |
-| `secondaryHref`  | `string`                            |             |
-| `eyebrow`        | `string`                            |             |
-| `description`    | `string`                            |             |
-| `surface`        | `'inverse' \| 'muted' \| 'default'` | `'inverse'` |
-| `class`          | `string`                            |             |
+| Prop             | Type                                            | Default     |
+| ---------------- | ----------------------------------------------- | ----------- |
+| `title`          | `string`                                        |             |
+| `primaryLabel`   | `string`                                        |             |
+| `primaryHref`    | `string`                                        |             |
+| `secondaryLabel` | `string`                                        |             |
+| `secondaryHref`  | `string`                                        |             |
+| `eyebrow`        | `string`                                        |             |
+| `description`    | `string`                                        |             |
+| `surface`        | `'inverse' \| 'accent' \| 'muted' \| 'default'` | `'inverse'` |
+| `class`          | `string`                                        |             |

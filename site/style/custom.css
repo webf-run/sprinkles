@@ -14,9 +14,9 @@
 
 @import '../../lib/theme.css';
 
-/* A second site's token values, for the header's theme switcher. Unlayered,
-   so it overrides the base tokens. */
-
+/* A second site's theme, for the header's theme switcher: generated from
+   themes/studio.json by `pnpm tokens`. Unlayered, so it overrides the base
+   tokens. */
 @import './themes/studio.css';
 
 /* Starlight reads its UI and code fonts from these. */

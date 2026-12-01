@@ -11,8 +11,8 @@ import {
  * The shared look of the marketing cards (FeatureCard, BenefitCard,
  * StatCard): `variant` picks the tone, `fillStyle` how strongly it shows.
  *
- * - `outline` (default): a surface card with a quiet border; the tone shows
- *   in the icon chip only.
+ * - `outline` (default): a card on the raised surface with a quiet border,
+ *   flat or raised as the theme says; the tone shows in the icon chip only.
  * - `subtle`: the card itself is tinted.
  * - `bold`: a solid card in the tone, with its foreground colour.
  *
@@ -23,7 +23,7 @@ export function cardSurface(tone: Tone, fillStyle: FillStyle): string {
   if (fillStyle === 'bold') return `border-transparent ${ToneFill[tone].bold}`;
   if (fillStyle === 'subtle')
     return `border-transparent text-foreground-strong ${ToneSubtleSurface[tone]}`;
-  return 'border-border-subtle bg-surface text-foreground-strong';
+  return 'border-border-subtle bg-surface-raised text-foreground-strong shadow-raised';
 }
 
 /** The icon chip that matches `cardSurface`. */
@@ -33,6 +33,6 @@ export function cardIcon(tone: Tone, fillStyle: FillStyle): string {
   return ToneIcon[tone];
 }
 
-/** Lifts a card on hover, for cards that are links. */
+/** Lifts a card on hover, for cards that are links. A raised theme's shadow follows it; a flat one has none. */
 export const CardLift =
-  'motion-safe:transition motion-safe:duration-200 motion-safe:ease-standard motion-safe:hover:-translate-y-1 hover:shadow-elevated';
+  'motion-safe:transition motion-safe:duration-200 motion-safe:ease-standard motion-safe:hover:-translate-y-1 hover:shadow-raised';

@@ -37,7 +37,7 @@ export function QuickLinkCard(props: QuickLinkCardProps) {
         cardSurface(tone(), fill()),
         CardLift,
         'active:translate-y-0 active:shadow-none',
-        fill() === 'outline' && 'hover:border-border-accent',
+        fill() === 'outline' && 'hover:border-accent',
         FocusWithinRing,
         props.class
       )}

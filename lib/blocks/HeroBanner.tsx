@@ -8,10 +8,10 @@ import type { StaticColor } from '../core/control';
 import { cn } from '../utils';
 
 /**
- * The colour laid over the photo behind the copy, fading out across it:
- * - `inverse`: dark.
- * - `accent`: your brand colour.
- * - `muted`: pale.
+ * The band laid over the photo behind the copy, fading out across it:
+ * - `inverse`: the dark band (`surface-inverse`).
+ * - `accent`: the accent band (`surface-accent`).
+ * - `muted`: the quiet band (`surface-quiet`).
  *
  * The exact colours come from the theme, so a site restyles them without
  * changing this prop.
@@ -110,34 +110,34 @@ const Looks: Record<HeroBannerSurface, Look> = {
     eyebrow: { staticColor: 'white' },
   },
   accent: {
-    root: 'scheme-light bg-accent',
-    title: 'text-accent-foreground',
-    body: 'text-accent-foreground',
+    root: 'scheme-light bg-surface-accent',
+    title: 'text-foreground-inverse',
+    body: 'text-foreground-inverse',
     scrim: {
       overlay:
-        'bg-linear-to-b from-transparent to-accent @3xl:bg-linear-to-r @3xl:from-accent @3xl:via-accent/92 @3xl:via-60% @3xl:to-transparent @3xl:to-90%',
-      soft: 'bg-linear-to-b from-transparent to-accent @3xl:bg-linear-to-r @3xl:from-accent @3xl:via-accent/92 @3xl:via-52% @3xl:to-transparent @3xl:to-80%',
+        'bg-linear-to-b from-transparent to-surface-accent @3xl:bg-linear-to-r @3xl:from-surface-accent @3xl:via-surface-accent/92 @3xl:via-60% @3xl:to-transparent @3xl:to-90%',
+      soft: 'bg-linear-to-b from-transparent to-surface-accent @3xl:bg-linear-to-r @3xl:from-surface-accent @3xl:via-surface-accent/92 @3xl:via-52% @3xl:to-transparent @3xl:to-80%',
       split:
-        'bg-linear-to-b from-transparent to-accent @3xl:bg-linear-to-r @3xl:from-accent @3xl:via-accent/95 @3xl:via-50% @3xl:to-transparent @3xl:to-75%',
-      strip: 'bg-linear-to-b from-transparent to-accent @3xl:hidden',
+        'bg-linear-to-b from-transparent to-surface-accent @3xl:bg-linear-to-r @3xl:from-surface-accent @3xl:via-surface-accent/95 @3xl:via-50% @3xl:to-transparent @3xl:to-75%',
+      strip: 'bg-linear-to-b from-transparent to-surface-accent @3xl:hidden',
     },
-    pool: '@3xl:before:absolute @3xl:before:-inset-x-16 @3xl:before:-inset-y-12 @3xl:before:-z-10 @3xl:before:bg-radial @3xl:before:from-accent/92 @3xl:before:via-accent/92 @3xl:before:via-80% @3xl:before:to-transparent',
+    pool: '@3xl:before:absolute @3xl:before:-inset-x-16 @3xl:before:-inset-y-12 @3xl:before:-z-10 @3xl:before:bg-radial @3xl:before:from-surface-accent/92 @3xl:before:via-surface-accent/92 @3xl:before:via-80% @3xl:before:to-transparent',
     action: { variant: 'secondary', staticColor: 'white' },
     eyebrow: { staticColor: 'white' },
   },
   muted: {
-    root: 'scheme-light bg-surface-muted',
+    root: 'scheme-light bg-surface-quiet',
     title: 'text-foreground-strongest',
     body: 'text-foreground',
     scrim: {
       overlay:
-        'bg-linear-to-b from-transparent to-surface-muted @3xl:bg-linear-to-r @3xl:from-surface-muted @3xl:via-surface-muted/92 @3xl:via-60% @3xl:to-transparent @3xl:to-90%',
-      soft: 'bg-linear-to-b from-transparent to-surface-muted @3xl:bg-linear-to-r @3xl:from-surface-muted @3xl:via-surface-muted/92 @3xl:via-52% @3xl:to-transparent @3xl:to-80%',
+        'bg-linear-to-b from-transparent to-surface-quiet @3xl:bg-linear-to-r @3xl:from-surface-quiet @3xl:via-surface-quiet/92 @3xl:via-60% @3xl:to-transparent @3xl:to-90%',
+      soft: 'bg-linear-to-b from-transparent to-surface-quiet @3xl:bg-linear-to-r @3xl:from-surface-quiet @3xl:via-surface-quiet/92 @3xl:via-52% @3xl:to-transparent @3xl:to-80%',
       split:
-        'bg-linear-to-b from-transparent to-surface-muted @3xl:bg-linear-to-r @3xl:from-surface-muted @3xl:via-surface-muted/95 @3xl:via-50% @3xl:to-transparent @3xl:to-75%',
-      strip: 'bg-linear-to-b from-transparent to-surface-muted @3xl:hidden',
+        'bg-linear-to-b from-transparent to-surface-quiet @3xl:bg-linear-to-r @3xl:from-surface-quiet @3xl:via-surface-quiet/95 @3xl:via-50% @3xl:to-transparent @3xl:to-75%',
+      strip: 'bg-linear-to-b from-transparent to-surface-quiet @3xl:hidden',
     },
-    pool: '@3xl:before:absolute @3xl:before:-inset-x-16 @3xl:before:-inset-y-12 @3xl:before:-z-10 @3xl:before:bg-radial @3xl:before:from-surface-muted/92 @3xl:before:via-surface-muted/92 @3xl:before:via-80% @3xl:before:to-transparent',
+    pool: '@3xl:before:absolute @3xl:before:-inset-x-16 @3xl:before:-inset-y-12 @3xl:before:-z-10 @3xl:before:bg-radial @3xl:before:from-surface-quiet/92 @3xl:before:via-surface-quiet/92 @3xl:before:via-80% @3xl:before:to-transparent',
     action: { variant: 'accent' },
     eyebrow: { variant: 'accent' },
   },
@@ -239,7 +239,7 @@ export function HeroBanner(props: HeroBannerProps) {
       {(item) => (
         <p
           class={cn(
-            'absolute z-20 m-0 rounded-full bg-surface-inverse/90 px-3 py-1 text-xs text-foreground-inverse backdrop-blur-sm',
+            'on-inverse absolute z-20 m-0 rounded-full bg-scrim/72 px-3 py-1 text-xs text-foreground-inverse backdrop-blur-sm',
             position
           )}
         >
@@ -263,7 +263,7 @@ export function HeroBanner(props: HeroBannerProps) {
       class={cn(
         'relative isolate grid grid-cols-1 overflow-hidden @3xl:grid-cols-2',
         look().root,
-        props.fullWidth ? 'rounded-none' : 'rounded-3xl shadow-elevated'
+        props.fullWidth ? 'rounded-none' : 'rounded-3xl shadow-raised'
       )}
     >
       <div
@@ -314,7 +314,7 @@ export function HeroBanner(props: HeroBannerProps) {
           class={cn(
             'relative isolate min-h-112 overflow-hidden',
             look().root,
-            props.fullWidth ? 'rounded-none' : 'rounded-3xl shadow-elevated',
+            props.fullWidth ? 'rounded-none' : 'rounded-3xl shadow-raised',
             split() && 'grid grid-cols-1 @3xl:grid-cols-2'
           )}
         >
