@@ -232,7 +232,7 @@ export function Footer(props: FooterProps) {
             <div class='flex max-w-2xl flex-col gap-2'>
               <h2
                 class={cn(
-                  'm-0 font-heading text-fluid-3xl font-semibold',
+                  'm-0 font-heading text-title font-title',
                   colours().strong
                 )}
               >

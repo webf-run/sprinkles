@@ -19,10 +19,18 @@ Solid.js component library styled with Tailwind CSS v4, plus an Astro Starlight 
 - `theme/`: the theme generator (`generate.js`), the `sprinkles theme` CLI
   (`cli.js`), Spectrum 2's palette data (`spectrum.json`) and the default
   theme's inputs (`default.json`). Ships; outside `lib/` for the same reason
-  as `eslint/`. See `doc/themes.md`.
+  as `eslint/`. `generate.js` explains how each colour is picked.
 - `scripts/`: `sync-spectrum.mjs`, `build-tokens.mjs` and
   `check-tokens.mjs`. Nothing in here ships.
-- `site/`: the docs site. Nothing in here ships.
+- `site/`: the docs site. Nothing in here ships. Everything a site's
+  developer needs is here: the Styling guides (`site/content/docs/styling/`)
+  and a page per component.
+- `doc/`: for maintainers only: the token rules (`design-tokens.md`) and
+  plans. Write here only what can't go in the docs site or in a comment next
+  to the code it explains, and link instead of repeating it.
+- `.claude/skills/docs-review/`: how to review and rewrite docs pages so they
+  read like a tutorial for someone new to Sprinkles. Use it for any new or
+  changed page under `site/content/docs/`.
 
 The site imports from `lib/`; nothing in `lib/` refers to `site/`.
 
@@ -60,9 +68,10 @@ Tailwind: `@source`, the Ark state variants and the hand-written utilities.
 | `primitives.css`  | generated: the Spectrum 2 swatches; only tokens refer to them                 |
 | `semantic.css`    | generated: colour with meaning (roles, surfaces, text, borders, focus, bands) |
 | `categorical.css` | generated: colour as a label (seafoam, indigo, purple, fuchsia, yellow)       |
-| `options.css`     | generated: the theme's fonts, section spacing and card shadow                 |
+| `options.css`     | generated: fonts, title roles, section spacing, corners, card shadow          |
 | `scales.css`      | overlay shadow, containers, fluid type, leading, tracking, the band's glow    |
 | `motion.css`      | easing and overlay animations                                                 |
+| `components.css`  | component tokens: one utility per token, each with its semantic fallback      |
 
 - `@theme static` emits every token as a CSS variable on `:root` inside
   `@layer theme`, so an app's own unlayered `:root { --color-accent: … }`
@@ -76,6 +85,22 @@ Tailwind: `@source`, the Ark state variants and the hand-written utilities.
 Tokens live in `lib/tokens/` and nowhere else. Components use semantic and
 categorical tokens only, never palette primitives, and stay on the scale:
 `pnpm lint` and `pnpm check:tokens` enforce both.
+
+Tokens come in three levels (`lib/theme.css`): primitives, semantic
+tokens (one role, every component) and component tokens (one component).
+
+- A component names a role, not a primitive: block titles in the heading
+  font are `text-display` or `text-title` with `font-title`; controls are
+  `rounded-control` (`ControlRadius`, `InputSize`); surfaces are
+  `rounded-surface`, or `rounded-surface-xl` for heroes and CTA panels.
+- A component token is added only when a site needs one component to differ
+  from its role: a utility in `lib/tokens/components.css` that reads it with
+  its fallback, an entry in `theme/components.js` (kind, contrast pairs),
+  and a row in the component's "Styling" docs table. Never declare it.
+- Every overlay takes `tokens` and writes it as `data-tokens` on what it
+  portals (positioner, backdrop); a component that renders an overlay
+  passes `tokens` on.
+- `class` is for layout. A look that needs `class` twice is a missing token.
 
 The generated files come from `theme/default.json` through
 `theme/generate.js`. Never edit them; change the inputs or the generator and
@@ -114,11 +139,17 @@ This follows Starlight's Tailwind recipe (`@astrojs/starlight-tailwind`):
 
 ### Components don't rely on Preflight
 
-Apps may use `style.css` without any CSS reset, so components style their own
-links and lists instead of relying on Preflight:
+Apps may use `style.css` without any CSS reset, so each component resets
+what it uses instead of relying on Preflight:
 
+- Native buttons and inputs: `ControlReset` (`box-border m-0 font-inherit`).
+  It inherits the font family only, so set a text size too.
+- Padding or a border with a set width or height: `box-border`.
+- Headings, paragraphs, lists and figures: `m-0`; lists also `list-none p-0`.
 - Links: `no-underline`, plus `text-inherit` when the link sets no colour.
-- Lists: `list-none p-0` on `<ul>` / `<ol>`.
+- A dashed or dotted border on one side: `border-0 border-b border-dashed`.
+  `border-dashed` styles all four sides, and only a reset zeroes the other
+  three.
 
 ## Watch mode
 
@@ -143,4 +174,5 @@ props.label)`.
   unmounts closing content.
 - `pnpm lint`, `pnpm test`, `pnpm check:tokens`, `pnpm exec astro check` and Prettier must
   pass; every component has a docs page (anatomy, options, states,
-  accessibility, do and don't, props).
+  accessibility, do and don't, props), and a "Styling" table when it reads
+  component tokens.

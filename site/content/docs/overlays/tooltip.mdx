@@ -94,15 +94,16 @@ for triggers at the top of the window, such as a header's buttons.
 
 ## Props
 
-| Prop           | Type                                                              | Default |
-| -------------- | ----------------------------------------------------------------- | ------- |
-| `content`      | `JSX.Element`; required                                           |         |
-| `trigger`      | `(props: TriggerProps) => JSX.Element`; required                  |         |
-| `placement`    | `'top' \| 'right' \| 'bottom' \| 'left'`, with `-start` or `-end` | `'top'` |
-| `openDelay`    | `number` (ms)                                                     | `500`   |
-| `closeDelay`   | `number` (ms)                                                     | `100`   |
-| `disabled`     | `boolean`                                                         | `false` |
-| `open`         | `boolean`; controlled                                             |         |
-| `defaultOpen`  | `boolean`                                                         | `false` |
-| `onOpenChange` | `(open: boolean) => void`                                         |         |
-| `class`        | `string`                                                          |         |
+| Prop           | Type                                                                              | Default |
+| -------------- | --------------------------------------------------------------------------------- | ------- |
+| `content`      | `JSX.Element`; required                                                           |         |
+| `trigger`      | `(props: TriggerProps) => JSX.Element`; required                                  |         |
+| `placement`    | `'top' \| 'right' \| 'bottom' \| 'left'`, with `-start` or `-end`                 | `'top'` |
+| `openDelay`    | `number` (ms)                                                                     | `500`   |
+| `closeDelay`   | `number` (ms)                                                                     | `100`   |
+| `disabled`     | `boolean`                                                                         | `false` |
+| `open`         | `boolean`; controlled                                                             |         |
+| `defaultOpen`  | `boolean`                                                                         | `false` |
+| `onOpenChange` | `(open: boolean) => void`                                                         |         |
+| `tokens`       | `string`; written as `data-tokens` on the content ([Overlays](/styling/overlays)) |         |
+| `class`        | `string`                                                                          |         |

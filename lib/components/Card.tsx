@@ -4,9 +4,9 @@ import { Dynamic } from 'solid-js/web';
 import { FocusRing } from '../core/control';
 import { cn } from '../utils';
 
-/** Flat or raised as the theme says (`cards` in doc/themes.md): `shadow-raised` is none on a flat theme. */
+/** Flat or raised as the theme's `cards` input says: `shadow-raised` is none on a flat theme. */
 const CardBase =
-  'box-border flex min-w-0 flex-col gap-4 rounded-2xl border border-border-muted bg-surface py-6 text-foreground shadow-raised';
+  'box-border flex min-w-0 flex-col gap-4 rounded-surface border border-card bg-surface py-6 text-foreground shadow-raised';
 
 /** A linked card answers the pointer as a whole: a stronger edge on hover, a tint while pressed. */
 const CardLink = [

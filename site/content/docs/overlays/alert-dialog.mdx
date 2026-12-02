@@ -123,21 +123,22 @@ a secondary action, so three buttons fit on one line).
 
 ## Props
 
-| Prop             | Type                                   | Default          |
-| ---------------- | -------------------------------------- | ---------------- |
-| `title`          | `JSX.Element`; required                |                  |
-| `children`       | `JSX.Element`; the message             |                  |
-| `variant`        | `'confirmation' \| 'destructive'`      | `'confirmation'` |
-| `confirmLabel`   | `string`; required                     |                  |
-| `onConfirm`      | `() => unknown`; may return a promise  |                  |
-| `cancelLabel`    | `string`                               | `'Cancel'`       |
-| `onCancel`       | `() => void`; Cancel or Escape         |                  |
-| `secondaryLabel` | `string`                               |                  |
-| `onSecondary`    | `() => void`                           |                  |
-| `pending`        | `boolean`                              | `false`          |
-| `size`           | `'s' \| 'm'`                           | `'s'`            |
-| `trigger`        | `(props: TriggerProps) => JSX.Element` |                  |
-| `open`           | `boolean`; controlled                  |                  |
-| `defaultOpen`    | `boolean`                              | `false`          |
-| `onOpenChange`   | `(open: boolean) => void`              |                  |
-| `class`          | `string`                               |                  |
+| Prop             | Type                                                          | Default          |
+| ---------------- | ------------------------------------------------------------- | ---------------- |
+| `title`          | `JSX.Element`; required                                       |                  |
+| `children`       | `JSX.Element`; the message                                    |                  |
+| `variant`        | `'confirmation' \| 'destructive'`                             | `'confirmation'` |
+| `confirmLabel`   | `string`; required                                            |                  |
+| `onConfirm`      | `() => unknown`; may return a promise                         |                  |
+| `cancelLabel`    | `string`                                                      | `'Cancel'`       |
+| `onCancel`       | `() => void`; Cancel or Escape                                |                  |
+| `secondaryLabel` | `string`                                                      |                  |
+| `onSecondary`    | `() => void`                                                  |                  |
+| `pending`        | `boolean`                                                     | `false`          |
+| `size`           | `'s' \| 'm'`                                                  | `'s'`            |
+| `trigger`        | `(props: TriggerProps) => JSX.Element`                        |                  |
+| `open`           | `boolean`; controlled                                         |                  |
+| `defaultOpen`    | `boolean`                                                     | `false`          |
+| `onOpenChange`   | `(open: boolean) => void`                                     |                  |
+| `tokens`         | `string`; passed on to Dialog ([Overlays](/styling/overlays)) |                  |
+| `class`          | `string`                                                      |                  |

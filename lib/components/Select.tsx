@@ -44,6 +44,12 @@ interface SelectBaseProps extends FieldOptions {
   emptyText?: JSX.Element;
   /** Required when there is no visible `label`. */
   'aria-label'?: string;
+  /**
+   * Written as `data-tokens` on the content, which renders at the end of
+   * `<body>`: give it its section's `data-tokens`, and one rule
+   * (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   class?: string;
 }
 
@@ -137,7 +143,7 @@ export function Select(props: SelectProps) {
         </ArkSelect.Control>
 
         <Portal>
-          <ArkSelect.Positioner>
+          <ArkSelect.Positioner data-tokens={props.tokens}>
             <ArkSelect.Content class={PopoverSurface}>
               <ArkSelect.List class={ListBox}>
                 <For

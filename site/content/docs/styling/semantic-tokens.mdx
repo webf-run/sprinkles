@@ -1,0 +1,259 @@
+---
+title: Semantic tokens
+description: The tokens that components share, for type, corners, spacing and colour, what each one changes, and how to set it.
+sidebar:
+  order: 4
+---
+
+A semantic token is named after what a value is used for, never after a
+component. `--text-title` is the font size of titles such as a CTA card's.
+`--radius-control` is the corner radius of every button, field and toggle.
+`--color-surface-quiet` is the soft grey that sets a section apart from the
+page. Change one, and every component that uses it changes with it.
+
+Each semantic token takes its value from a primitive, a step of one of
+Sprinkles' scales: `--text-title` is `var(--text-fluid-3xl)` until your theme
+picks another step. [Customization](/styling/customization#how-a-component-gets-its-look)
+shows how the levels fit together.
+
+## Changing them
+
+### For the whole site
+
+Use your theme. The type and corner tokens have inputs of their own, and the
+colour tokens are generated from your colour inputs: `accent`, `highlight`,
+`neutral`, `inverse` and `scrim`.
+
+```json title="theme.json"
+{
+  "accent": "#5d00b1",
+  "type": { "title": "2xl", "titleWeight": "normal" },
+  "corners": { "control": "full" }
+}
+```
+
+The tables below name the input behind each token.
+
+Colour values always come from your theme. Many colours come in groups, such
+as the accent with its hover shade, its pressed shade and the text colour
+that sits on it, and the generator picks each group together so the text
+stays readable. Don't write a colour value such as `#5d00b1` into a token
+yourself.
+
+### For one part of a page
+
+Set the token in CSS on any element, and only the components inside it
+change:
+
+```css
+.pricing {
+  --radius-control: 9999px;
+  --font-weight-title: 400;
+}
+```
+
+Set the tokens listed on this page, because those are the ones components
+read. Changing the primitive behind one, such as `--radius-lg`, does nothing
+inside a section:
+
+```css
+.pricing {
+  /* Works: every button and field inside .pricing becomes a pill. */
+  --radius-control: 9999px;
+
+  /* Does nothing: buttons and fields don't read --radius-lg. */
+  --radius-lg: 9999px;
+}
+```
+
+Why the second line does nothing: `--radius-control` is defined once, for
+the whole page, as a copy of `--radius-lg`. By the time your section changes
+`--radius-lg`, the copy has already been made.
+
+Each type token has two companions named after it: `--text-title` has
+`--text-title--line-height` and `--text-title--letter-spacing`. When you
+change a type token in CSS, set all three to the same step. Otherwise the
+title takes the new size but keeps the old line height and letter spacing.
+(In `theme.json`, `type.title` sets all three for you.)
+
+```css
+.pricing {
+  --text-title: var(--text-fluid-2xl);
+  --text-title--line-height: var(--text-fluid-2xl--line-height);
+  --text-title--letter-spacing: var(--text-fluid-2xl--letter-spacing);
+}
+```
+
+To use another of your theme's colours in a section, point a colour token at
+it with `var()`, as in `--cta-card-fill: var(--color-surface-muted)`. Nothing
+checks contrast in CSS, so when a part of the page needs colours of its own,
+give it a [theme of its own](/styling/setting-up-theme#scope-a-theme-to-part-of-a-page)
+instead; its colours are then picked and checked together.
+
+Menus, dialogs and tooltips open outside the section.
+[Styling overlays](/styling/overlays) shows how to give them the section's
+tokens too.
+
+### In your own markup
+
+If you load Sprinkles with Tailwind, each token is also a class (the tables
+below list them), so your own headings and sections can match Sprinkles'
+blocks and change along with your theme. A heading with
+`font-heading text-title font-title` gets the heading font, and the title
+size and weight. With the precompiled `style.css`, only the classes
+Sprinkles' own components use are included.
+
+## Type, corners and spacing
+
+### Type
+
+| Token                 | Class          | Default            | Theme input        | Used for                               |
+| --------------------- | -------------- | ------------------ | ------------------ | -------------------------------------- |
+| `--text-display`      | `text-display` | `--text-fluid-5xl` | `type.display`     | Hero and call-to-action section titles |
+| `--text-title`        | `text-title`   | `--text-fluid-3xl` | `type.title`       | CTA card and footer titles             |
+| `--font-weight-title` | `font-title`   | 600 (semibold)     | `type.titleWeight` | Every title in the heading font        |
+| `--font-heading`      | `font-heading` | Georgia            | `fonts.heading`    | Titles and headings                    |
+| `--font-body`         | `font-body`    | Inter              | `fonts.body`       | Body text                              |
+
+`type.display` and `type.title` take a step of the fluid type scale, font
+sizes that grow with the screen width, from `xs` to `5xl`.
+`type.titleWeight` takes `light`, `normal`, `medium`, `semibold` or `bold`.
+It applies to titles set in the heading font; titles in the body font, such
+as those inside FeatureCard and BenefitCard, stay semibold.
+
+Because a type token sets the line height and letter spacing along with the
+size, don't add `leading-*` or `tracking-*` classes next to `text-title`.
+
+Sprinkles doesn't apply `--font-body` for you: set
+`font-family: var(--font-body)` on your `<body>`.
+
+### Corners and shadows
+
+| Token              | Class             | Default            | Theme input       | Used for                                   |
+| ------------------ | ----------------- | ------------------ | ----------------- | ------------------------------------------ |
+| `--radius-control` | `rounded-control` | `--radius-lg`      | `corners.control` | Buttons, fields, toggles and menu triggers |
+| `--radius-surface` | `rounded-surface` | `--radius-2xl`     | `corners.surface` | Cards and dialogs                          |
+| `--shadow-raised`  | `shadow-raised`   | None               | `cards`           | Cards, when your theme raises them         |
+| `--shadow-overlay` | `shadow-overlay`  | A soft drop shadow | None              | Menus, popovers and dialogs                |
+
+`corners.control` and `corners.surface` take a step of the radius scale, from
+`none` through `xs` to `4xl`, and `corners.control` also takes `full` for
+pill-shaped controls. Your theme's `radius` makes the whole scale larger or
+smaller, so these corners change with it.
+
+Controls scale their corner with their size. A small control's corner radius
+is three quarters of `--radius-control`, and an extra-large one's is one and
+a half times it, which is why a pill-shaped button stays a pill at every
+size. A text area never rounds past `xl`, so its corners don't cut into its
+text. Large panels, such as heroes, CTA cards and stat cards, use one and a
+half times `--radius-surface`.
+
+### Spacing
+
+| Token               | Class        | Default  | Theme input | Used for                            |
+| ------------------- | ------------ | -------- | ----------- | ----------------------------------- |
+| `--spacing-section` | `py-section` | 64–96 px | `density`   | The space above and below a section |
+
+The space grows with the screen, from 64 px on a phone to 96 px on a wide
+screen.
+
+## Colour
+
+Every colour token is a CSS variable named `--color-…`, and Tailwind turns
+each one into classes: `--color-accent` gives you `bg-accent`, `text-accent`,
+`border-accent` and so on.
+
+Each colour has a light and a dark value, and switches with the
+`color-scheme` of the element it's on (see
+[Light and dark mode](/styling/basic#light-and-dark-mode)). A few stay the
+same in both: the dark and accent bands, the scrim over photos, and the
+highlight colour.
+
+### Roles
+
+A role is a colour with a meaning, such as your brand's accent or an error.
+Every role has the same set of tokens:
+
+| Token                              | Used for                                                       |
+| ---------------------------------- | -------------------------------------------------------------- |
+| `--color-<role>`                   | A solid background in the role's colour, or text in its colour |
+| `--color-<role>-hover`, `-down`    | The solid background when hovered and pressed                  |
+| `--color-<role>-foreground`        | Text and icons on the solid background                         |
+| `--color-<role>-subtle`            | A pale background                                              |
+| `--color-<role>-subtle-foreground` | Text and icons on the pale background                          |
+
+| Role          | Meaning                                                             | Theme input |
+| ------------- | ------------------------------------------------------------------- | ----------- |
+| `accent`      | Your brand's colour, for links, accent buttons and selected states  | `accent`    |
+| `neutral`     | Emphasis without colour, such as primary buttons and quiet controls | `neutral`   |
+| `informative` | Help, and status messages that are neither good nor bad             | None        |
+| `positive`    | Success and approval                                                | None        |
+| `notice`      | Something that needs attention soon                                 | None        |
+| `negative`    | Errors and destructive actions                                      | None        |
+| `highlight`   | A bright second colour for the call to action on the dark band only | `highlight` |
+
+The four status roles, `informative`, `positive`, `notice` and `negative`,
+come from Adobe Spectrum and are the same on every site, so people read them
+the same way everywhere.
+
+### Surfaces and bands
+
+A _surface_ is a background that components sit on, such as the page, a card
+or a dialog. A _band_ is a full-width background behind a whole section, such
+as a hero, a call-to-action section or a footer. There are three bands: the
+quiet band, a soft grey that sets a section apart from the page; the dark
+band, near black or a deep shade of your accent; and the accent band, in your
+accent colour. Blocks with a `surface` prop, such as CtaSection, call the
+quiet band `muted`.
+
+| Token                     | Used for                                                            | Theme input |
+| ------------------------- | ------------------------------------------------------------------- | ----------- |
+| `--color-surface`         | The page, and the background of controls and overlays               | `neutral`   |
+| `--color-surface-muted`   | A background a shade darker than the page, and read-only fields     | `neutral`   |
+| `--color-surface-quiet`   | The quiet band                                                      | `neutral`   |
+| `--color-surface-raised`  | Cards                                                               | `neutral`   |
+| `--color-surface-inverse` | The dark band                                                       | `inverse`   |
+| `--color-surface-accent`  | The accent band                                                     | `accent`    |
+| `--color-scrim`           | A dark, see-through colour laid over a photo so text stays readable | `scrim`     |
+| `--color-backdrop`        | The dimmed layer behind a dialog or drawer                          | None        |
+
+_Inverse_ is Sprinkles' word for light on dark. On the dark band, the accent
+band or a photo, text is `--color-foreground-inverse` (white), borders are
+`--color-border-inverse`, and the focus ring is `--color-focus-ring-inverse`.
+Any element with the `bg-surface-inverse` or `bg-surface-accent` class
+switches the focus ring for everything inside it. On a dark background of
+your own, such as a photo, add the `on-inverse` class to the element that
+holds it, and the focus ring switches inside it the same way.
+
+The dark band behind CtaSection also has a soft glow,
+`--background-image-glow`. For a flat band, set it to `none`:
+
+```css
+:root {
+  --background-image-glow: none;
+}
+```
+
+### Text, borders and focus
+
+| Token                                 | Used for                                   |
+| ------------------------------------- | ------------------------------------------ |
+| `--color-foreground-strongest`        | Titles                                     |
+| `--color-foreground-strong`           | Labels and emphasis                        |
+| `--color-foreground`                  | Body text                                  |
+| `--color-foreground-muted`            | Secondary text, such as descriptions       |
+| `--color-foreground-subtle`           | Placeholders and disabled text             |
+| `--color-border-strong`               | The outline of form fields                 |
+| `--color-border`, `-muted`, `-subtle` | Dividers and card borders, strongest first |
+| `--color-focus-ring`                  | The keyboard focus ring on every control   |
+
+Your theme's `neutral` sets the text and border greys, and `accent` sets the
+focus ring.
+
+### Categorical colours
+
+`seafoam`, `indigo`, `purple`, `fuchsia` and `yellow` tell categories apart,
+such as the subjects in a course list, without meaning anything. Each has
+`-foreground`, `-subtle` and `-subtle-foreground` tokens, like a role. When a
+colour should mean something, use a role instead. No theme input changes
+them.

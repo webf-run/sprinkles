@@ -21,7 +21,7 @@ export function NumberedFeatureCard(props: NumberedFeatureCardProps) {
       fallback={
         <div
           class={cn(
-            'box-border flex w-full flex-col gap-3 rounded-2xl border border-accent bg-surface-raised p-6 shadow-raised',
+            'box-border flex w-full flex-col gap-3 rounded-surface border border-accent bg-surface-raised p-6 shadow-raised',
             'md:p-8 xl:px-12 xl:py-14',
             props.class
           )}

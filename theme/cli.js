@@ -14,8 +14,10 @@ import { renderSite } from './generate.js';
 const Usage = `Usage: sprinkles theme <inputs.json> [--selector <css selector>] [--out <file>]
 
 Writes the tokens for a site's brand decisions (accent, highlight, neutral,
-inverse, scrim, fonts, radius, cards, density) as CSS, to stdout or --out.
-Import the file after @webf/sprinkles' CSS. See doc/themes.md.`;
+inverse, scrim, fonts, radius, cards, density, type, corners) and component
+tokens (components) as CSS, to stdout or --out.
+Import the file after @webf/sprinkles' CSS.
+Guide: https://sprinkles.webf.run/styling/setting-up-theme`;
 
 const [command, ...args] = process.argv.slice(2);
 

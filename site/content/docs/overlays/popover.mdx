@@ -109,15 +109,16 @@ small or several sit close together.
 
 ## Props
 
-| Prop           | Type                                                              | Default          |
-| -------------- | ----------------------------------------------------------------- | ---------------- |
-| `trigger`      | `(props: TriggerProps) => JSX.Element`; required                  |                  |
-| `title`        | `JSX.Element`                                                     |                  |
-| `children`     | `JSX.Element \| ((close: () => void) => JSX.Element)`             |                  |
-| `placement`    | `'top' \| 'right' \| 'bottom' \| 'left'`, with `-start` or `-end` | `'bottom-start'` |
-| `arrow`        | `boolean`                                                         | `false`          |
-| `open`         | `boolean`; controlled                                             |                  |
-| `defaultOpen`  | `boolean`                                                         | `false`          |
-| `onOpenChange` | `(open: boolean) => void`                                         |                  |
-| `aria-label`   | `string`; when there's no title                                   |                  |
-| `class`        | `string`; added to the panel (set its width here)                 |                  |
+| Prop           | Type                                                                              | Default          |
+| -------------- | --------------------------------------------------------------------------------- | ---------------- |
+| `trigger`      | `(props: TriggerProps) => JSX.Element`; required                                  |                  |
+| `title`        | `JSX.Element`                                                                     |                  |
+| `children`     | `JSX.Element \| ((close: () => void) => JSX.Element)`                             |                  |
+| `placement`    | `'top' \| 'right' \| 'bottom' \| 'left'`, with `-start` or `-end`                 | `'bottom-start'` |
+| `arrow`        | `boolean`                                                                         | `false`          |
+| `open`         | `boolean`; controlled                                                             |                  |
+| `defaultOpen`  | `boolean`                                                                         | `false`          |
+| `onOpenChange` | `(open: boolean) => void`                                                         |                  |
+| `aria-label`   | `string`; when there's no title                                                   |                  |
+| `tokens`       | `string`; written as `data-tokens` on the content ([Overlays](/styling/overlays)) |                  |
+| `class`        | `string`; added to the panel (set its width here)                                 |                  |

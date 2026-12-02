@@ -79,7 +79,7 @@ in a row. Pass `class='justify-end'` to push footer buttons to the end.
 
 Cards are flat: a border sets them off the page. A site whose theme sets
 `"cards": "raised"` gives every card a soft shadow instead, so there's no
-prop for it. See [Make a theme](/advanced/make-a-theme).
+prop for it. See [Setting up a theme](/styling/setting-up-theme).
 
 ## As a link
 
@@ -98,6 +98,20 @@ have no interactive states.
 <ExampleBlock code={statesCode}>
   <StatesOutput />
 </ExampleBlock>
+
+## Styling
+
+Every Card's border reads `--card-border-color`, so you can make card
+borders quieter or stronger without touching the other borders on your
+site. [Customization](/styling/customization) shows where to set it.
+
+| Token                 | What it changes                                          | Default                |
+| --------------------- | -------------------------------------------------------- | ---------------------- |
+| `--card-border-color` | The border                                               | `--color-border-muted` |
+| `--radius-surface`    | The corners, shared with dialogs and the cards of blocks | `--radius-2xl`         |
+
+A linked card's border darkens to `--color-border` on hover, even if you've
+set `--card-border-color`.
 
 ## Accessibility
 

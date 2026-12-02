@@ -9,7 +9,12 @@
  *      (4.5:1), and 3:1 for control borders and the focus rings, in the light
  *      AND the dark scheme: a `light-dark(a, b)` value is checked as `a`,
  *      then as `b`. White text over a photo is checked on the scrim at 56%
- *      over a white photo, the least the blocks lay over one.
+ *      over a white photo, the least the blocks lay over one. Component
+ *      colour tokens (theme/components.js) are checked against what sits on
+ *      them, as a theme sets them or through their fallbacks;
+ *   5. a theme file sets only Sprinkles' tokens, and its title roles,
+ *      corners and component tokens name primitives and semantic tokens,
+ *      never raw values.
  *
  * Usage:
  *   node scripts/check-tokens.mjs [lib/theme.css] [--theme site/style/themes/x.css …]
@@ -26,6 +31,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { contrast, isHex, over } from '../theme/colour.js';
+import { ComponentPairs, componentToken } from '../theme/components.js';
 
 const args = process.argv.slice(2);
 const themes = [];
@@ -227,6 +233,40 @@ function pairs() {
   return list;
 }
 
+/** A component token's colour in one scheme, through its fallback; null when unset with none, or transparent. */
+function resolveColour(tokens, name, scheme) {
+  const component = componentToken(name);
+  if (!component) return resolve(tokens, `--color-${name}`, scheme);
+  const value = tokens.get(`--${name}`);
+  if (value === 'transparent') return null;
+  if (value !== undefined) return resolve(tokens, `--${name}`, scheme);
+  return component.fallback
+    ? resolve(tokens, `--color-${component.fallback}`, scheme)
+    : null;
+}
+
+function checkComponentPairs(label, tokens, scheme) {
+  let checked = 0;
+  for (const [fg, bg, min] of ComponentPairs) {
+    const a = resolveColour(tokens, fg, scheme);
+    const b = resolveColour(tokens, bg, scheme);
+    if (!a || !b) continue;
+    if (!isHex(a) || !isHex(b)) {
+      fail(
+        `${label}: can't check ${fg} on ${bg} (${a} / ${b}); use hex colours`
+      );
+      continue;
+    }
+    const ratio = contrast(a, b);
+    checked += 1;
+    if (ratio < min)
+      fail(
+        `${label}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${min}:1 (${a} on ${b})`
+      );
+  }
+  return checked;
+}
+
 function checkContrast(label, tokens) {
   let checked = 0;
 
@@ -264,6 +304,8 @@ function checkScheme(label, tokens, scheme) {
       );
   }
 
+  checked += checkComponentPairs(label, tokens, scheme);
+
   // White text over a photo: the scrim at 56% over a white photo.
   const scrim = resolve(tokens, '--color-scrim', scheme);
   const text = resolve(tokens, '--color-foreground-inverse', scheme);
@@ -281,9 +323,67 @@ function checkScheme(label, tokens, scheme) {
   return checked;
 }
 
+// ---------------------------------------------------------------------------
+// A theme file's values: Sprinkles' tokens only, on the scale
+// ---------------------------------------------------------------------------
+
+const FLUID = '(xs|sm|md|lg|xl|2xl|3xl|4xl|5xl)';
+const RADIUS = '(xs|sm|md|lg|xl|2xl|3xl|4xl)';
+/** Tailwind's radius scale, which a theme's `radius` rewrites. */
+const RADIUS_SCALE = new RegExp(`^--radius-${RADIUS}$`);
+const CORNER = new RegExp(`^(0|var\\(--radius-${RADIUS}\\))$`);
+
+/** What a title role, a corner or a component token may be set to. */
+function onScale(name, value) {
+  const role = name.match(
+    /^--text-(display|title)(--line-height|--letter-spacing)?$/
+  );
+  if (role)
+    return new RegExp(`^var\\(--text-fluid-${FLUID}${role[2] ?? ''}\\)$`).test(
+      value
+    );
+  if (name === '--font-weight-title') return /^[1-9]00$/.test(value);
+  if (name === '--radius-control')
+    return CORNER.test(value) || value === '9999px';
+  if (name === '--radius-surface') return CORNER.test(value);
+
+  const sub = name.match(/^--(.+?)(--line-height|--letter-spacing)?$/);
+  const component = componentToken(sub[1]);
+  if (!component || (sub[2] && component.kind !== 'text')) return null;
+  switch (component.kind) {
+    case 'color': {
+      const ref = value.match(/^var\((--color-[\w-]+)\)$/);
+      return value === 'transparent' || Boolean(ref && base.has(ref[1]));
+    }
+    case 'spacing':
+      return /^(0|calc\(var\(--spacing\) \* \d+\))( (0|calc\(var\(--spacing\) \* \d+\)))?$/.test(
+        value
+      );
+    case 'text':
+      return new RegExp(
+        `^var\\(--text-(fluid-${FLUID}|display|title)${sub[2] ?? ''}\\)$`
+      ).test(value);
+    case 'keyword':
+      return component.values.includes(value);
+  }
+}
+
+function checkThemeValues(theme) {
+  for (const [name, value] of declarations(theme)) {
+    const ok = onScale(name, value);
+    if (ok === false)
+      fail(
+        `${theme}: "${name}: ${value}" is a raw value; use a primitive or a semantic token`
+      );
+    else if (ok === null && !base.has(name) && !RADIUS_SCALE.test(name))
+      fail(`${theme}: "${name}" is not a Sprinkles token`);
+  }
+}
+
 let checked = checkContrast('base theme', base);
 
 for (const theme of themes) {
+  checkThemeValues(theme);
   const layered = new Map(base);
   for (const [name, value] of declarations(theme)) layered.set(name, value);
   checked += checkContrast(theme, layered);

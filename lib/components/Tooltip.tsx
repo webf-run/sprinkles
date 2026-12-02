@@ -21,6 +21,12 @@ export interface TooltipProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Written as `data-tokens` on the content, which renders at the end of
+   * `<body>`: give it its section's `data-tokens`, and one rule
+   * (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   class?: string;
 }
 
@@ -53,7 +59,7 @@ export function Tooltip(props: TooltipProps) {
       />
 
       <Portal>
-        <ArkTooltip.Positioner>
+        <ArkTooltip.Positioner data-tokens={props.tokens}>
           <ArkTooltip.Content
             class={cn(
               'relative z-50 box-border max-w-xs rounded-md bg-neutral px-2 py-1 text-xs leading-4 font-medium text-neutral-foreground',

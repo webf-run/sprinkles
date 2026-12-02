@@ -56,7 +56,7 @@ const Position = {
 
 /** Shared by the inline links and the links in the small-screen menu. */
 const NavLink = cn(
-  'flex items-center rounded-lg px-3 font-medium text-foreground no-underline',
+  'flex items-center rounded-control px-3 font-medium text-foreground no-underline',
   'hover:bg-neutral-subtle hover:text-foreground-strongest active:bg-neutral/12',
   'current:bg-accent-subtle current:text-accent-subtle-foreground',
   FocusRing,

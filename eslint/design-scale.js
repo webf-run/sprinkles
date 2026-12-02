@@ -9,7 +9,11 @@
  *  - fractional spacing (`gap-2.5`, `leading-6.5`): the grid is 4 px;
  *  - palette primitives (`text-purple-705`): use semantic tokens, so a site
  *    can re-theme them;
- *  - the deprecated px radius steps (`rounded-15`).
+ *  - the deprecated px radius steps (`rounded-15`);
+ *  - arbitrary variants that reach inside a component (`[&_h3]:`,
+ *    `[&>svg]:` in the class of `<Card>`, not of a `<ul>`): they depend on
+ *    its markup, which can change in any release. A look that needs one is
+ *    a missing token or prop.
  *
  * A value the scale doesn't have is either a new token or a sign the design
  * should use the scale.
@@ -65,13 +69,34 @@ function attributeName(attribute) {
     : String(name.name);
 }
 
+/** A class's variants and its utility, split at the colons outside brackets. @param {string} token */
+function partsOf(token) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < token.length; i += 1) {
+    const c = token[i];
+    if (c === '[' || c === '(') depth += 1;
+    else if (c === ']' || c === ')') depth -= 1;
+    else if (c === ':' && depth === 0) {
+      parts.push(token.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(token.slice(start));
+  return parts;
+}
+
 /** @param {string} token */
 function utilityOf(token) {
   // Drop variants (`md:`, `hover:`, `data-highlighted:`) and the `!`
   // modifier, leading (v3) or trailing (v4).
-  const parts = token.split(':');
+  const parts = partsOf(token);
   return parts[parts.length - 1].replace(/^!|!$/g, '');
 }
+
+/** `[&_h3]`, `[&>svg]`: a selector from the element to something inside it. */
+const ReachesInside = /^\[&.*[_>+~ ]/;
 
 /** @type {import('eslint').Rule.RuleModule} */
 export const designScale = {
@@ -83,7 +108,18 @@ export const designScale = {
   create(context) {
     /** @param {import('eslint').Rule.Node} node @param {string} text */
     function check(node, text) {
+      const component = isOnComponent(node);
       for (const token of text.split(/\s+/)) {
+        if (
+          component &&
+          partsOf(token)
+            .slice(0, -1)
+            .some((v) => ReachesInside.test(v))
+        )
+          context.report({
+            node,
+            message: `'${token}': arbitrary variant reaches inside a component; use a token or a prop`,
+          });
         const utility = utilityOf(token);
         // Test the utility, not the token: `2xl:px-5` starts with a digit.
         if (!/^[a-z-]/.test(utility) || !utility.includes('-')) continue;
@@ -92,6 +128,21 @@ export const designScale = {
             context.report({ node, message: `'${token}': ${message}` });
         }
       }
+    }
+
+    /** True for strings in an attribute of a component (`<Card>`, `<Ark.Item>`), not of an element. @param {any} node */
+    function isOnComponent(node) {
+      let current = node.parent;
+      while (current && current.type !== 'JSXAttribute') {
+        if (current.type === 'Program') return false;
+        current = current.parent;
+      }
+      const name = current?.parent?.name;
+      return Boolean(
+        name &&
+        (name.type === 'JSXMemberExpression' ||
+          (name.type === 'JSXIdentifier' && /^[A-Z]/.test(name.name)))
+      );
     }
 
     /** True for strings inside a JSX attribute that doesn't hold class names. @param {any} node */

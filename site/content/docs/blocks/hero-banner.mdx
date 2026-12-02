@@ -28,7 +28,7 @@ Want to see how the component can look across different websites?
     },
     {
       name: 'Eyebrow (optional)',
-      note: 'A short label that adds context above the title.',
+      note: 'An Eyebrow: a short label that adds context above the title.',
     },
     { name: 'Title', note: 'The page heading and main message.' },
     {
@@ -138,30 +138,43 @@ Credits for the photos used in the examples are listed in
 - Overlapping children are placed after the banner section, outside its
   labelled region, so they are read as separate page content.
 
+## Styling
+
+HeroBanner has no tokens of its own. Its title, eyebrow and corners use
+tokens shared with other blocks, so changing them changes those blocks too.
+[Customization](/styling/customization) shows where to set them.
+
+| Token                 | What it changes                                                   | Default            |
+| --------------------- | ----------------------------------------------------------------- | ------------------ |
+| `--text-display`      | The title's size, shared with CtaSection's                        | `--text-fluid-5xl` |
+| `--font-weight-title` | The title's weight, shared with other titles                      | 600                |
+| `--radius-surface`    | The corners: the banner rounds at one and a half times this value | `--radius-2xl`     |
+| `--eyebrow-*`         | The eyebrow; see [Eyebrow](/blocks/eyebrow#styling)               | A chip             |
+
 ## Props
 
-| Prop              | Type                                          | Default     |
-| ----------------- | --------------------------------------------- | ----------- |
-| `image`           | `string`                                      |             |
-| `imageAlt`        | `string`; leave it out for a decorative photo |             |
-| `imageFit`        | `'cover' \| 'contain'`                        | `'cover'`   |
-| `imagePosition`   | `'center' \| 'left' \| 'right' \| 'top'`      | `'center'`  |
-| `title`           | `string`                                      |             |
-| `description`     | `string`                                      |             |
-| `primaryAction`   | `{ label: string; href: string }`             |             |
-| `secondaryAction` | `{ label: string; href: string }`             |             |
-| `surface`         | `'inverse' \| 'accent' \| 'muted'`            | `'inverse'` |
-| `scrim`           | `'default' \| 'soft'`                         | `'default'` |
-| `align`           | `'start' \| 'center'`                         | `'start'`   |
-| `layout`          | `'overlay' \| 'split' \| 'framed'`            | `'overlay'` |
-| `contentSide`     | `'start' \| 'end'`                            | `'start'`   |
-| `eyebrow`         | `string`                                      |             |
-| `eyebrowVariant`  | `BadgeVariant`                                |             |
-| `mediaContent`    | content in the photo column                   |             |
-| `bottomContent`   | content over the photo, along the bottom edge |             |
-| `note`            | `string`                                      |             |
-| `fullWidth`       | `boolean`                                     | `false`     |
-| `imageCredit`     | `{ text: string; href?: string }`             |             |
-| `headingLevel`    | `1 \| 2`                                      | `1`         |
-| `children`        | content that overlaps the bottom edge         |             |
-| `class`           | `string`                                      |             |
+| Prop              | Type                                           | Default     |
+| ----------------- | ---------------------------------------------- | ----------- |
+| `image`           | `string`                                       |             |
+| `imageAlt`        | `string`; leave it out for a decorative photo  |             |
+| `imageFit`        | `'cover' \| 'contain'`                         | `'cover'`   |
+| `imagePosition`   | `'center' \| 'left' \| 'right' \| 'top'`       | `'center'`  |
+| `title`           | `string`                                       |             |
+| `description`     | `string`                                       |             |
+| `primaryAction`   | `{ label: string; href: string }`              |             |
+| `secondaryAction` | `{ label: string; href: string }`              |             |
+| `surface`         | `'inverse' \| 'accent' \| 'muted'`             | `'inverse'` |
+| `scrim`           | `'default' \| 'soft'`                          | `'default'` |
+| `align`           | `'start' \| 'center'`                          | `'start'`   |
+| `layout`          | `'overlay' \| 'split' \| 'framed'`             | `'overlay'` |
+| `contentSide`     | `'start' \| 'end'`                             | `'start'`   |
+| `eyebrow`         | `string`                                       |             |
+| `eyebrowVariant`  | `BadgeVariant`: a Badge instead of the Eyebrow |             |
+| `mediaContent`    | content in the photo column                    |             |
+| `bottomContent`   | content over the photo, along the bottom edge  |             |
+| `note`            | `string`                                       |             |
+| `fullWidth`       | `boolean`                                      | `false`     |
+| `imageCredit`     | `{ text: string; href?: string }`              |             |
+| `headingLevel`    | `1 \| 2`                                       | `1`         |
+| `children`        | content that overlaps the bottom edge          |             |
+| `class`           | `string`                                       |             |

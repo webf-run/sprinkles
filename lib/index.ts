@@ -163,6 +163,7 @@ export { CtaBanner } from './blocks/CtaBanner';
 export { CtaCard } from './blocks/CtaCard';
 export { CtaSection } from './blocks/CtaSection';
 export { DotTag } from './blocks/DotTag';
+export { Eyebrow } from './blocks/Eyebrow';
 export { FaqAccordion } from './blocks/FaqAccordion';
 export { FeatureCard } from './blocks/FeatureCard';
 export { Footer } from './blocks/Footer';
@@ -197,6 +198,7 @@ export type {
 export type { BreadcrumbProps } from './blocks/Breadcrumb';
 export type { CtaBannerProps } from './blocks/CtaBanner';
 export type { DotTagProps } from './blocks/DotTag';
+export type { EyebrowFillStyle, EyebrowProps } from './blocks/Eyebrow';
 export type { FaqAccordionProps } from './blocks/FaqAccordion';
 export type { FeatureCardProps } from './blocks/FeatureCard';
 export type { IconTileProps } from './blocks/IconTile';

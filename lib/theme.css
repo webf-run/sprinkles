@@ -3,7 +3,7 @@
  * Published as-is as `dist/theme.css` (with `dist/tokens/`): a Tailwind app
  * imports it and compiles Sprinkles' classes itself. This is the single
  * source of design tokens for Sprinkles AND every app that uses it. Rules:
- * doc/design-tokens.md. Themes: doc/themes.md.
+ * doc/design-tokens.md. Themes: theme/generate.js.
  *
  * TOKENS, in tokens/
  *  primitives.css   generated  Spectrum 2 swatches; only tokens refer to them
@@ -11,16 +11,28 @@
  *                              borders, focus rings, bands
  *  categorical.css  generated  colour as a label: seafoam, indigo, purple,
  *                              fuchsia, yellow
- *  options.css      generated  the theme's fonts, section spacing and card
- *                              shadow
+ *  options.css      generated  the theme's fonts, title roles, section
+ *                              spacing, corners and card shadow
  *  scales.css                  overlay shadow, containers, fluid type,
  *                              leading, tracking, the band's glow
  *  motion.css                  easing and overlay animations
+ *  components.css              component tokens: the utilities that read
+ *                              them, each with its fallback
  *  `pnpm tokens` writes the generated files from Spectrum 2's palette
  *  (theme/spectrum.json, from `pnpm sync:spectrum`) and the default theme's
  *  inputs (theme/default.json). Every block is `@theme static`, so every
  *  variable is emitted and components and apps can read them through
  *  `var(--color-accent)`.
+ *
+ * THREE LEVELS
+ *  - Primitive: the raw values (palette swatches, `--text-fluid-3xl`,
+ *    `--radius-lg`). Components never use them for a role.
+ *  - Semantic: one value for every component that plays a role
+ *    (`--text-title`, `--radius-control`, `--color-surface-quiet`).
+ *  - Component: one value for exactly one component (`--cta-card-fill`),
+ *    falling back to a semantic token. Not declared: components.css reads
+ *    each with its fallback, so a site sets either level, on :root or on a
+ *    section.
  *
  * THREE LAYERS
  *  - Foundation, the same on every site: the status roles and categorical
@@ -57,6 +69,7 @@
 @import './tokens/options.css';
 @import './tokens/scales.css';
 @import './tokens/motion.css';
+@import './tokens/components.css';
 
 /* Resolves to `lib/` here and to `dist/` once published, so Tailwind finds
    the classes used by the components either way. */
@@ -93,6 +106,41 @@
    switch it. */
 @utility shadow-raised {
   box-shadow: var(--shadow-raised);
+}
+
+/* A control's corner at each size: S is three quarters of `rounded-control`
+   (M, L), XL one and a half. A multiple, so a pill stays a pill. */
+@utility rounded-control-s {
+  border-radius: calc(var(--radius-control) * 0.75);
+}
+@utility rounded-control-xl {
+  border-radius: calc(var(--radius-control) * 1.5);
+}
+@utility rounded-r-control-s {
+  border-top-right-radius: calc(var(--radius-control) * 0.75);
+  border-bottom-right-radius: calc(var(--radius-control) * 0.75);
+}
+@utility rounded-r-control-xl {
+  border-top-right-radius: calc(var(--radius-control) * 1.5);
+  border-bottom-right-radius: calc(var(--radius-control) * 1.5);
+}
+
+/* TextArea's corner: the control's, but never rounder than xl, so a pill
+   theme doesn't clip a box of several lines. */
+@utility rounded-area-s {
+  border-radius: min(calc(var(--radius-control) * 0.75), var(--radius-xl));
+}
+@utility rounded-area {
+  border-radius: min(var(--radius-control), var(--radius-xl));
+}
+@utility rounded-area-xl {
+  border-radius: min(calc(var(--radius-control) * 1.5), var(--radius-xl));
+}
+
+/* A large surface's corner (heroes, CTA cards, stat cards): one and a half
+   times `rounded-surface`. */
+@utility rounded-surface-xl {
+  border-radius: calc(var(--radius-surface) * 1.5);
 }
 
 /* Anything on a dark band or a photo takes the pale focus ring, so keyboard

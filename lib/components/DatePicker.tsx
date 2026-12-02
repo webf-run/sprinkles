@@ -86,6 +86,12 @@ export interface DatePickerProps extends FieldOptions {
   locale?: string;
   /** Required when there is no visible `label`. */
   'aria-label'?: string;
+  /**
+   * Written as `data-tokens` on the content, which renders at the end of
+   * `<body>`: give it its section's `data-tokens`, and one rule
+   * (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   class?: string;
 }
 
@@ -191,7 +197,7 @@ function DatePickerControl(props: DatePickerProps) {
         </ArkDatePicker.Control>
 
         <Portal>
-          <ArkDatePicker.Positioner>
+          <ArkDatePicker.Positioner data-tokens={props.tokens}>
             <ArkDatePicker.Content class={cn(PopoverSurface, 'w-72 p-3')}>
               <ArkDatePicker.View view='day'>
                 <ArkDatePicker.Context>

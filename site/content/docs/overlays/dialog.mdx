@@ -133,19 +133,20 @@ than the window.
 
 ## Props
 
-| Prop                     | Type                                                  | Default    |
-| ------------------------ | ----------------------------------------------------- | ---------- |
-| `title`                  | `JSX.Element`; required                               |            |
-| `description`            | `JSX.Element`                                         |            |
-| `children`               | `JSX.Element`; the body                               |            |
-| `footer`                 | `JSX.Element \| ((close: () => void) => JSX.Element)` |            |
-| `size`                   | `'s' \| 'm' \| 'l'`                                   | `'m'`      |
-| `trigger`                | `(props: TriggerProps) => JSX.Element`                |            |
-| `open`                   | `boolean`; controlled                                 |            |
-| `defaultOpen`            | `boolean`                                             | `false`    |
-| `onOpenChange`           | `(open: boolean) => void`                             |            |
-| `dismissable`            | `boolean`; shows the close button                     | `true`     |
-| `closeOnEscape`          | `boolean`                                             | `true`     |
-| `closeOnInteractOutside` | `boolean`                                             | `true`     |
-| `role`                   | `'dialog' \| 'alertdialog'`                           | `'dialog'` |
-| `class`                  | `string`; added to the dialog's panel                 |            |
+| Prop                     | Type                                                                                              | Default    |
+| ------------------------ | ------------------------------------------------------------------------------------------------- | ---------- |
+| `title`                  | `JSX.Element`; required                                                                           |            |
+| `description`            | `JSX.Element`                                                                                     |            |
+| `children`               | `JSX.Element`; the body                                                                           |            |
+| `footer`                 | `JSX.Element \| ((close: () => void) => JSX.Element)`                                             |            |
+| `size`                   | `'s' \| 'm' \| 'l'`                                                                               | `'m'`      |
+| `trigger`                | `(props: TriggerProps) => JSX.Element`                                                            |            |
+| `open`                   | `boolean`; controlled                                                                             |            |
+| `defaultOpen`            | `boolean`                                                                                         | `false`    |
+| `onOpenChange`           | `(open: boolean) => void`                                                                         |            |
+| `dismissable`            | `boolean`; shows the close button                                                                 | `true`     |
+| `closeOnEscape`          | `boolean`                                                                                         | `true`     |
+| `closeOnInteractOutside` | `boolean`                                                                                         | `true`     |
+| `role`                   | `'dialog' \| 'alertdialog'`                                                                       | `'dialog'` |
+| `tokens`                 | `string`; written as `data-tokens` on the dialog and its backdrop ([Overlays](/styling/overlays)) |            |
+| `class`                  | `string`; added to the dialog's panel                                                             |            |

@@ -1,0 +1,83 @@
+/*
+ * Component tokens: one value for exactly one component, for a site that
+ * wants that component to differ from its role. None is declared: each
+ * utility below reads its token with a fallback to a semantic token, worked
+ * out at the component, so a site sets either level, on :root for the whole
+ * site or on one section.
+ *
+ * This file is the list of every component token. Each component's docs page
+ * lists its own ("Styling"); renaming one is a breaking change. A token is
+ * added only when a site needs one component to differ from its role.
+ * theme/components.js lists them for the generator and `pnpm check:tokens`;
+ * a test keeps the two in step.
+ */
+
+/* Card */
+@utility border-card {
+  border-color: var(--card-border-color, var(--color-border-muted));
+}
+
+/* CtaCard */
+@utility bg-cta-card {
+  background-color: var(--cta-card-fill, var(--color-surface-quiet));
+}
+
+/*
+ * Eyebrow: a chip by default. Its text reads `--eyebrow-color` on the page
+ * and `--eyebrow-inverse-color` on a dark band or a photo; the fill, edge,
+ * padding and type apply on both. Each fallback is the chip it replaced:
+ * subtle, outline (on a CTA card) or white on a band.
+ */
+@utility text-eyebrow {
+  color: var(--eyebrow-color, var(--color-accent-subtle-foreground));
+}
+
+@utility text-eyebrow-inverse {
+  color: var(--eyebrow-inverse-color, var(--color-foreground-inverse));
+}
+
+@utility bg-eyebrow {
+  background-color: var(--eyebrow-fill, var(--color-accent-subtle));
+}
+
+@utility bg-eyebrow-outline {
+  background-color: var(--eyebrow-fill, var(--color-surface));
+}
+
+@utility bg-eyebrow-inverse {
+  background-color: var(
+    --eyebrow-fill,
+    color-mix(in srgb, var(--color-white) 16%, transparent)
+  );
+}
+
+/*
+ * The chip's edge is an inset ring, not a border, so it takes no space: with
+ * no padding and a transparent edge, the label sits where plain text would.
+ */
+@utility ring-eyebrow {
+  box-shadow: inset 0 0 0 1px
+    var(
+      --eyebrow-border-color,
+      color-mix(in srgb, currentColor 25%, transparent)
+    );
+}
+
+@utility ring-eyebrow-outline {
+  box-shadow: inset 0 0 0 1px var(--eyebrow-border-color, var(--color-accent));
+}
+
+/* 4 px above and below keeps the chip 28 px tall with `text-sm`. */
+@utility p-eyebrow {
+  padding: var(
+    --eyebrow-padding,
+    calc(var(--spacing) * 1) calc(var(--spacing) * 3)
+  );
+}
+
+@utility type-eyebrow {
+  font-size: var(--eyebrow-text, var(--text-sm));
+  line-height: var(--eyebrow-text--line-height, var(--text-sm--line-height));
+  letter-spacing: var(--eyebrow-text--letter-spacing, normal);
+  text-transform: var(--eyebrow-text-transform, none);
+}

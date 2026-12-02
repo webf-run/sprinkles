@@ -2,7 +2,7 @@ import type { Categorical, FillStyle, Role } from './control';
 
 /**
  * The colours a label or a card can take: a semantic role, the design's
- * `highlight`, or a categorical colour (doc/design-tokens.md, "Colour").
+ * `highlight`, or a categorical colour (the docs' Semantic tokens page).
  * Badge, the marketing cards and anything else that is "tinted" share it, so
  * `variant='positive' fillStyle='subtle'` looks the same everywhere.
  */

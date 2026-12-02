@@ -223,7 +223,7 @@ const ActionSize: Record<Room, 's' | 'm'> = {
 };
 
 const Title =
-  'm-0 font-heading text-lg leading-snug font-semibold text-balance @2xl:text-xl';
+  'm-0 font-heading text-lg leading-snug font-title text-balance @2xl:text-xl';
 
 /**
  * Text over a photo sits on at least 56% of the scrim (near black), so white
@@ -253,7 +253,7 @@ function CardTile(props: CardTileProps) {
   return (
     <div
       class={cn(
-        'relative isolate m-0 box-border flex min-h-0 flex-col gap-3 overflow-hidden rounded-2xl p-4 @2xl:p-5',
+        'relative isolate m-0 box-border flex min-h-0 flex-col gap-3 overflow-hidden rounded-surface p-4 @2xl:p-5',
         cardSurface(tone(), fill()),
         place(props.slot, props.mirror)
       )}
@@ -409,7 +409,7 @@ function PhotoTile(props: PhotoTileProps) {
   return (
     <figure
       class={cn(
-        'on-inverse relative isolate m-0 min-h-0 scheme-light overflow-hidden rounded-2xl bg-scrim',
+        'on-inverse relative isolate m-0 min-h-0 scheme-light overflow-hidden rounded-surface bg-scrim',
         place(props.slot, props.mirror)
       )}
     >

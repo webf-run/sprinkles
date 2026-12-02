@@ -42,6 +42,12 @@ export interface AppShellProps {
   openNavLabel?: string;
   /** Label of the drawer's close button. */
   closeNavLabel?: string;
+  /**
+   * Written as `data-tokens` on the small-screen drawer and its backdrop,
+   * which render at the end of `<body>`: give it its section's
+   * `data-tokens`, and one rule (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   /** The root fills the viewport (`h-dvh`); pass `class='h-full'` to fill a container instead. */
   class?: string;
   /** The page: rendered in `<main>`, which scrolls on its own. */
@@ -163,8 +169,14 @@ export function AppShell(props: AppShellProps) {
         unmountOnExit
       >
         <Portal>
-          <Dialog.Backdrop class='fixed inset-0 z-40 bg-backdrop motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-standard starting:opacity-0' />
-          <Dialog.Positioner class='fixed inset-0 z-50 flex'>
+          <Dialog.Backdrop
+            data-tokens={props.tokens}
+            class='fixed inset-0 z-40 bg-backdrop motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-standard starting:opacity-0'
+          />
+          <Dialog.Positioner
+            data-tokens={props.tokens}
+            class='fixed inset-0 z-50 flex'
+          >
             <Dialog.Content
               onClick={closeOnLink}
               class={cn(
@@ -237,7 +249,7 @@ export interface AppShellNavItemProps {
 }
 
 const NavLink = [
-  'box-border flex h-8 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground no-underline',
+  'box-border flex h-8 items-center gap-2 rounded-control px-3 text-sm font-medium text-foreground no-underline',
   'hover:bg-neutral-subtle hover:text-foreground-strongest active:bg-neutral/12',
   'current:bg-accent-subtle current:text-accent-subtle-foreground current:hover:bg-accent-subtle current:hover:text-accent-subtle-foreground',
   FocusRing,

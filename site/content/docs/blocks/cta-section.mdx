@@ -32,7 +32,10 @@ action inside the page's grid, use [CtaCard](/blocks/cta-card).
 
 <Anatomy
   parts={[
-    { name: 'Eyebrow (optional)', note: 'A Badge with one to three words.' },
+    {
+      name: 'Eyebrow (optional)',
+      note: 'An Eyebrow with one to three words.',
+    },
     { name: 'Title', note: 'The offer, in the heading font.' },
     {
       name: 'Description (optional)',
@@ -98,7 +101,21 @@ The band's top and bottom padding is the theme's section spacing
 - Text and buttons pass 4.5:1 contrast on every surface; on `inverse` and
   `accent` they switch to white, whatever the theme's colours, and the focus
   ring turns pale.
-- Keep the eyebrow short: a Badge stays on one line.
+- Keep the eyebrow short: an Eyebrow stays on one line.
+
+## Styling
+
+CtaSection has no tokens of its own. Its title and eyebrow use the shared
+tokens below. The band's colour comes from your theme: `inverse` sets the
+dark band, `accent` the accent band, and `neutral` the quiet band and the
+page. [Customization](/styling/customization) shows where to set them.
+
+| Token                     | What it changes                                     | Default            |
+| ------------------------- | --------------------------------------------------- | ------------------ |
+| `--text-display`          | The title's size, shared with hero titles           | `--text-fluid-5xl` |
+| `--font-weight-title`     | The title's weight, shared with other titles        | 600                |
+| `--eyebrow-*`             | The eyebrow; see [Eyebrow](/blocks/eyebrow#styling) | A chip             |
+| `--background-image-glow` | The glow on the dark band; `none` makes it flat     | A soft radial glow |
 
 ## Do and don't
 

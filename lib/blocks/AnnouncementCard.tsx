@@ -35,7 +35,7 @@ export function AnnouncementCard(props: AnnouncementCardProps) {
   return (
     <article
       class={cn(
-        'flex flex-col items-start justify-center gap-4 rounded-2xl border border-accent bg-surface-raised p-8 shadow-raised xl:py-10',
+        'flex flex-col items-start justify-center gap-4 rounded-surface border border-accent bg-surface-raised p-8 shadow-raised xl:py-10',
         props.class
       )}
     >

@@ -1,0 +1,131 @@
+---
+title: Styling basics
+description: Load Sprinkles' styles, turn on dark mode and give your site its own look.
+sidebar:
+  label: Basics
+  order: 1
+---
+
+Sprinkles components are styled with Tailwind CSS v4. Their classes read
+design tokens: CSS variables that hold every colour, font size, corner radius
+and spacing value. Before a component looks right, your site has to load
+those tokens and classes.
+
+## Load the styles
+
+There are two ways to load them. Pick the one that matches your project, and
+use only one.
+
+### Without Tailwind
+
+If your site doesn't use Tailwind, import the precompiled stylesheet:
+
+```css
+@import '@webf/sprinkles/style.css';
+```
+
+It contains the design tokens and the classes Sprinkles' own components use,
+already compiled, and nothing else. It isn't a full Tailwind build: a
+Tailwind class in your own markup only works if a Sprinkles component
+happens to use it too.
+
+It doesn't reset your page either. Most Tailwind sites include Preflight,
+Tailwind's reset, which clears the browser's default margins, borders and
+fonts on every element. This stylesheet doesn't; each Sprinkles component
+clears those defaults on its own elements only. See
+[CSS reset](/styling/css-reset).
+
+You can also import it from JavaScript: `import '@webf/sprinkles/style.css'`.
+
+### With Tailwind CSS v4
+
+If your site already runs Tailwind, import Sprinkles' tokens after Tailwind:
+
+```css
+@import 'tailwindcss';
+@import '@webf/sprinkles/theme.css';
+```
+
+Tailwind then compiles Sprinkles' classes along with your own.
+`@webf/sprinkles/theme.css` tells Tailwind where Sprinkles' components are,
+so you don't need an extra `@source` line, and it turns every token into a
+class for your own markup, such as `bg-accent` or `text-foreground`.
+Sprinkles needs Tailwind v4; version 3 isn't supported.
+
+## Light and dark mode
+
+Every component works in both. Light is the default, so a site that does
+nothing stays light. To follow the visitor's system setting, or to always be
+dark, set `color-scheme` on `<html>`:
+
+```css
+/* Follow the system setting (Tailwind: class="scheme-light-dark" on <html>) */
+html {
+  color-scheme: light dark;
+}
+
+/* Or always dark (Tailwind: class="scheme-dark") */
+html {
+  color-scheme: dark;
+}
+```
+
+`color-scheme` works on any element, so you can make one part of a page
+dark, such as the footer. Menus, dialogs and tooltips open outside that part
+of the page, though, so they stay light unless you tell them otherwise;
+[Styling overlays](/styling/overlays) shows how.
+
+To switch with a toggle, set `color-scheme` from the toggle's state, for
+example `document.documentElement.style.colorScheme = 'dark'`. The toggle in
+the header of this site works this way.
+[Setting up a theme](/styling/setting-up-theme#light-and-dark) shows how to
+remember the visitor's choice between visits.
+
+## Make it yours
+
+Out of the box, Sprinkles uses blue as its accent colour: the brand colour on
+links, call-to-action buttons and selected items. Backgrounds are grey, and
+headings are set in Georgia.
+
+To give your site its own look, write a few brand decisions in a small JSON
+file:
+
+```json title="theme.json"
+{
+  "accent": "#5d00b1",
+  "neutral": "warm",
+  "fonts": { "heading": "'Merriweather', serif" }
+}
+```
+
+Then generate a CSS file from it:
+
+```sh
+npx sprinkles theme theme.json > src/styles/site-theme.css
+```
+
+The generated file sets every token your decisions change: here a purple
+accent, slightly warm greys and Merriweather for headings. Import it after
+Sprinkles' styles:
+
+```css title="src/styles/global.css"
+/* Without Tailwind */
+@import '@webf/sprinkles/style.css';
+@import './site-theme.css';
+```
+
+```css title="src/styles/global.css"
+/* With Tailwind */
+@import 'tailwindcss';
+@import '@webf/sprinkles/theme.css';
+@import './site-theme.css';
+```
+
+The generator also makes sure every text colour stands out from its
+background, in light and in dark, so you never check colour values by hand.
+Try the **Theme** menu in the header of this site to see the same components
+in another site's theme.
+
+[Customization](/styling/customization) gives an overview of every way to
+change how Sprinkles looks, and [Setting up a theme](/styling/setting-up-theme)
+explains each theme input.

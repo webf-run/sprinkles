@@ -1,0 +1,247 @@
+---
+title: Customization
+description: Make Sprinkles look like your site, across the whole site or in one part of a page, without copying components.
+sidebar:
+  order: 2
+---
+
+import ExampleBlock from '../../../playground/ExampleBlock.astro';
+
+import SectionOutput from '../../../examples/styling/section.eg.tsx';
+import sectionCode from '../../../examples/styling/section.eg.tsx?raw';
+
+Sprinkles is made for many different sites, and each one should look like
+itself. You shouldn't have to copy a component, or repeat the same classes
+everywhere you use it, to change how it looks. Instead, you change its design
+tokens: the CSS variables that components take their colours, sizes and
+corners from. Change a token once, and every component that uses it changes
+too, across the whole site or inside one part of a page.
+
+## How a component gets its look
+
+Tokens come in three levels, and each one takes its value from the level
+below it. Follow the background of a CtaCard, the call-to-action card, down
+through them:
+
+1. The card's background is `--cta-card-fill`, a **component token**. It
+   belongs to CtaCard alone. Unless you set it, its value is
+   `var(--color-surface-quiet)`.
+2. `--color-surface-quiet` is a **semantic token**, named for what it's used
+   for rather than for a component: the soft grey that sets a section apart
+   from the page. CtaCard uses the same grey. Your theme sets its value, for
+   example `var(--color-gray-42)`.
+3. `--color-gray-42` is a **primitive**: one of the greys in Sprinkles'
+   palette, a raw colour value.
+
+So there are two places to change the card's background. Change
+`--color-surface-quiet`, through your theme, and every soft grey section
+changes along with the card. Set `--cta-card-fill`, and only CTA cards
+change. You rarely touch primitives yourself; your theme picks them.
+
+Sizes and corners work the same way. A CTA card's title size is
+`--text-title`, a semantic token whose default is the primitive
+`--text-fluid-3xl`, a step of the type scale. A button's corner is
+`--radius-control`, whose default is `--radius-lg`, a step of the radius
+scale.
+
+## Four ways to change the look
+
+From the broadest to the most specific:
+
+| Approach         | What it changes                                                                                         | Where you set it     |
+| ---------------- | ------------------------------------------------------------------------------------------------------- | -------------------- |
+| Your theme       | Your brand: accent colour, greys, fonts, how round corners are, card shadows and spacing                | `theme.json`         |
+| Semantic tokens  | One property that many components share, such as the size of every title or the corners of every button | `theme.json`, or CSS |
+| Component tokens | One component that should look different from the rest                                                  | `theme.json`, or CSS |
+| The `class` prop | One element, in one place                                                                               | Your markup          |
+
+Start at the top, and move down only when the approach above can't do what
+you need. The higher you stay, the less there is to maintain. A theme
+restyles the whole site in a few lines, and the generator checks every colour
+in it for contrast. A `class` changes one element, has to be repeated
+everywhere you want the same change, and nothing checks it.
+
+### Your theme
+
+Most of a site's look comes from a handful of decisions: an accent colour,
+how warm the greys are, the fonts, how round the corners are. Write them in
+`theme.json`, and the `sprinkles theme` command turns them into every token
+Sprinkles uses, in light and dark:
+
+```json title="theme.json"
+{
+  "accent": "#5d00b1",
+  "neutral": "warm",
+  "fonts": { "heading": "'Merriweather', serif" },
+  "radius": "xl"
+}
+```
+
+Colour values always come from your theme. From one colour, such as your
+accent, the generator makes a hover shade, a pressed shade and a text colour
+that's readable on it, all chosen to work together. Everywhere else, you
+choose between the colours your theme made; you never write a new colour
+value. [Setting up a theme](/styling/setting-up-theme) explains every input.
+
+### Semantic tokens
+
+Your theme and semantic tokens are both set in `theme.json`. The difference
+is how far they reach. The theme's `radius` makes every corner on the site
+rounder or squarer. The semantic token `--radius-control` changes only the
+corners of controls, such as buttons and fields.
+
+To make every title regular weight and a little smaller, and every control
+pill-shaped:
+
+```json title="theme.json"
+{
+  "type": { "display": "4xl", "title": "2xl", "titleWeight": "normal" },
+  "corners": { "control": "full" }
+}
+```
+
+`type.display` sets `--text-display`, the size of hero and call-to-action
+section titles (by default `5xl`), and `type.title` sets `--text-title`, the size of smaller titles such
+as a CTA card's (by default `3xl`). `type.titleWeight` sets
+`--font-weight-title`, and `corners.control` sets `--radius-control`; `full`
+makes controls pill-shaped. [Semantic tokens](/styling/semantic-tokens) lists
+every one, with its default.
+
+### Component tokens
+
+Sometimes one component should look different from everything else that uses
+the same semantic token. Say the soft grey of your sections is right, but CTA
+cards should be a shade lighter. A component token changes that one
+component. Its name starts with the component's, as in `--cta-card-fill`.
+Until you set it, it uses the semantic token, so the component looks as it
+always did.
+
+Set component tokens in the `components` section of `theme.json`, by name
+without the leading `--`:
+
+```json title="theme.json"
+{
+  "components": {
+    "cta-card-fill": "surface-muted",
+    "card-border-color": "border-subtle"
+  }
+}
+```
+
+A value can't be raw CSS such as `#eeeeee` or `12px`. It names something
+your theme already has:
+
+- A colour token, without `--color-`: `surface-muted` means
+  `--color-surface-muted`. `transparent` works too.
+- A step of the spacing scale, the number you'd write in a class such as
+  `p-3`; each step is 4 px. Two numbers work like CSS `padding`: `1 3` is one
+  step at the top and bottom, and three at the sides.
+- A font-size step, without `--text-`: `fluid-xs` means `--text-fluid-xs`.
+- A keyword, such as `uppercase`.
+
+When you set a colour, the generator checks it against the text that sits on
+it, in light and dark, and stops with an error if they don't contrast enough.
+
+These are the component tokens so far. Each component's page lists its own
+under **Styling**.
+
+| Token                      | Component | What it changes                      | Default                                                                |
+| -------------------------- | --------- | ------------------------------------ | ---------------------------------------------------------------------- |
+| `--card-border-color`      | Card      | The border                           | `--color-border-muted`                                                 |
+| `--cta-card-fill`          | CtaCard   | The background                       | `--color-surface-quiet`                                                |
+| `--eyebrow-color`          | Eyebrow   | The text colour                      | `--color-accent-subtle-foreground`                                     |
+| `--eyebrow-inverse-color`  | Eyebrow   | The text colour on a dark background | `--color-foreground-inverse`                                           |
+| `--eyebrow-fill`           | Eyebrow   | The chip's background                | Depends on the eyebrow's style; see [Eyebrow](/blocks/eyebrow#styling) |
+| `--eyebrow-border-color`   | Eyebrow   | The chip's border                    | Depends on the eyebrow's style; see [Eyebrow](/blocks/eyebrow#styling) |
+| `--eyebrow-padding`        | Eyebrow   | The space inside the chip            | 4 px at the top and bottom, 12 px at the sides                         |
+| `--eyebrow-text`           | Eyebrow   | The font size                        | `--text-sm`                                                            |
+| `--eyebrow-text-transform` | Eyebrow   | The letter case                      | `none`                                                                 |
+
+If no token does what you need,
+[open an issue](https://github.com/webf-run/sprinkles/issues) asking for one,
+rather than reaching into the component with `class`.
+
+### The `class` prop
+
+`class` adds your classes to a component's outermost element. Use it for
+layout: a width, a margin, a place in your grid.
+
+```tsx
+<CtaCard class='md:col-span-2' … />
+```
+
+Avoid it for looks. It only reaches the outermost element, you have to repeat
+it everywhere you want the same change, and whether your class wins depends on
+the classes the component sets itself, which can change in any release. If
+you find yourself adding the same `class` in two places, Sprinkles is
+probably missing a token for it.
+
+Sprinkles ships a lint rule that keeps your own classes to the sizes, spacing
+steps and colour tokens Sprinkles defines. It flags:
+
+- arbitrary values, such as `text-[15px]`;
+- fractional spacing, such as `gap-2.5`, since spacing comes in 4 px steps;
+- palette colours, such as `bg-purple-705`, which your theme can't change;
+- classes that reach inside a component, such as `[&_h3]:text-lg`.
+
+It checks `class`, `class:list`, `classList`, props such as `imageClass`, and
+class names in `cva()` tables. Add it to your ESLint config:
+
+```js title="eslint.config.mjs"
+import sprinkles from '@webf/sprinkles/eslint';
+
+export default [
+  {
+    files: ['src/**/*.{ts,tsx,astro}'],
+    plugins: { sprinkles },
+    rules: { 'sprinkles/design-scale': 'error' },
+  },
+];
+```
+
+## Style one part of a page
+
+Tokens aren't only for the whole site. Set them in CSS on any element, and
+only the components inside it change. In CSS, refer to another token with
+`var()`: what `theme.json` calls `surface-muted` is
+`var(--color-surface-muted)` here.
+
+This rule gives every component inside `data-tokens='soft'` regular-weight
+titles, the paler `surface-muted` grey for CTA cards, and smaller corners on
+cards (`--radius-surface` is the corner of cards and dialogs):
+
+```css
+[data-tokens='soft'] {
+  --font-weight-title: 400;
+  --cta-card-fill: var(--color-surface-muted);
+  --radius-surface: var(--radius-lg);
+}
+```
+
+<ExampleBlock code={sectionCode}>
+  <SectionOutput />
+</ExampleBlock>
+
+Any selector works. This one uses a `data-tokens` attribute because menus and
+dialogs that open from the section can carry the same attribute, so the rule
+styles them too; see [Styling overlays](/styling/overlays).
+
+Nothing checks colours you set in CSS, so pick ones your theme already uses
+for the same kind of thing, as `surface-muted` is here.
+
+Set semantic and component tokens this way. Using a primitive as a value, as
+`var(--radius-lg)` does above, is fine, but changing a primitive itself on a
+section does nothing:
+
+```css
+[data-tokens='soft'] {
+  /* Works: cards in this section get smaller corners. */
+  --radius-surface: var(--radius-lg);
+
+  /* Does nothing: cards don't read --radius-2xl. */
+  --radius-2xl: 0.5rem;
+}
+```
+
+[Semantic tokens](/styling/semantic-tokens#for-one-part-of-a-page) explains
+why.

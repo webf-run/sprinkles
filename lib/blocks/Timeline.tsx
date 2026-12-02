@@ -180,7 +180,7 @@ export function Timeline(props: TimelineProps) {
         return 'group flex';
       case 'cards':
         return cn(
-          'flex flex-col gap-3 rounded-2xl border p-6',
+          'flex flex-col gap-3 rounded-surface border p-6',
           look().card ?? cardSurface(tone(), 'outline')
         );
       default:

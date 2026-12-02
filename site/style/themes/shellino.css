@@ -4,7 +4,7 @@
  * `@layer theme`.
  */
 :root[data-sprinkles-theme='shellino'] {
-  /* Accent: links, primary buttons, small marks */
+  /* Accent: links, accent buttons, small marks */
   --color-accent: light-dark(#5d00b1, #ba7fed);
   --color-accent-hover: light-dark(#4b0090, #c595f0);
   --color-accent-down: light-dark(#3b006f, #d4b0f4);
@@ -19,7 +19,27 @@
   --color-focus-ring-inverse: #bf8aee;
   --color-scrim: #0b011a;
 
-  /* Fonts */
+  /* Type: fonts and the title roles */
   --font-heading: 'Merriweather', serif;
   --font-body: 'Inter', sans-serif;
+  --text-display: var(--text-fluid-4xl);
+  --text-display--line-height: var(--text-fluid-4xl--line-height);
+  --text-display--letter-spacing: var(--text-fluid-4xl--letter-spacing);
+  --text-title: var(--text-fluid-2xl);
+  --text-title--line-height: var(--text-fluid-2xl--line-height);
+  --text-title--letter-spacing: var(--text-fluid-2xl--letter-spacing);
+  --font-weight-title: 400;
+
+  /* Components: one component each (theme/components.js) */
+  --card-border-color: var(--color-border-subtle);
+  --cta-card-fill: var(--color-surface-muted);
+  --eyebrow-color: var(--color-accent);
+  --eyebrow-inverse-color: var(--color-highlight);
+  --eyebrow-fill: transparent;
+  --eyebrow-border-color: transparent;
+  --eyebrow-padding: 0;
+  --eyebrow-text: var(--text-fluid-xs);
+  --eyebrow-text--line-height: var(--text-fluid-xs--line-height);
+  --eyebrow-text--letter-spacing: var(--text-fluid-xs--letter-spacing);
+  --eyebrow-text-transform: uppercase;
 }

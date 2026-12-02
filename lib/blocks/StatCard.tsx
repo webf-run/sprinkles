@@ -9,7 +9,7 @@ import type { IconComponent } from '../types';
 import { cn } from '../utils';
 
 const card = cva(
-  'box-border flex min-w-0 flex-col items-center justify-center rounded-3xl border text-center',
+  'box-border flex min-w-0 flex-col items-center justify-center rounded-surface-xl border text-center',
   {
     variants: {
       size: {

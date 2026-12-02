@@ -19,6 +19,19 @@
    tokens. */
 @import './themes/studio.css';
 
+/* The Styling guides' examples (site/examples/styling/): a section's
+   tokens, and the overlays tagged with its name. */
+[data-tokens='soft'] {
+  --font-weight-title: 400;
+  --cta-card-fill: var(--color-surface-muted);
+  --radius-surface: var(--radius-lg);
+}
+
+[data-tokens='night'] {
+  color-scheme: dark;
+  --radius-control: 9999px;
+}
+
 /* Starlight reads its UI and code fonts from these. */
 @theme {
   --font-sans:
@@ -34,8 +47,12 @@
   --sl-content-width: 100%;
   --sl-sidebar-width: 300px;
 
-  --sl-text-h1: 3.5rem;
-  --sl-text-h2: 2.5rem;
+  /* A calm heading scale: long guides read as one page, not a stack of
+     posters. */
+  --sl-text-h1: 2.5rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.0625rem;
 
   --sl-border-radius: 16px;
 
@@ -66,7 +83,7 @@
 }
 
 /* Starlight puts the page title in its own panel, with a hairline above the
-   content. The title is hidden (`#_top` below), so drop the hairline. */
+   content; drop the hairline. */
 .content-panel + .content-panel {
   border-top: 0;
 }
@@ -112,7 +129,8 @@ body {
   overflow-x: hidden;
 }
 
-#_top {
+/* The home page draws its own hero, so it hides Starlight's title. */
+:root:not([data-has-sidebar]) #_top {
   display: none;
 }
 

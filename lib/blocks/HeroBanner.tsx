@@ -6,6 +6,7 @@ import { Badge, type BadgeVariant } from '../components/Badge';
 import { Button, type ButtonVariant } from '../components/Button';
 import type { StaticColor } from '../core/control';
 import { cn } from '../utils';
+import { Eyebrow } from './Eyebrow';
 
 /**
  * The band laid over the photo behind the copy, fading out across it:
@@ -45,7 +46,8 @@ interface Look {
   /** A pool of the band's colour behind centred copy. */
   pool: string;
   action: { variant?: ButtonVariant; staticColor?: StaticColor };
-  eyebrow: { variant?: BadgeVariant; staticColor?: StaticColor };
+  /** The eyebrow sits on a dark band. */
+  inverseEyebrow: boolean;
 }
 
 export interface HeroBannerAction {
@@ -62,6 +64,7 @@ export interface HeroBannerProps {
   /** `soft` shows more of the photo and narrows the copy to half the banner. */
   scrim?: 'default' | 'soft';
   eyebrow?: string;
+  /** A Badge in this variant instead of the theme's eyebrow (`--eyebrow-*`). */
   eyebrowVariant?: BadgeVariant;
   title: string;
   description?: string;
@@ -107,7 +110,7 @@ const Looks: Record<HeroBannerSurface, Look> = {
     },
     pool: '@3xl:before:absolute @3xl:before:-inset-x-16 @3xl:before:-inset-y-12 @3xl:before:-z-10 @3xl:before:bg-radial @3xl:before:from-surface-inverse/92 @3xl:before:via-surface-inverse/92 @3xl:before:via-80% @3xl:before:to-transparent',
     action: { variant: 'secondary', staticColor: 'white' },
-    eyebrow: { staticColor: 'white' },
+    inverseEyebrow: true,
   },
   accent: {
     root: 'scheme-light bg-surface-accent',
@@ -123,7 +126,7 @@ const Looks: Record<HeroBannerSurface, Look> = {
     },
     pool: '@3xl:before:absolute @3xl:before:-inset-x-16 @3xl:before:-inset-y-12 @3xl:before:-z-10 @3xl:before:bg-radial @3xl:before:from-surface-accent/92 @3xl:before:via-surface-accent/92 @3xl:before:via-80% @3xl:before:to-transparent',
     action: { variant: 'secondary', staticColor: 'white' },
-    eyebrow: { staticColor: 'white' },
+    inverseEyebrow: true,
   },
   muted: {
     root: 'scheme-light bg-surface-quiet',
@@ -139,7 +142,7 @@ const Looks: Record<HeroBannerSurface, Look> = {
     },
     pool: '@3xl:before:absolute @3xl:before:-inset-x-16 @3xl:before:-inset-y-12 @3xl:before:-z-10 @3xl:before:bg-radial @3xl:before:from-surface-quiet/92 @3xl:before:via-surface-quiet/92 @3xl:before:via-80% @3xl:before:to-transparent',
     action: { variant: 'accent' },
-    eyebrow: { variant: 'accent' },
+    inverseEyebrow: false,
   },
 };
 
@@ -165,24 +168,32 @@ export function HeroBanner(props: HeroBannerProps) {
   const copy = () => (
     <>
       <Show when={props.eyebrow}>
-        <Badge
-          variant={props.eyebrowVariant ?? look().eyebrow.variant}
-          staticColor={
-            props.eyebrowVariant ? undefined : look().eyebrow.staticColor
+        <Show
+          when={props.eyebrowVariant}
+          fallback={
+            <Eyebrow inverse={look().inverseEyebrow} class='mb-6'>
+              {props.eyebrow}
+            </Eyebrow>
           }
-          fillStyle='subtle'
-          size='l'
-          class='mb-6 border-current/25 backdrop-blur-md'
         >
-          {props.eyebrow}
-        </Badge>
+          {(variant) => (
+            <Badge
+              variant={variant()}
+              fillStyle='subtle'
+              size='l'
+              class='mb-6 border-current/25 backdrop-blur-md'
+            >
+              {props.eyebrow}
+            </Badge>
+          )}
+        </Show>
       </Show>
 
       <Dynamic
         component={`h${props.headingLevel ?? 1}`}
         id={titleId}
         class={cn(
-          'm-0 max-w-3xl font-heading text-fluid-5xl font-semibold text-balance',
+          'm-0 max-w-3xl font-heading text-display font-title text-balance',
           look().title
         )}
       >
@@ -263,7 +274,7 @@ export function HeroBanner(props: HeroBannerProps) {
       class={cn(
         'relative isolate grid grid-cols-1 overflow-hidden @3xl:grid-cols-2',
         look().root,
-        props.fullWidth ? 'rounded-none' : 'rounded-3xl shadow-raised'
+        props.fullWidth ? 'rounded-none' : 'rounded-surface-xl shadow-raised'
       )}
     >
       <div
@@ -277,7 +288,7 @@ export function HeroBanner(props: HeroBannerProps) {
 
       <div
         class={cn(
-          'relative m-3 min-h-80 overflow-hidden rounded-2xl @3xl:m-4 @3xl:min-h-112',
+          'relative m-3 min-h-80 overflow-hidden rounded-surface @3xl:m-4 @3xl:min-h-112',
           contentEnd() && '@3xl:col-start-1 @3xl:row-start-1'
         )}
       >
@@ -314,7 +325,9 @@ export function HeroBanner(props: HeroBannerProps) {
           class={cn(
             'relative isolate min-h-112 overflow-hidden',
             look().root,
-            props.fullWidth ? 'rounded-none' : 'rounded-3xl shadow-raised',
+            props.fullWidth
+              ? 'rounded-none'
+              : 'rounded-surface-xl shadow-raised',
             split() && 'grid grid-cols-1 @3xl:grid-cols-2'
           )}
         >

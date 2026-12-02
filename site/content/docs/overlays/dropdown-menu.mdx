@@ -102,16 +102,17 @@ arrow keys skip it. A `negative` item is red and highlights in a red tint.
 
 ## Props
 
-| Prop           | Type                                                              | Default          |
-| -------------- | ----------------------------------------------------------------- | ---------------- |
-| `trigger`      | `(props: TriggerProps) => JSX.Element`; required                  |                  |
-| `items`        | `DropdownMenuEntry[]`; required                                   |                  |
-| `onSelect`     | `(value: string) => void`                                         |                  |
-| `placement`    | `'top' \| 'right' \| 'bottom' \| 'left'`, with `-start` or `-end` | `'bottom-start'` |
-| `open`         | `boolean`; controlled                                             |                  |
-| `defaultOpen`  | `boolean`                                                         | `false`          |
-| `onOpenChange` | `(open: boolean) => void`                                         |                  |
-| `class`        | `string`; added to the menu's panel                               |                  |
+| Prop           | Type                                                                              | Default          |
+| -------------- | --------------------------------------------------------------------------------- | ---------------- |
+| `trigger`      | `(props: TriggerProps) => JSX.Element`; required                                  |                  |
+| `items`        | `DropdownMenuEntry[]`; required                                                   |                  |
+| `onSelect`     | `(value: string) => void`                                                         |                  |
+| `placement`    | `'top' \| 'right' \| 'bottom' \| 'left'`, with `-start` or `-end`                 | `'bottom-start'` |
+| `open`         | `boolean`; controlled                                                             |                  |
+| `defaultOpen`  | `boolean`                                                                         | `false`          |
+| `onOpenChange` | `(open: boolean) => void`                                                         |                  |
+| `tokens`       | `string`; written as `data-tokens` on the content ([Overlays](/styling/overlays)) |                  |
+| `class`        | `string`; added to the menu's panel                                               |                  |
 
 An item (`DropdownMenuItem`):
 

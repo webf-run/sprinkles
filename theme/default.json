@@ -10,5 +10,15 @@
   },
   "radius": "2xl",
   "cards": "flat",
-  "density": "default"
+  "density": "default",
+  "type": {
+    "display": "5xl",
+    "title": "3xl",
+    "titleWeight": "semibold"
+  },
+  "corners": {
+    "control": "lg",
+    "surface": "2xl"
+  },
+  "components": {}
 }

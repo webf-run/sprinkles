@@ -55,6 +55,7 @@
     "eslint/design-scale.js",
     "theme/cli.js",
     "theme/generate.js",
+    "theme/components.js",
     "theme/colour.js",
     "theme/spectrum.json",
     "theme/default.json"

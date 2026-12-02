@@ -73,8 +73,10 @@ function baseFiles() {
     ],
     'options.css': [
       header([
-        `The theme's other choices: fonts, section spacing (\`density\`), the`,
-        `card shadow (\`cards\`), and the radius scale when \`radius\` isn't 2xl.`,
+        `The theme's other choices: fonts and the title roles (\`type\`),`,
+        `section spacing (\`density\`), the corners of controls and surfaces`,
+        `(\`corners\`), the card shadow (\`cards\`), and the radius scale when`,
+        `\`radius\` isn't 2xl.`,
       ]),
       theme(base.options),
       [

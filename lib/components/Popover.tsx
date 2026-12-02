@@ -25,6 +25,12 @@ export interface PopoverProps {
   onOpenChange?: (open: boolean) => void;
   /** Accessible name when there's no `title`. */
   'aria-label'?: string;
+  /**
+   * Written as `data-tokens` on the content, which renders at the end of
+   * `<body>`: give it its section's `data-tokens`, and one rule
+   * (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   class?: string;
 }
 
@@ -61,7 +67,7 @@ export function Popover(props: PopoverProps) {
       />
 
       <Portal>
-        <ArkPopover.Positioner>
+        <ArkPopover.Positioner data-tokens={props.tokens}>
           <ArkPopover.Content
             aria-label={props['aria-label']}
             class={cn(

@@ -125,7 +125,7 @@ function ToastItem(props: { toast: Accessor<ToastOptions> }) {
             <ArkToast.ActionTrigger
               class={cn(
                 OnFillButton,
-                'mt-2 h-8 rounded-lg border-2 border-current px-3 text-sm font-semibold'
+                'mt-2 h-8 rounded-control border-2 border-current px-3 text-sm font-semibold'
               )}
             >
               {action().label}

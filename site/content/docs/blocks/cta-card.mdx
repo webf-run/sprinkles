@@ -32,7 +32,7 @@ For a full-width band, use [CtaSection](/blocks/cta-section).
   parts={[
     {
       name: 'Eyebrow (optional)',
-      note: 'An outline Badge with one to three words.',
+      note: 'An outline Eyebrow with one to three words.',
     },
     { name: 'Title', note: 'The offer, in the heading font.' },
     { name: 'Description (optional)', note: 'One sentence, two at most.' },
@@ -71,6 +71,26 @@ cards side by side speak to two audiences.
 <ExampleBlock code={layoutCode}>
   <LayoutOutput />
 </ExampleBlock>
+
+## Styling
+
+A CTA card's background has a token of its own, `--cta-card-fill`, so you
+can change it without changing the grey of your site's quiet sections. Its
+title, corners and eyebrow use tokens shared with other blocks, so changing
+those changes the other blocks too. [Customization](/styling/customization)
+shows where to set them.
+
+| Token                 | What it changes                                                 | Default                 |
+| --------------------- | --------------------------------------------------------------- | ----------------------- |
+| `--cta-card-fill`     | The background                                                  | `--color-surface-quiet` |
+| `--text-title`        | The title's size, shared with other titles                      | `--text-fluid-3xl`      |
+| `--font-weight-title` | The title's weight, shared with other titles                    | 600                     |
+| `--radius-surface`    | The corners: the card rounds at one and a half times this value | `--radius-2xl`          |
+| `--eyebrow-*`         | The eyebrow; see [Eyebrow](/blocks/eyebrow#styling)             | An outlined chip        |
+
+When you change the background, the generator checks that the title, the
+description, the eyebrow and the focus ring still stand out from it, in
+light and dark.
 
 ## Accessibility
 

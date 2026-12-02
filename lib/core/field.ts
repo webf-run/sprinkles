@@ -36,10 +36,10 @@ export const InputGroupBase = [
 
 /** Height, padding, text and radius of an input at each size. */
 export const InputSize: Record<Size, string> = {
-  s: 'h-6 rounded-md px-2 text-xs',
-  m: 'h-8 rounded-lg px-3 text-sm',
-  l: 'h-10 rounded-lg px-3 text-base',
-  xl: 'h-12 rounded-xl px-4 text-lg',
+  s: 'h-6 rounded-control-s px-2 text-xs',
+  m: 'h-8 rounded-control px-3 text-sm',
+  l: 'h-10 rounded-control px-3 text-base',
+  xl: 'h-12 rounded-control-xl px-4 text-lg',
 };
 
 /** Room for a leading icon, at each size. */
@@ -86,10 +86,10 @@ export const TrailingButtonSize: Record<Size, string> = {
 
 /** Rounds the last trailing button to follow the input's end. */
 export const TrailingButtonEnd: Record<Size, string> = {
-  s: 'rounded-r-md',
-  m: 'rounded-r-lg',
-  l: 'rounded-r-lg',
-  xl: 'rounded-r-xl',
+  s: 'rounded-r-control-s',
+  m: 'rounded-r-control',
+  l: 'rounded-r-control',
+  xl: 'rounded-r-control-xl',
 };
 
 export const LabelText =

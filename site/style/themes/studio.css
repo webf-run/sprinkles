@@ -4,7 +4,7 @@
  * `@layer theme`.
  */
 :root[data-sprinkles-theme='studio'] {
-  /* Accent: links, primary buttons, small marks */
+  /* Accent: links, accent buttons, small marks */
   --color-accent: light-dark(#9d174d, #f26c94);
   --color-accent-hover: light-dark(#820f3f, #f787a5);
   --color-accent-down: light-dark(#6a0831, #fca6ba);
@@ -52,7 +52,7 @@
   --color-highlight-subtle: light-dark(#f7f1eb, #302c27);
   --color-highlight-subtle-foreground: light-dark(#2d2824, #dfdad4);
 
-  /* Fonts */
+  /* Type: fonts and the title roles */
   --font-heading:
     ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari,
     'Arial Rounded MT', 'Arial Rounded MT Bold', Calibri, sans-serif;
@@ -60,10 +60,12 @@
   /* Space between sections, fluid from 375 px to 1440 px */
   --spacing-section: clamp(5rem, 3.944rem + 4.507vw, 8rem);
 
-  /* Shape */
+  /* Shape: corners, the radius scale and the card shadow */
   --shadow-raised:
     0 1px 4px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.24)),
     0 2px 8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.36));
+  --radius-control: var(--radius-lg);
+  --radius-surface: var(--radius-2xl);
   --radius-xs: 0.1875rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.5625rem;

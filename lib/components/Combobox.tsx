@@ -41,6 +41,12 @@ export interface ComboboxProps extends FieldOptions {
   emptyText?: JSX.Element;
   /** Required when there is no visible `label`. */
   'aria-label'?: string;
+  /**
+   * Written as `data-tokens` on the content, which renders at the end of
+   * `<body>`: give it its section's `data-tokens`, and one rule
+   * (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   class?: string;
 }
 
@@ -133,7 +139,7 @@ export function Combobox(props: ComboboxProps) {
         </ArkCombobox.Control>
 
         <Portal>
-          <ArkCombobox.Positioner>
+          <ArkCombobox.Positioner data-tokens={props.tokens}>
             <ArkCombobox.Content class={PopoverSurface}>
               <ArkCombobox.List class={ListBox}>
                 <For

@@ -44,6 +44,12 @@ export interface DialogProps {
   closeOnInteractOutside?: boolean;
   /** `alertdialog` for messages that need a decision; see AlertDialog. */
   role?: 'dialog' | 'alertdialog';
+  /**
+   * Written as `data-tokens` on the backdrop and the dialog, which render at
+   * the end of `<body>`: give it its section's `data-tokens`, and one rule
+   * (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   class?: string;
 }
 
@@ -95,12 +101,16 @@ export function Dialog(props: DialogProps) {
 
       <Portal>
         <ArkDialog.Backdrop
+          data-tokens={props.tokens}
           class={cn('fixed inset-0 z-50 bg-backdrop', Fade)}
         />
-        <ArkDialog.Positioner class='fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8'>
+        <ArkDialog.Positioner
+          data-tokens={props.tokens}
+          class='fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8'
+        >
           <ArkDialog.Content
             class={cn(
-              'relative flex max-h-full w-full flex-col gap-4 rounded-2xl bg-surface py-6 text-foreground shadow-overlay outline-none',
+              'relative flex max-h-full w-full flex-col gap-4 rounded-surface bg-surface py-6 text-foreground shadow-overlay outline-none',
               Sizes[props.size ?? 'm'],
               Pop,
               props.class

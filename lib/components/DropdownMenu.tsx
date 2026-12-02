@@ -57,6 +57,12 @@ export interface DropdownMenuProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Written as `data-tokens` on the content, which renders at the end of
+   * `<body>`: give it its section's `data-tokens`, and one rule
+   * (`[data-tokens='hero'] { … }`) styles both.
+   */
+  tokens?: string;
   class?: string;
 }
 
@@ -137,7 +143,7 @@ export function DropdownMenu(props: DropdownMenuProps) {
       />
 
       <Portal>
-        <ArkMenu.Positioner>
+        <ArkMenu.Positioner data-tokens={props.tokens}>
           <ArkMenu.Content
             class={cn(
               'z-50 box-border flex max-h-96 min-w-48 flex-col gap-px overflow-y-auto rounded-lg border border-border-muted bg-surface p-1',

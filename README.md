@@ -30,8 +30,8 @@ classes are found automatically:
 
 Without Tailwind, import the precompiled `@webf/sprinkles/style.css`.
 
-Re-skin everything by overriding token values in your own `:root`
-(`--color-accent: …`); see `doc/design-tokens.md`.
+Give a site its own look with a theme generated from a few brand decisions;
+see [Setting up a theme](https://sprinkles.webf.run/styling/setting-up-theme).
 
 ## Light and dark
 

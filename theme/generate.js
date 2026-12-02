@@ -1,6 +1,7 @@
 // @ts-check
 /**
- * The theme generator. A site gives a few brand decisions (doc/themes.md);
+ * The theme generator. A site gives a few brand decisions (the docs' Setting
+ * up a theme page);
  * this turns them into every themed token, light and dark.
  *
  * Every colour comes from a ramp of 16 steps built to Spectrum 2's contrast
@@ -22,6 +23,11 @@ import {
   oklch,
   over,
 } from './colour.js';
+import {
+  ComponentPairs,
+  ComponentTokens,
+  componentToken,
+} from './components.js';
 
 /** @param {string} file */
 const read = (file) =>
@@ -55,11 +61,23 @@ export const spectrum = read('./spectrum.json');
  * @property {Radius} [radius] A card's corner; every radius scales with it.
  * @property {'flat' | 'raised'} [cards] Raised cards cast a shadow.
  * @property {'compact' | 'default' | 'roomy'} [density] Space between sections.
+ * @property {{ display?: FluidStep, title?: FluidStep, titleWeight?: Weight }} [type] The title roles: hero and band titles, section and card titles, and their weight.
+ * @property {{ control?: Corner | 'full', surface?: Corner }} [corners] The radius step controls and surfaces take.
+ * @property {Record<string, string>} [components] Component tokens (theme/components.js), without `--`.
  */
 
 /** @typedef {'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'} Radius */
+/** @typedef {'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl'} FluidStep */
+/** @typedef {'light' | 'normal' | 'medium' | 'semibold' | 'bold'} Weight */
+/** @typedef {'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'} Corner */
 
-/** @type {Required<ThemeInputs> & { fonts: { heading: string, body: string } }} */
+/**
+ * @type {Required<ThemeInputs> & {
+ *   fonts: { heading: string, body: string },
+ *   type: { display: FluidStep, title: FluidStep, titleWeight: Weight },
+ *   corners: { control: Corner | 'full', surface: Corner },
+ * }}
+ */
 export const Defaults = read('./default.json');
 
 /** @typedef {{ hex: string, source?: string }} Swatch A colour, and the Spectrum swatch it is. */
@@ -80,6 +98,26 @@ const Enums = {
   radius: ['none', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'],
   cards: ['flat', 'raised'],
   density: ['compact', 'default', 'roomy'],
+};
+
+const FluidSteps = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'];
+const Weights = {
+  light: 300,
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+};
+const Corners = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'];
+
+/** The nested inputs, each key's allowed values. */
+const Nested = {
+  type: {
+    display: FluidSteps,
+    title: FluidSteps,
+    titleWeight: Object.keys(Weights),
+  },
+  corners: { control: [...Corners, 'full'], surface: Corners },
 };
 
 // ---------------------------------------------------------------------------
@@ -365,6 +403,137 @@ function validate(inputs) {
         throw new Error('"fonts" takes "heading" and "body" font stacks');
     }
   }
+  for (const [input, keys] of Object.entries(Nested)) {
+    const given = /** @type {Record<string, unknown>} */ (inputs)[input];
+    if (given === undefined) continue;
+    for (const [key, value] of Object.entries(
+      /** @type {Record<string, unknown>} */ (given)
+    )) {
+      const values = /** @type {Record<string, string[]>} */ (keys)[key];
+      if (!values)
+        throw new Error(
+          `"${input}" takes ${Object.keys(keys)
+            .map((k) => `"${k}"`)
+            .join(', ')}`
+        );
+      if (!values.includes(/** @type {string} */ (value)))
+        throw new Error(
+          `"${input}.${key}" must be one of ${values.join(', ')}`
+        );
+    }
+  }
+  const { components } = inputs;
+  if (
+    components !== undefined &&
+    (typeof components !== 'object' || Array.isArray(components))
+  )
+    throw new Error('"components" takes token names and their values');
+}
+
+/** Colour names a component token may point at: every semantic and categorical colour. */
+const colourNames = () =>
+  new Set(
+    tokens()
+      .filter((token) => property(token).startsWith('--color-'))
+      .map((token) => token.name)
+  );
+
+/**
+ * A component token's CSS, from a theme's value: only primitives and
+ * semantic tokens, never a raw value.
+ * @param {string} name @param {string} value @param {Set<string>} colours
+ * @returns {[string, string][]} properties and values
+ */
+function componentValue(name, value, colours) {
+  const token = componentToken(name);
+  if (!token)
+    throw new Error(
+      `components: unknown token "${name}"; the tokens are ${ComponentTokens.map((t) => t.name).join(', ')}`
+    );
+  const bad = (/** @type {string} */ expected) =>
+    new Error(`components: "${name}" takes ${expected}, not "${value}"`);
+  if (typeof value !== 'string') throw bad('a string');
+
+  switch (token.kind) {
+    case 'color':
+      if (value === 'transparent') return [[`--${name}`, 'transparent']];
+      if (!colours.has(value))
+        throw bad(
+          'a semantic colour such as "surface-muted", or "transparent"'
+        );
+      return [[`--${name}`, `var(--color-${value})`]];
+    case 'spacing': {
+      const steps = value.split(/\s+/);
+      if (steps.length > 2 || !steps.every((s) => /^\d+$/.test(s)))
+        throw bad('one or two grid steps, such as "0" or "1 3"');
+      const css = steps
+        .map((s) => (s === '0' ? '0' : `calc(var(--spacing) * ${s})`))
+        .join(' ');
+      return [[`--${name}`, css]];
+    }
+    case 'text': {
+      const roles = ['display', 'title'];
+      const step = value.replace(/^fluid-/, '');
+      const source = roles.includes(value)
+        ? `--text-${value}`
+        : value.startsWith('fluid-') && FluidSteps.includes(step)
+          ? `--text-fluid-${step}`
+          : null;
+      if (!source)
+        throw bad(
+          'a fluid type step such as "fluid-xs", or "display" or "title"'
+        );
+      return [
+        [`--${name}`, `var(${source})`],
+        [`--${name}--line-height`, `var(${source}--line-height)`],
+        [`--${name}--letter-spacing`, `var(${source}--letter-spacing)`],
+      ];
+    }
+    case 'keyword':
+      if (!token.values?.includes(value))
+        throw bad(`one of ${token.values?.join(', ')}`);
+      return [[`--${name}`, value]];
+  }
+}
+
+/**
+ * Throws when a component's colour token, as the theme sets it, doesn't
+ * read with what sits on it (theme/components.js), in either scheme.
+ * @param {Token[]} list @param {Record<string, string>} components
+ */
+function checkComponents(list, components) {
+  const byName = new Map(list.map((token) => [token.name, token.value]));
+  /** @param {string} name @param {'light' | 'dark'} scheme @returns {string | null} */
+  const hex = (name, scheme) => {
+    const token = componentToken(name);
+    if (token) {
+      const set = components[name];
+      if (set === 'transparent') return null;
+      const colour = set ?? token.fallback;
+      return colour ? hex(colour, scheme) : null;
+    }
+    const value = byName.get(name);
+    if (!value || 'text' in value) return null;
+    return 'both' in value ? value.both.hex : value[scheme].hex;
+  };
+  for (const [fg, bg, min] of ComponentPairs) {
+    if (![fg, bg].some((n) => components[n] !== undefined)) continue;
+    for (const scheme of /** @type {const} */ (['light', 'dark'])) {
+      const a = hex(fg, scheme);
+      const b = hex(bg, scheme);
+      if (!a || !b) continue;
+      const ratio = contrast(a, b);
+      if (ratio < min) {
+        const set = [fg, bg]
+          .filter((n) => components[n] !== undefined)
+          .map((n) => `"${n}": "${components[n]}"`)
+          .join(', ');
+        throw new Error(
+          `components: with ${set}, ${fg} on ${bg} is ${ratio.toFixed(2)}:1 in the ${scheme} scheme; it needs ${min}:1`
+        );
+      }
+    }
+  }
 }
 
 /** `#abc` to `#aabbcc`, lower case. @param {string} hex */
@@ -384,6 +553,8 @@ export function tokens(inputs = {}) {
     ...Defaults,
     ...inputs,
     fonts: { ...Defaults.fonts, ...inputs.fonts },
+    type: { ...Defaults.type, ...inputs.type },
+    corners: { ...Defaults.corners, ...inputs.corners },
   };
   for (const key of /** @type {const} */ (['accent', 'highlight', 'scrim']))
     t[key] = longHex(t[key]);
@@ -527,6 +698,7 @@ export function tokens(inputs = {}) {
   });
 
   // App: the accent and neutral roles, surfaces, text, borders and focus.
+  // Quiet fills are grey, never tinted: the rule "no tinted fills".
   const quiet = pair(lightGray(75), darkGray(100));
   const accent = colourRamp(t.accent);
   const accentStep = role('accent', 'accent', accent.ramp, accent.step, quiet);
@@ -599,7 +771,8 @@ export function tokens(inputs = {}) {
   );
   add('bands', 'focus-ring-inverse', { both: accent.ramp[inverseRing].light });
 
-  // Text over a photo sits on at least 56% of the scrim (doc/themes.md).
+  // Blocks lay the scrim at 56% or more over a photo, so white text is
+  // checked on the scrim at 56% over a white photo, the worst case.
   if (contrast(white.hex, over(t.scrim, white.hex, 0.56)) < 4.5)
     throw new Error(
       `scrim: white text on ${t.scrim} at 56% over a white photo is under 4.5:1; pick a darker colour`
@@ -647,15 +820,43 @@ export function tokens(inputs = {}) {
 
   add('type', 'font-heading', { text: t.fonts.heading });
   add('type', 'font-body', { text: t.fonts.body });
+  // The title roles name a fluid step, line height and letter spacing too.
+  for (const role of /** @type {const} */ (['display', 'title'])) {
+    const step = `--text-fluid-${t.type[role]}`;
+    add('type', `text-${role}`, { text: `var(${step})` });
+    for (const part of ['line-height', 'letter-spacing'])
+      add('type', `text-${role}--${part}`, { text: `var(${step}--${part})` });
+  }
+  add('type', 'font-weight-title', {
+    text: String(Weights[t.type.titleWeight]),
+  });
   add('space', 'spacing-section', { text: sectionSpace(t.density) });
   add('shape', 'shadow-raised', {
     text: t.cards === 'raised' ? Raised : '0 0 #0000',
   });
+  add('shape', 'radius-control', { text: corner(t.corners.control) });
+  add('shape', 'radius-surface', { text: corner(t.corners.surface) });
   if (t.radius !== '2xl')
     for (const [step, value] of radii(t.radius))
       add('shape', `radius-${step}`, { text: value });
 
+  const components = t.components ?? {};
+  if (Object.keys(components).length > 0) {
+    const colours = colourNames();
+    for (const [name, value] of Object.entries(components))
+      for (const [prop, css] of componentValue(name, value, colours))
+        add('components', prop.slice(2), { text: css });
+    checkComponents(out, components);
+  }
+
   return out;
+}
+
+/** A corner input as CSS: a step of the radius scale, square, or a pill. @param {string} step */
+function corner(step) {
+  if (step === 'none') return '0';
+  if (step === 'full') return '9999px';
+  return `var(--radius-${step})`;
 }
 
 /** `black`/`white` for the two Tailwind built-ins. @param {string} hex */
@@ -680,19 +881,18 @@ function render(value, ref) {
 }
 
 /** @param {Token} token */
-const property = (token) =>
-  token.name.startsWith('font-') ||
-  token.name.startsWith('spacing-') ||
-  token.name.startsWith('shadow-') ||
-  token.name.startsWith('radius-')
+function property(token) {
+  return token.group === 'components' ||
+    /^(font|text|spacing|shadow|radius)-/.test(token.name)
     ? `--${token.name}`
     : `--color-${token.name}`;
+}
 
 const Groups = {
   status: 'Status roles (Spectrum): informative, positive, notice, negative',
   categorical: 'Categorical colours (Spectrum): labels that carry no meaning',
   backdrop: 'Backdrop: dims the page behind a modal dialog or drawer',
-  accent: 'Accent: links, primary buttons, small marks',
+  accent: 'Accent: links, accent buttons, small marks',
   neutral: 'Neutral: emphasis without colour',
   surface: 'Surfaces: the page and quiet fills',
   text: 'Text and icons, strongest first',
@@ -700,9 +900,10 @@ const Groups = {
   focus: 'Focus: one ring for every control, on :focus-visible only',
   bands: 'Bands, cards and photos',
   highlight: 'Highlight, the spark: a call to action on the inverse band only',
-  type: 'Fonts',
+  type: 'Type: fonts and the title roles',
   space: 'Space between sections, fluid from 375 px to 1440 px',
-  shape: 'Shape',
+  shape: 'Shape: corners, the radius scale and the card shadow',
+  components: 'Components: one component each (theme/components.js)',
 };
 
 const TailwindSteps = new Set([
@@ -854,8 +1055,22 @@ export function renderSite(inputs, options = {}) {
   const defaults = new Map(
     tokens().map((token) => [token.name, render(token.value, ref)])
   );
-  const changed = tokens(inputs).filter(
-    (token) => defaults.get(token.name) !== render(token.value, ref)
+  const all = tokens(inputs);
+  const differs = new Set(
+    all
+      .filter((token) => defaults.get(token.name) !== render(token.value, ref))
+      .map(property)
+  );
+  // A token that refers to a changed one (`--radius-control` to `--radius-lg`)
+  // is written too: a custom property resolves where it's declared, so under
+  // a scoped selector it would keep the value resolved on :root.
+  const refersToChange = (/** @type {Token} */ token) =>
+    'text' in token.value &&
+    [...token.value.text.matchAll(/var\((--[\w-]+)\)/g)].some((m) =>
+      differs.has(m[1])
+    );
+  const changed = all.filter(
+    (token) => differs.has(property(token)) || refersToChange(token)
   );
 
   const lines = [

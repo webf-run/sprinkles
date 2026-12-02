@@ -9,7 +9,7 @@ import { type Tone, toTone } from '../core/tone';
 import type { IconComponent } from '../types';
 import { cn } from '../utils';
 
-const card = cva('box-border flex w-full flex-col rounded-3xl border', {
+const card = cva('box-border flex w-full flex-col rounded-surface-xl border', {
   variants: {
     size: {
       s: 'gap-3 px-4 py-3',

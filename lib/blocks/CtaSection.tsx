@@ -1,9 +1,9 @@
 import ArrowRight from 'lucide-solid/icons/arrow-right';
 import { Show, createUniqueId } from 'solid-js';
 
-import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { cn } from '../utils';
+import { Eyebrow } from './Eyebrow';
 
 /** The band a call-to-action section sits on. */
 export type CtaSectionSurface = 'inverse' | 'accent' | 'muted' | 'default';
@@ -66,20 +66,15 @@ export function CtaSection(props: CtaSectionProps) {
     >
       <div class='mx-auto box-border flex w-full max-w-4xl flex-col items-center px-4 py-section text-center sm:px-6'>
         <Show when={props.eyebrow}>
-          <Badge
-            size='l'
-            variant='accent'
-            staticColor={onBand() ? 'white' : undefined}
-            class='mb-6'
-          >
+          <Eyebrow inverse={onBand()} class='mb-6'>
             {props.eyebrow}
-          </Badge>
+          </Eyebrow>
         </Show>
 
         <h2
           id={titleId}
           class={cn(
-            'm-0 font-heading text-fluid-5xl font-semibold text-balance',
+            'm-0 font-heading text-display font-title text-balance',
             colours().title
           )}
         >

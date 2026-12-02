@@ -1,0 +1,72 @@
+---
+title: Styling overlays
+description: Make menus, dialogs and tooltips follow the section they open from.
+sidebar:
+  label: Overlays
+  order: 5
+---
+
+import ExampleBlock from '../../../playground/ExampleBlock.astro';
+
+import OverlaysOutput from '../../../examples/styling/overlays.eg.tsx';
+import overlaysCode from '../../../examples/styling/overlays.eg.tsx?raw';
+
+Menus, dialogs, tooltips and other overlays don't render where you place
+them in your markup. Sprinkles moves their content to the end of `<body>`,
+so it can float above everything else on the page without being cut off.
+
+The catch is that the content then sits outside every section. If you've
+given a section tokens of its own, or made it dark with `color-scheme`, its
+overlays don't know about it: a menu that opens from a dark hero opens
+light.
+
+## Give the overlay its section's name
+
+Every overlay except Toast takes a `tokens` prop. Sprinkles writes the name
+you give it
+as a `data-tokens` attribute on the content it moves to the end of `<body>`.
+Put the same attribute on the section, and one CSS rule styles both:
+
+```tsx
+<section data-tokens='night'>
+  <DropdownMenu tokens='night' … />
+</section>
+```
+
+```css
+[data-tokens='night'] {
+  color-scheme: dark;
+  --radius-control: 9999px;
+}
+```
+
+Both sections below are dark, but only the first menu has the section's
+name, so only the first one follows it. Open both to compare:
+
+<ExampleBlock code={overlaysCode}>
+  <OverlaysOutput client:load />
+</ExampleBlock>
+
+Leaving the name off is a choice too. A dark hero with a light menu is a
+common design, and an overlay without a name keeps the site's look.
+
+The name doesn't need a section. Give a single tooltip a name, write a rule
+for it, and only that tooltip changes. The rule can hold any CSS, not just
+Sprinkles' tokens, so your own variables and `color-scheme` come along as
+well.
+
+## Components that take a name
+
+| Component           | Where the name goes                                                     |
+| ------------------- | ----------------------------------------------------------------------- |
+| Combobox and Select | The list of options                                                     |
+| DatePicker          | The calendar                                                            |
+| DropdownMenu        | The menu                                                                |
+| Popover             | The panel                                                               |
+| Tooltip             | The tooltip                                                             |
+| Dialog              | The dialog, and the backdrop behind it                                  |
+| AlertDialog         | The dialog (AlertDialog passes the name on to the Dialog it's built on) |
+| AppShell            | The navigation drawer on small screens, and its backdrop                |
+
+Toast doesn't take a name. Toasts stack in a corner of the screen rather
+than inside a section, so they always use the site's tokens.

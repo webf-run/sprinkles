@@ -118,18 +118,19 @@ Read-only shows the value on a muted surface and doesn't open.
 
 ## Props
 
-| Prop                                          | Type                                                     | Default        |
-| --------------------------------------------- | -------------------------------------------------------- | -------------- |
-| `items`                                       | `{ label: string; value: string; disabled?: boolean }[]` |                |
-| `value`                                       | `string \| null`                                         |                |
-| `defaultValue`                                | `string \| null`                                         |                |
-| `onValueChange`                               | `(value: string \| null) => void`                        |                |
-| `onInputValueChange`                          | `(text: string) => void`                                 |                |
-| `placeholder`                                 | `string`                                                 |                |
-| `emptyText`                                   | `JSX.Element`                                            | `'No results'` |
-| `size`                                        | `'s' \| 'm' \| 'l' \| 'xl'`                              | `'m'`          |
-| `name`                                        | `string`; submits the selected value                     |                |
-| `label`, `description`, `errorText`           | `JSX.Element`; see [Field](/fields/field)                |                |
-| `required`, `invalid`, `disabled`, `readOnly` | `boolean`                                                | `false`        |
-| `id`                                          | `string`; the input's id                                 |                |
-| `aria-label`                                  | `string`; required without a visible label               |                |
+| Prop                                          | Type                                                                           | Default        |
+| --------------------------------------------- | ------------------------------------------------------------------------------ | -------------- |
+| `items`                                       | `{ label: string; value: string; disabled?: boolean }[]`                       |                |
+| `value`                                       | `string \| null`                                                               |                |
+| `defaultValue`                                | `string \| null`                                                               |                |
+| `onValueChange`                               | `(value: string \| null) => void`                                              |                |
+| `onInputValueChange`                          | `(text: string) => void`                                                       |                |
+| `placeholder`                                 | `string`                                                                       |                |
+| `emptyText`                                   | `JSX.Element`                                                                  | `'No results'` |
+| `size`                                        | `'s' \| 'm' \| 'l' \| 'xl'`                                                    | `'m'`          |
+| `name`                                        | `string`; submits the selected value                                           |                |
+| `label`, `description`, `errorText`           | `JSX.Element`; see [Field](/fields/field)                                      |                |
+| `required`, `invalid`, `disabled`, `readOnly` | `boolean`                                                                      | `false`        |
+| `id`                                          | `string`; the input's id                                                       |                |
+| `aria-label`                                  | `string`; required without a visible label                                     |                |
+| `tokens`                                      | `string`; written as `data-tokens` on the list ([Overlays](/styling/overlays)) |                |

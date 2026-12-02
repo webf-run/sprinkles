@@ -21,6 +21,8 @@ const Arbitrary = 'arbitrary value or variable shorthand; use a token utility';
 const Fractional = 'fractional spacing; use the 4 px grid';
 const Palette = 'palette primitive; use a semantic or categorical token';
 const Radius = 'deprecated px radius step; use Tailwind’s radius scale';
+const Inside =
+  'arbitrary variant reaches inside a component; use a token or a prop';
 
 /**
  * A fixture that reports `token` once, with `message`.
@@ -59,8 +61,44 @@ tester.run('design-scale', designScale, {
       `<Hero imageAlt='gap-2.5' data-note='text-[15px]' />`
     ),
     valid('prose', `const s = 'Step 2.5 of 3 (about a minute)';`),
+    valid(
+      'an arbitrary variant on the element itself',
+      `<input class='[&::-webkit-search-cancel-button]:hidden' />`
+    ),
+    valid(
+      "a variant on the site's own element",
+      `<ul class={cn(['grid', 'max-lg:[&>li:last-child]:col-span-2'])} />`
+    ),
   ],
   invalid: [
+    invalid(
+      'a variant that reaches a descendant',
+      `<Faq class='[&_summary]:text-foreground' />`,
+      '[&_summary]:text-foreground',
+      Inside
+    ),
+    invalid(
+      'a variant that reaches a child',
+      `<Card class='md:[&>svg]:hidden' />`,
+      'md:[&>svg]:hidden',
+      Inside
+    ),
+    invalid(
+      'a variant in a class list passed to a component',
+      `<FaqAccordion class={cn(['mt-6', '[&_summary]:text-foreground'])} />`,
+      '[&_summary]:text-foreground',
+      Inside
+    ),
+    {
+      name: 'an arbitrary value behind a variant that reaches inside',
+      code: `<NumberedFeatureCard class='[&_h3]:text-(length:--text-fluid-xl)' />`,
+      filename: 'fixture.tsx',
+      errors: [
+        { message: `'[&_h3]:text-(length:--text-fluid-xl)': ${Inside}` },
+        { message: `'[&_h3]:text-(length:--text-fluid-xl)': ${Arbitrary}` },
+      ],
+    },
+
     // Cases the copy inlined in eslint.config.mjs missed.
     invalid(
       'a variant starting with a digit',

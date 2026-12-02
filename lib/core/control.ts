@@ -1,7 +1,9 @@
 /**
- * The conventions every control shares (doc/design-tokens.md, "Controls").
- * Components build their variants from these, so sizes, focus and motion
- * stay identical across Button, fields, menus and badges.
+ * The conventions every control shares. Components build their variants
+ * from these, so sizes, focus and motion stay identical across Button,
+ * fields, menus and badges. Every control takes the same props: `variant`,
+ * `size`, `fillStyle`, and `staticColor` over photos. Labels (Badge) sit half
+ * a step below the control sizes: 20, 24, 28 and 32 px.
  */
 
 /** One size scale for every control: 24, 32, 40 and 48 px tall. */
@@ -61,12 +63,12 @@ export const ControlGap: Record<Size, string> = {
   xl: 'gap-2',
 };
 
-/** Corner radius: the larger the control, the rounder. */
+/** Corner radius: `--radius-control`, scaled by size (S × 0.75, XL × 1.5), so a pill theme stays a pill. */
 export const ControlRadius: Record<Size, string> = {
-  s: 'rounded-md',
-  m: 'rounded-lg',
-  l: 'rounded-lg',
-  xl: 'rounded-xl',
+  s: 'rounded-control-s',
+  m: 'rounded-control',
+  l: 'rounded-control',
+  xl: 'rounded-control-xl',
 };
 
 /** Icon size inside a control, as a Tailwind size class. */

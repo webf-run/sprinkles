@@ -43,7 +43,7 @@ export function FaqAccordion(props: FaqAccordionProps) {
             <summary
               class={cn(
                 'flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-4 py-3 md:py-2',
-                'text-fluid-sm leading-120 tracking-normal text-foreground-muted hover:text-foreground-strong',
+                'text-fluid-sm leading-120 tracking-normal text-foreground hover:text-foreground-strongest',
                 // Hides Safari's disclosure triangle; `list-none` hides the others'.
                 'details-marker:hidden',
                 FocusRing,

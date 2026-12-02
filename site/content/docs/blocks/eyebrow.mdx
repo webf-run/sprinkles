@@ -1,0 +1,161 @@
+---
+title: Eyebrow
+description: A short label above a title that names its topic.
+---
+
+import Anatomy from '../../../playground/Anatomy.astro';
+import DoDont from '../../../playground/DoDont.astro';
+import ExampleBlock from '../../../playground/ExampleBlock.astro';
+
+import AnatomyOutput from '../../../examples/eyebrow/anatomy.eg.tsx';
+import BasicOutput from '../../../examples/eyebrow/basic.eg.tsx';
+import basicCode from '../../../examples/eyebrow/basic.eg.tsx?raw';
+import DoShort from '../../../examples/eyebrow/do-short.eg.tsx';
+import DontLong from '../../../examples/eyebrow/dont-long.eg.tsx';
+import FillStylesOutput from '../../../examples/eyebrow/fill-styles.eg.tsx';
+import fillStylesCode from '../../../examples/eyebrow/fill-styles.eg.tsx?raw';
+import InverseOutput from '../../../examples/eyebrow/inverse.eg.tsx';
+import inverseCode from '../../../examples/eyebrow/inverse.eg.tsx?raw';
+import PlainOutput from '../../../examples/eyebrow/plain.eg.tsx';
+import plainCode from '../../../examples/eyebrow/plain.eg.tsx?raw';
+
+```tsx
+import { Eyebrow } from '@webf/sprinkles';
+```
+
+An eyebrow is the short label above a title that tells the reader what the
+section is about: "Admissions 2027", "Open day". HeroBanner, CtaSection and
+CtaCard use it for theirs, and your own sections can use it too, so every
+eyebrow on your site looks the same.
+
+By default it's a small chip. If your site wants plain text instead, or a
+different chip, you change every eyebrow at once with its
+[tokens](#styling), not one by one.
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    { name: 'Label', note: 'One to three words, in semibold.' },
+    {
+      name: 'Chip (optional)',
+      note: 'A pale background and a thin border. A theme can turn it off.',
+    },
+  ]}
+>
+  <AnatomyOutput />
+</Anatomy>
+
+## Basic
+
+Put the eyebrow right above its title, and use `class` for the space between
+them.
+
+<ExampleBlock code={basicCode}>
+  <BasicOutput />
+</ExampleBlock>
+
+## Fill styles
+
+The default chip has a pale background. On a pale grey background, such as
+a CTA card's, the chip would disappear, so use `fillStyle='outline'` there.
+CtaCard already does this for its own eyebrow.
+
+<ExampleBlock code={fillStylesCode}>
+  <FillStylesOutput />
+</ExampleBlock>
+
+## On a dark band or a photo
+
+On a dark background, such as the dark band, the accent band or a photo, add
+`inverse`. The text turns white, or whatever colour your theme gives
+`--eyebrow-inverse-color`. HeroBanner and CtaSection already do this for
+their own eyebrows when they're dark.
+
+<ExampleBlock code={inverseCode}>
+  <InverseOutput />
+</ExampleBlock>
+
+## Plain text
+
+This is the same component, with the tokens a site would set for plain
+uppercase labels. On a real site they go in your theme once, as shown under
+[Styling](#styling); the example sets them inline so you can see them.
+
+<ExampleBlock code={plainCode}>
+  <PlainOutput />
+</ExampleBlock>
+
+## Styling
+
+Set these tokens in the `components` section of your theme to change every
+eyebrow on your site, or in CSS to change the eyebrows in one part of a
+page. [Customization](/styling/customization) explains both.
+
+| Token                      | What it changes                | Default                                                                                    |
+| -------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `--eyebrow-color`          | The text colour                | `--color-accent-subtle-foreground`                                                         |
+| `--eyebrow-inverse-color`  | The text colour with `inverse` | `--color-foreground-inverse`, which is white                                               |
+| `--eyebrow-fill`           | The chip's background          | `--color-accent-subtle`; `--color-surface` when outlined; translucent white with `inverse` |
+| `--eyebrow-border-color`   | The chip's border              | The text colour, faded; `--color-accent` when outlined                                     |
+| `--eyebrow-padding`        | The space inside the chip      | 4 px top and bottom, 12 px at the sides                                                    |
+| `--eyebrow-text`           | The font size                  | `--text-sm`                                                                                |
+| `--eyebrow-text-transform` | The letter case                | `none`                                                                                     |
+
+`--eyebrow-fill` and `--eyebrow-border-color` have a different default for
+each style, but a value you set replaces all of them: `transparent` removes
+the chip from every eyebrow, outlined and inverse ones included.
+
+`--eyebrow-text` comes with two companions, `--eyebrow-text--line-height` and
+`--eyebrow-text--letter-spacing`. In `theme.json`, one value such as
+`fluid-xs` sets all three. In CSS, set all three yourself, as the
+[plain text example](#plain-text) does.
+
+For plain uppercase labels in your accent colour, with the highlight colour
+on dark bands:
+
+```json title="theme.json"
+{
+  "components": {
+    "eyebrow-color": "accent",
+    "eyebrow-inverse-color": "highlight",
+    "eyebrow-fill": "transparent",
+    "eyebrow-border-color": "transparent",
+    "eyebrow-padding": "0",
+    "eyebrow-text": "fluid-xs",
+    "eyebrow-text-transform": "uppercase"
+  }
+}
+```
+
+The generator checks that both text colours stand out from everything they
+sit on: the page, a CTA card, the dark and accent bands, and the eyebrow's
+own background.
+
+## Accessibility
+
+- The eyebrow is a paragraph above the heading, not part of it, so the
+  heading's accessible name is the title alone.
+- Its text has at least 4.5:1 contrast on everything it sits on, in light
+  and dark, including the colours your theme picks.
+- Write the label in sentence case, even when your theme shows it in
+  uppercase. Screen readers may spell out text written in capitals.
+
+## Do and don't
+
+<DoDont
+  doText='Name the topic in one to three words.'
+  dontText='Write a sentence; it competes with the title.'
+>
+  <DoShort slot='do' />
+  <DontLong slot='dont' />
+</DoDont>
+
+## Props
+
+| Prop        | Type                    | Default    |
+| ----------- | ----------------------- | ---------- |
+| `children`  | `JSX.Element`           |            |
+| `inverse`   | `boolean`               | `false`    |
+| `fillStyle` | `'subtle' \| 'outline'` | `'subtle'` |
+| `class`     | `string`                |            |

@@ -8,10 +8,10 @@ import { Field, type FieldOptions } from './Field';
 
 /** InputSize without the fixed height: padding, text and radius at each size. */
 const TextAreaSize: Record<Size, string> = {
-  s: 'rounded-md px-2 py-1 text-xs',
-  m: 'rounded-lg px-3 py-2 text-sm',
-  l: 'rounded-lg px-3 py-2 text-base',
-  xl: 'rounded-xl px-4 py-3 text-lg',
+  s: 'rounded-area-s px-2 py-1 text-xs',
+  m: 'rounded-area px-3 py-2 text-sm',
+  l: 'rounded-area px-3 py-2 text-base',
+  xl: 'rounded-area-xl px-4 py-3 text-lg',
 };
 
 export interface TextAreaProps extends FieldOptions {

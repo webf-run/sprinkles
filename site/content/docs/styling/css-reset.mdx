@@ -1,0 +1,30 @@
+---
+title: CSS reset
+description: Sprinkles components bring their own resets, so they work with or without Preflight.
+sidebar:
+  order: 6
+---
+
+Every browser gives buttons, inputs, headings and lists default styles of its
+own: fonts, margins, borders. Most Tailwind sites remove them with
+**Preflight**, Tailwind's reset, so every element starts from nothing.
+
+Sprinkles doesn't rely on it. Each component clears the browser's default
+styles on its own elements only, so it
+looks the same whether your page has Preflight, another reset, or none at
+all. Your own page is left alone too: the precompiled `style.css` contains no
+reset.
+
+## Why components reset themselves
+
+Component libraries handle resets in one of three ways:
+
+| Approach                    | Examples                              | Trade-off                                                                                  |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Require a global reset      | Bootstrap, shadcn/ui, daisyUI, Chakra | Simple for the library, but it changes your whole page                                     |
+| Components reset themselves | MUI, Ant Design, Spectrum CSS         | More work for the library, but it fits into any page                                       |
+| Scope the reset             | A scoped Preflight, Shadow DOM        | Menus and dialogs render at the end of `<body>`, outside the scope, so they miss the reset |
+
+Sprinkles takes the second approach. It goes into many different sites,
+some of them without Tailwind, and adding it shouldn't change how the rest
+of your page looks.

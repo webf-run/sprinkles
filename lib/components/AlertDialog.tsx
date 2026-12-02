@@ -32,6 +32,8 @@ export interface AlertDialogProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Passed on to Dialog: see its `tokens`. */
+  tokens?: string;
   class?: string;
 }
 
@@ -96,6 +98,7 @@ export function AlertDialog(props: AlertDialogProps) {
       // Escape is ignored, like the buttons, while the action runs.
       closeOnEscape={!pending()}
       closeOnInteractOutside={false}
+      tokens={props.tokens}
       class={props.class}
       footer={(close) => (
         <>

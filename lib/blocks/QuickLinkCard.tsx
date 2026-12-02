@@ -33,7 +33,7 @@ export function QuickLinkCard(props: QuickLinkCardProps) {
   return (
     <article
       class={cn(
-        'group relative box-border flex w-full flex-col items-start gap-6 rounded-2xl border p-6',
+        'group relative box-border flex w-full flex-col items-start gap-6 rounded-surface border p-6',
         cardSurface(tone(), fill()),
         CardLift,
         'active:translate-y-0 active:shadow-none',
@@ -60,7 +60,7 @@ export function QuickLinkCard(props: QuickLinkCardProps) {
         <h3 class='m-0 text-fluid-xl font-semibold wrap-break-word'>
           <a
             href={props.href}
-            class='text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-2xl'
+            class='text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-surface'
           >
             {props.title}
           </a>

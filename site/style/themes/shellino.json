@@ -10,5 +10,21 @@
   },
   "radius": "2xl",
   "cards": "flat",
-  "density": "default"
+  "density": "default",
+  "type": {
+    "display": "4xl",
+    "title": "2xl",
+    "titleWeight": "normal"
+  },
+  "components": {
+    "card-border-color": "border-subtle",
+    "cta-card-fill": "surface-muted",
+    "eyebrow-color": "accent",
+    "eyebrow-inverse-color": "highlight",
+    "eyebrow-fill": "transparent",
+    "eyebrow-border-color": "transparent",
+    "eyebrow-padding": "0",
+    "eyebrow-text": "fluid-xs",
+    "eyebrow-text-transform": "uppercase"
+  }
 }
