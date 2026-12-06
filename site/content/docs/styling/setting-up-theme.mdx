@@ -2,7 +2,7 @@
 title: Setting up a theme
 description: Generate your site's design tokens from a few brand decisions, checked for contrast in light and dark.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 import ExampleBlock from '../../../playground/ExampleBlock.astro';
@@ -232,13 +232,69 @@ npx sprinkles theme partner.json --selector "[data-tokens='partner']" > src/styl
 </section>
 ```
 
-Menus, dialogs and tooltips that open inside the section render outside it,
-at the end of `<body>`. Give them `tokens='partner'` and they get the
-partner's theme too; [Styling overlays](/styling/overlays) explains how.
+A theme you [write by hand](/styling/theme) works the same way: write its
+rule on `[data-tokens='partner']` instead of `:root`.
 
-The dark band's glow is the one thing a scoped theme can't change, because
-it's set once for the whole page. If the partner theme changes the dark band,
-switch themes on `<html>` instead, as the next section shows.
+Menus, dialogs and tooltips that open inside the section render outside it,
+at the end of `<body>`. Give the component that opens them the same name, as
+in `<DropdownMenu tokens='partner' … />`, and they get the partner's theme
+too. [Styling overlays](/styling/overlays) explains how.
+
+Some tokens are made from other tokens, and inside a section they need
+writing again. `--radius-control` is one of them. If the section changes the
+radius scale, write `--radius-control` again in the same rule, even though
+its value looks the same as the default:
+
+```css title="src/styles/partner.css"
+[data-tokens='partner'] {
+  --radius-lg: 0.75rem;
+  /* The same as Sprinkles' default, written again so that buttons and
+     fields in this section use the section's --radius-lg. */
+  --radius-control: var(--radius-lg);
+}
+```
+
+Without the second line, the section ends up half changed. Components that
+use `--radius-lg` directly, such as FAQ items, get the new corners, while
+buttons and fields keep the site's.
+
+Here's why. A token whose value uses `var()` gets its final value on the
+element where it's written. Sprinkles writes
+`--radius-control: var(--radius-lg)` on `<html>`, so on `<html>` it becomes
+0.5rem, and every element inside inherits that finished 0.5rem, not an
+instruction to look up `--radius-lg`. Writing the same line on your section
+makes it look up the section's `--radius-lg` instead. On `:root` you don't
+need to, because your `--radius-lg` and Sprinkles' `--radius-control` are on
+the same element.
+
+The generator does this for you: when a theme changes the radius scale, it
+writes `--radius-control` and `--radius-surface` again. In a theme you write
+by hand, write both yourself.
+
+The dark band's glow is made the same way, but the generator doesn't write
+it. CtaSection's dark band has a soft glow, `--background-image-glow`, made
+from `--color-surface-inverse`. If the partner theme changes the dark band,
+write the glow again on the section. With a generated theme, put it in your
+own stylesheet rather than in `partner.css`, so running the command again
+doesn't remove it:
+
+```css title="src/styles/global.css"
+[data-tokens='partner'] {
+  --background-image-glow: radial-gradient(
+    50% 50% at 50% 50%,
+    var(--color-surface-inverse) 0%,
+    color-mix(in srgb, var(--color-surface-inverse) 70%, black) 100%
+  );
+}
+```
+
+In a theme you write by hand, the glow can go in the same rule. Then check
+white text, `--color-highlight` and `--color-focus-ring-inverse` on the new
+dark band, as [Bands and photos](/styling/theme#bands-and-photos) lists;
+the generator checks these for you.
+
+If the whole page should change instead, switch themes on `<html>`, as the
+next section shows. The glow then follows the theme without extra CSS.
 
 ### Switch between themes
 
@@ -263,16 +319,16 @@ page appears. This site switches themes the same way, with
 
 ## Troubleshooting
 
-| Problem                                                         | Cause and fix                                                                                                                      |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Nothing changes                                                 | Your theme file is inside a CSS `@layer`, where Sprinkles' tokens beat it. Keep it outside any layer.                              |
-| My edits to `site-theme.css` are gone                           | It's generated. Change `theme.json` and run `sprinkles theme` again.                                                               |
-| The accent is darker than the brand colour                      | The brand colour doesn't reach 4.5:1 on every background it sits on, so the generator moved it to the nearest shade that does.     |
-| `scrim: … under 4.5:1`                                          | Pick a darker scrim; near black with a hint of the brand works.                                                                    |
-| The page is light though dark values are there                  | Set `color-scheme` on `<html>`, for example `light dark` to follow the system. Light is the default.                               |
-| Cards have no shadow                                            | Cards are flat by default. Set `"cards": "raised"`.                                                                                |
-| A token I added has no effect                                   | Components only read Sprinkles' own token names. Use an input instead of inventing a token such as `--color-brand`.                |
-| In a scoped theme, the dark band's glow keeps the site's colour | The glow is set once for the whole page. Switch themes on `<html>` instead, as in [Switch between themes](#switch-between-themes). |
+| Problem                                                         | Cause and fix                                                                                                                                                                    |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nothing changes                                                 | Your theme file is inside a CSS `@layer`, where Sprinkles' tokens beat it. Keep it outside any layer.                                                                            |
+| My edits to `site-theme.css` are gone                           | It's generated. Change `theme.json` and run `sprinkles theme` again.                                                                                                             |
+| The accent is darker than the brand colour                      | The brand colour doesn't reach 4.5:1 on every background it sits on, so the generator moved it to the nearest shade that does.                                                   |
+| `scrim: … under 4.5:1`                                          | Pick a darker scrim; near black with a hint of the brand works.                                                                                                                  |
+| The page is light though dark values are there                  | Set `color-scheme` on `<html>`, for example `light dark` to follow the system. Light is the default.                                                                             |
+| Cards have no shadow                                            | Cards are flat by default. Set `"cards": "raised"`.                                                                                                                              |
+| A token I added has no effect                                   | Components only read Sprinkles' own token names. Use an input instead of inventing a token such as `--color-brand`.                                                              |
+| In a scoped theme, the dark band's glow keeps the site's colour | The generator doesn't write the glow. Write it again on the section, as [Scope a theme to part of a page](#scope-a-theme-to-part-of-a-page) shows, or switch themes on `<html>`. |
 
 Every token a theme sets is listed in
 [Semantic tokens](/styling/semantic-tokens).

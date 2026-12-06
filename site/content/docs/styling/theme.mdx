@@ -1,0 +1,401 @@
+---
+title: Theme
+description: Write your site's theme in CSS yourself. Every variable a theme can set, what to write in it, and what to check.
+sidebar:
+  label: Theme
+  order: 2
+---
+
+**A theme is a just a bunch of CSS variables (CSS custom properties) that allow you to customize
+Sprinkles to your site's look and feel. All the components then use those variables for their styling.**
+
+You can write that file yourself. This page lists every variable a theme can set,
+what to write in each one, and what to check (contrast, readability and accessibility) before you ship it.
+However, this gets very tedious to do by hand. So, Sprinkles provides a CLI tool. It helps to generate
+the same kind of file from a few decisions in a JSON file and checks every colour for you.
+[Setting up a theme](/styling/setting-up-theme) shows how.
+
+## Start your theme file
+
+Create `src/styles/site-theme.css`, next to your application or site's global stylesheet, with one
+rule on `:root`. This one makes buttons pill-shaped and sets headings in Merriweather:
+
+```css title="src/styles/site-theme.css"
+:root {
+  --radius-control: 9999px;
+  --font-heading: 'Merriweather', Georgia, serif;
+}
+```
+
+Every variable on this page already has a value, or falls back to one, so
+set only the ones you want to change. Anything you leave out keeps
+Sprinkles' look. Sprinkles' other guides call these variables design tokens;
+the two words mean the same thing.
+
+Import the file after Sprinkles' styles:
+
+```css title="src/styles/global.css"
+/* Without Tailwind */
+@import '@webf/sprinkles/style.css';
+@import './site-theme.css';
+```
+
+```css title="src/styles/global.css"
+/* With Tailwind */
+@import 'tailwindcss';
+@import '@webf/sprinkles/theme.css';
+@import './site-theme.css';
+```
+
+Keep your rule outside any CSS `@layer`. Sprinkles puts its defaults in a
+cascade layer, and a rule outside every layer beats any rule inside one, so
+your values win without `!important`. Inside a layer of your own, whether
+they win depends on where that layer comes in the order, so it's simplest to
+leave the rule unlayered.
+
+A rule on `:root` applies to the whole site. To give one part of a page its
+own theme, see
+[Scope a theme to part of a page](/styling/setting-up-theme#scope-a-theme-to-part-of-a-page).
+
+## Colours
+
+### Write a colour
+
+Most colours need two values, one for light mode and one for dark mode.
+Write them with CSS's `light-dark()` function, light first:
+
+```css
+:root {
+  --color-surface: light-dark(#ffffff, #1b1b1b);
+}
+```
+
+The browser shows one value or the other depending on `color-scheme`, as
+[Light and dark mode](/styling/basic#light-and-dark-mode) explains.
+
+A few colours look the same in light and dark mode, so you write them with
+one value and no `light-dark()`. Most of them belong to the bands. A band is
+a full-width background behind a whole section, and Sprinkles has three: the
+quiet band, a soft grey that changes with the mode like the page does; the
+dark band, behind heroes, calls to action and footers; and the accent band,
+in your brand colour. The dark band and the accent band look the same in
+both modes, and so does the highlight colour. These variables take one
+value:
+
+- `--color-surface-inverse`, the dark band
+- `--color-surface-accent`, the accent band
+- `--color-focus-ring-inverse`, the focus ring on those two bands
+- `--color-scrim`, the shade laid over photos
+- `--color-highlight`, `--color-highlight-hover`, `--color-highlight-down`
+  and `--color-highlight-foreground`
+
+### Check contrast
+
+With a hand-written theme, nothing checks your colours for you. Every text
+colour has to stand out from the background it sits on, in light mode and in
+With a hand-written theme, nothing checks your colours for you. Every text
+colour has to stand out from the background it sits on, in light mode and in
+dark mode. Sprinkles holds text and icons to a **contrast ratio of 4.5:1, the
+WCAG 2.2 AA minimum for body text, and holds the outlines of form fields and
+focus rings to 3:1**. Check each pair with a contrast checker: the light value
+against the light background, then the dark value against the dark
+background.
+(`--color-surface`), a slightly darker fill (`--color-surface-muted`), the
+quiet band (`--color-surface-quiet`) and the cards in Sprinkles' blocks
+(`--color-surface-raised`). When this page says "every surface", it means
+all four.
+
+Check against the backgrounds you didn't change, too. If you change only the
+accent, it still has to stand out from Sprinkles' default greys. These are
+the defaults you'll check against most often:
+
+| Variable                  | Light     | Dark      |
+| ------------------------- | --------- | --------- |
+| `--color-surface`         | `#ffffff` | `#1b1b1b` |
+| `--color-surface-muted`   | `#f8f8f8` | `#111111` |
+| `--color-surface-quiet`   | `#f3f3f3` | `#222222` |
+| `--color-surface-raised`  | `#ffffff` | `#2c2c2c` |
+| `--color-neutral-subtle`  | `#e9e9e9` | `#393939` |
+| `--color-accent-subtle`   | `#f3f3f3` | `#2c2c2c` |
+| `--color-surface-inverse` | `#131313` | `#131313` |
+
+To see the current value of any variable, inspect `<html>` in your browser's
+developer tools.
+
+### Change the accent colour
+
+The accent is your **brand colour**: links, accent buttons, selected states and
+the focus ring. Seven variables define it. As an example for a deep rose `#9d174d`,
+here is how you would set them:
+
+```css title="src/styles/site-theme.css"
+:root {
+  --color-accent: light-dark(#9d174d, #f26c94);
+  --color-accent-hover: light-dark(#820f3f, #f787a5);
+  --color-accent-down: light-dark(#6a0831, #fca6ba);
+  --color-accent-subtle-foreground: light-dark(#9d174d, #f26c94);
+  --color-focus-ring: light-dark(#c5416d, #ca4772);
+  --color-surface-accent: #9d174d;
+  --color-focus-ring-inverse: #f4789c;
+}
+```
+
+- `--color-accent` is the colour of links and the background of accent
+  buttons. The text on those buttons is white in light mode and near black
+  (`#111111`) in dark mode, and you don't change it. So the light value must be
+  dark enough for white text, and the dark value light enough for near-black
+  text, which is why the dark value here is a lighter pink. Both values are
+  also used as text, so each needs 4.5:1 on every surface.
+
+- `--color-accent-hover` and `--color-accent-down` are the button's background
+  while it's hovered and pressed. Make the hover colour a little further from
+  the page's colour than `--color-accent`, and the pressed colour further
+  still: darker in light mode, lighter in dark mode. The button's text needs
+  4.5:1 on both.
+
+- `--color-accent-subtle-foreground` is accent-coloured text on a pale grey
+  background, such as the current page in a navigation sidebar. It's usually
+  the same as `--color-accent`, and it needs 4.5:1 on every surface and on
+  `--color-accent-subtle`, the grey behind it.
+
+- `--color-focus-ring` is the ring around a control focused with the keyboard.
+  It needs 3:1 on every surface. Any shade of your accent that passes will do.
+
+- `--color-surface-accent` is the accent band. It takes one value, and white
+  text sits on it, so it needs 4.5:1 against white. The light value of your
+  accent usually works.
+
+- `--color-focus-ring-inverse` is the focus ring on the dark band and the
+  accent band. It takes one value and needs 3:1 on both
+  `--color-surface-inverse` and `--color-surface-accent`.
+
+The other colours work the same way. The tables below list each one, what
+it changes, and the contrast to check.
+
+### Greys: backgrounds, text and borders
+
+As Sprinkles is based on Adobe Spectrum design guidelines, it naturally follows the same approach to colour and contrast.
+And, thus grey colours and tones make up most of a page. Keep them grey rather than tinted, as the
+[colour rules](/styling/setting-up-theme#colour-rules) explain; slightly warm or cool greys are fine.
+Some of these, such as the surfaces, are backgrounds only. They have no check of their own, because the text colours
+are checked against them.
+
+| Variable                              | What it changes                                                                                                         | Contrast to check                                                                                         |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `--color-surface`                     | The page, and the background of controls, overlays and the Card component                                               | Background only; text is checked against it                                                               |
+| `--color-surface-muted`               | A background a shade darker than the page, and read-only fields                                                         | Background only; text is checked against it                                                               |
+| `--color-surface-quiet`               | The quiet band. Blocks with a `surface` prop, such as CtaSection, call it `muted`, but it isn't `--color-surface-muted` | Background only; text is checked against it                                                               |
+| `--color-surface-raised`              | The cards in Sprinkles' blocks, such as feature cards and FAQ items                                                     | Background only; text is checked against it                                                               |
+| `--color-foreground-strongest`        | Titles                                                                                                                  | 4.5:1 on every surface and on `--color-neutral-subtle`                                                    |
+| `--color-foreground-strong`           | Labels and emphasis                                                                                                     | 4.5:1 on every surface and on `--color-neutral-subtle`                                                    |
+| `--color-foreground`                  | Body text                                                                                                               | 4.5:1 on every surface and on `--color-neutral-subtle`                                                    |
+| `--color-foreground-muted`            | Secondary text, such as descriptions                                                                                    | 4.5:1 on every surface and on `--color-neutral-subtle`                                                    |
+| `--color-foreground-subtle`           | Placeholders and disabled text                                                                                          | 4.5:1 on every surface and on `--color-neutral-subtle`                                                    |
+| `--color-border-strong`               | The outline of form fields                                                                                              | 3:1 on every surface                                                                                      |
+| `--color-border`                      | The strongest of the quiet borders, such as an outline secondary button's                                               | None                                                                                                      |
+| `--color-border-muted`                | Separators, menus, popovers and the Card component's border                                                             | None                                                                                                      |
+| `--color-border-subtle`               | The borders of the cards in Sprinkles' blocks                                                                           | None                                                                                                      |
+| `--color-neutral`                     | The near-black fill of `<Button variant='primary'>`, checked checkboxes, switches and tooltips                          | 4.5:1 on every surface. The text on it, white in light mode and `#111111` in dark mode, needs 4.5:1 on it |
+| `--color-neutral-hover`               | The neutral fill when hovered                                                                                           | The text on it needs 4.5:1 on it                                                                          |
+| `--color-neutral-down`                | The neutral fill when pressed                                                                                           | The text on it needs 4.5:1 on it                                                                          |
+| `--color-neutral-subtle`              | A pale grey background, such as a hovered table row                                                                     | Background only; text is checked against it                                                               |
+| `--color-neutral-subtle-foreground`   | Text on `--color-neutral-subtle`                                                                                        | 4.5:1 on `--color-neutral-subtle` and on every surface                                                    |
+| `--color-accent-subtle`               | The pale grey behind accent-coloured text, and accent outline buttons when hovered                                      | Background only; `--color-accent-subtle-foreground` is checked against it                                 |
+| `--color-highlight-subtle`            | The pale grey behind quiet highlight badges, and highlight outline buttons when hovered                                 | Background only; `--color-highlight-subtle-foreground` is checked against it                              |
+| `--color-highlight-subtle-foreground` | Text on `--color-highlight-subtle`, and the text of outline badges in the highlight colour                              | 4.5:1 on `--color-highlight-subtle` and on every surface                                                  |
+
+### Bands and photos
+
+The accent band and the focus ring on bands belong to the accent, above.
+These set the dark band, the shade laid over photos, and the dark band's
+glow:
+
+| Variable                  | What it changes                                                               | Contrast to check                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `--color-surface-inverse` | The dark band, behind heroes, calls to action and footers                     | White text and `--color-highlight` need 4.5:1 on it, and `--color-focus-ring-inverse` needs 3:1       |
+| `--color-scrim`           | A dark, see-through colour laid over a photo so the text on it stays readable | White text needs 4.5:1 on it at 56% opacity over white (see below)                                    |
+| `--background-image-glow` | The soft glow on the dark band behind CtaSection                              | None. It's made from `--color-surface-inverse`, so leave it as it is, or write `none` for a flat band |
+
+Sprinkles' blocks lay the scrim over photos at 56% opacity or more, so the
+check uses the worst case: your scrim at 56% over a white photo. A contrast
+checker can't take a see-through colour, so work out the mixed colour first.
+Each of its red, green and blue values is 0.56 × your scrim's value, plus
+0.44 × 255. Black gives `#707070`, and white text on that passes at 4.95:1.
+
+### Highlight
+
+The highlight is a bright second colour for the call-to-action button on the
+dark band (`<Button variant='highlight'>`). The
+[colour rules](/styling/setting-up-theme#colour-rules) keep it off the page's
+normal background, and these four take one value each:
+
+| Variable                       | What it changes                      | Contrast to check                                                                    |
+| ------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------ |
+| `--color-highlight`            | The button's background              | 4.5:1 on `--color-surface-inverse`                                                   |
+| `--color-highlight-hover`      | The button's background when hovered | Background only; `--color-highlight-foreground` is checked against it                |
+| `--color-highlight-down`       | The button's background when pressed | Background only; `--color-highlight-foreground` is checked against it                |
+| `--color-highlight-foreground` | The button's text                    | 4.5:1 on `--color-highlight`, `--color-highlight-hover` and `--color-highlight-down` |
+
+### Colours to leave alone
+
+Leave these at their defaults:
+
+- The status roles `informative`, `positive`, `notice` and `negative`, with
+  their variants. They're the same on every site, so people read them the
+  same way everywhere.
+- The categorical colours `seafoam`, `indigo`, `purple`, `fuchsia` and
+  `yellow`, with their variants. Like the status roles, they come from Adobe
+  Spectrum's palette.
+- `--color-accent-foreground`, `--color-neutral-foreground`,
+  `--color-foreground-inverse` and `--color-border-inverse`. The contrast
+  checks on this page assume their defaults: white text in light mode and
+  `#111111` in dark mode on accent and neutral fills, and white text and
+  borders on bands.
+- `--color-backdrop`, the dimmed layer behind a dialog or drawer. It's a
+  see-through black, so it suits any theme.
+
+## Type, spacing and corners
+
+These variables take a font, a size, or a step of one of Sprinkles' scales.
+Where a variable takes a step, name the step, such as `var(--radius-lg)`,
+rather than a size in pixels. A named step changes when its scale does: make
+the radius scale larger, as
+[Rounder or squarer corners](#rounder-or-squarer-corners) shows, and every
+corner that names a step grows with it. `0` for square corners and `9999px`
+for pills are the exceptions.
+
+| Variable              | What it changes                            | What to write                                                                                                                       |
+| --------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `--font-heading`      | Titles and headings in Sprinkles' blocks   | A font stack, such as `'Merriweather', Georgia, serif`. The default is Georgia                                                      |
+| `--font-body`         | Body text, once you apply it (see below)   | A font stack. The default is Inter                                                                                                  |
+| `--text-display`      | Hero and call-to-action section titles     | A step of the fluid type scale, such as `var(--text-fluid-4xl)`. The default is `var(--text-fluid-5xl)`. Set its two companions too |
+| `--text-title`        | CTA card and footer titles                 | A step of the fluid type scale. The default is `var(--text-fluid-3xl)`. Set its two companions too                                  |
+| `--font-weight-title` | How bold titles in the heading font are    | `300`, `400`, `500`, `600` or `700`. The default is `600`                                                                           |
+| `--spacing-section`   | The space above and below a section        | A `clamp()` that grows with the screen width (see below)                                                                            |
+| `--shadow-raised`     | The shadow under cards                     | `0 0 #0000` for flat cards, the default, or a shadow (see below)                                                                    |
+| `--radius-control`    | Buttons, fields, toggles and menu triggers | A step of the radius scale, such as `var(--radius-lg)` (the default), `0`, or `9999px` for pills                                    |
+| `--radius-surface`    | Cards and dialogs                          | A step of the radius scale, such as `var(--radius-2xl)` (the default), or `0`                                                       |
+
+### Fonts
+
+A font stack is a list of fonts, best first, as in CSS's `font-family`.
+Sprinkles doesn't load fonts, so load yours with `@font-face`, a font service
+or Fontsource. Components take the page's font, so apply the body font
+yourself:
+
+```css
+body {
+  font-family: var(--font-body);
+}
+```
+
+### Title sizes
+
+The fluid type scale holds font sizes that grow with the screen width, in
+steps from `xs` to `5xl`. Each step has a line height and a letter spacing to
+match, and so do `--text-display` and `--text-title`. When you change one,
+set its two companions to the same step, or the title takes the new size but
+keeps the old line height and letter spacing:
+
+```css title="src/styles/site-theme.css"
+:root {
+  --text-title: var(--text-fluid-2xl);
+  --text-title--line-height: var(--text-fluid-2xl--line-height);
+  --text-title--letter-spacing: var(--text-fluid-2xl--letter-spacing);
+}
+```
+
+### Section spacing
+
+The space above and below a section grows from a phone screen 375 px wide to
+a desktop 1440 px wide. Sprinkles' three presets are:
+
+| Preset  | Space        | What to write                           |
+| ------- | ------------ | --------------------------------------- |
+| Compact | 48 to 64 px  | `clamp(3rem, 2.648rem + 1.502vw, 4rem)` |
+| Default | 64 to 96 px  | `clamp(4rem, 3.296rem + 3.005vw, 6rem)` |
+| Roomy   | 80 to 128 px | `clamp(5rem, 3.944rem + 4.507vw, 8rem)` |
+
+### Card shadows
+
+Cards are flat by default, set apart by a border. For cards that also cast a
+soft shadow, this is the shadow Sprinkles uses, with a stronger value for
+dark mode:
+
+```css title="src/styles/site-theme.css"
+:root {
+  --shadow-raised:
+    0 1px 4px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.24)),
+    0 2px 8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.36));
+}
+```
+
+### Rounder or squarer corners
+
+Sprinkles' corners come from Tailwind's radius scale. It has eight steps,
+which by default are `--radius-xs` 0.125rem, `--radius-sm` 0.25rem,
+`--radius-md` 0.375rem, `--radius-lg` 0.5rem, `--radius-xl` 0.75rem,
+`--radius-2xl` 1rem, `--radius-3xl` 1.5rem and `--radius-4xl` 2rem. To make
+every corner on the site rounder or squarer at once, multiply the whole
+scale by the same number. This makes it one and a half times its default
+size:
+
+```css title="src/styles/site-theme.css"
+:root {
+  --radius-xs: 0.1875rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2.25rem;
+  --radius-4xl: 3rem;
+}
+```
+
+`--radius-control` and `--radius-surface` name steps of this scale, so they
+grow with it, and so do components that use a step directly, such as menus
+and FAQ items. With Tailwind, your own `rounded-*` classes change too.
+
+## Component tokens
+
+A component token changes one component and nothing else.
+`--cta-card-fill`, for example, is the background of every CTA card. Until
+you set one, its component looks as it always does. Give a colour component
+token one of your theme's `--color-*` variables with `var()`, so it changes
+along with your theme:
+
+```css title="src/styles/site-theme.css"
+:root {
+  --cta-card-fill: var(--color-surface-muted);
+}
+```
+
+Each component's name in the table links to its "Styling" section, which
+shows its tokens in use.
+
+| Variable                   | What it changes                                                                  | What to write                                                                                                                                           |
+| -------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--card-border-color`      | The border of every [Card](/layout/card#styling)                                 | A `--color-*` variable, such as `var(--color-border-subtle)`, or `transparent`                                                                          |
+| `--cta-card-fill`          | The background of every [CtaCard](/blocks/cta-card#styling)                      | A `--color-*` variable, such as `var(--color-surface-muted)`, or `transparent`                                                                          |
+| `--eyebrow-color`          | The text of an [Eyebrow](/blocks/eyebrow#styling), the short label above a title | A `--color-*` variable                                                                                                                                  |
+| `--eyebrow-inverse-color`  | An Eyebrow's text on a dark band or a photo                                      | A `--color-*` variable                                                                                                                                  |
+| `--eyebrow-fill`           | The background of an Eyebrow's chip                                              | A `--color-*` variable, or `transparent` to remove the chip                                                                                             |
+| `--eyebrow-border-color`   | The border of an Eyebrow's chip                                                  | A `--color-*` variable, or `transparent`                                                                                                                |
+| `--eyebrow-padding`        | The space inside an Eyebrow's chip                                               | `0`, or one or two sizes on the spacing scale (see below)                                                                                               |
+| `--eyebrow-text`           | An Eyebrow's font size                                                           | A step of the fluid type scale, such as `var(--text-fluid-xs)`. Set `--eyebrow-text--line-height` and `--eyebrow-text--letter-spacing` to the same step |
+| `--eyebrow-text-transform` | An Eyebrow's letter case                                                         | `none`, `uppercase`, `lowercase` or `capitalize`                                                                                                        |
+
+A size on the spacing scale is written `calc(var(--spacing) * 3)`, where each
+step is 4 px. Two sizes work like CSS `padding`: `calc(var(--spacing) * 1)
+calc(var(--spacing) * 3)` is 4 px at the top and bottom and 12 px at the
+sides, the eyebrow's default.
+
+Check the contrast of the colour tokens you set:
+
+- On `--cta-card-fill`, `--color-foreground-strongest` and
+  `--color-foreground-muted` need 4.5:1, and `--color-focus-ring` needs 3:1.
+- `--eyebrow-color` needs 4.5:1 on every surface, on `--cta-card-fill` and on
+  `--eyebrow-fill`.
+- `--eyebrow-inverse-color` needs 4.5:1 on the dark band, on the accent band
+  and on `--eyebrow-fill`.

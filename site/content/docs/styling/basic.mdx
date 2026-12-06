@@ -81,14 +81,19 @@ the header of this site works this way.
 [Setting up a theme](/styling/setting-up-theme#light-and-dark) shows how to
 remember the visitor's choice between visits.
 
-## Make it yours
+## Customization
 
-Out of the box, Sprinkles uses blue as its accent colour: the brand colour on
-links, call-to-action buttons and selected items. Backgrounds are grey, and
-headings are set in Georgia.
+Out of the box, Sprinkles uses `blue` as its accent colour, also referred to as brand color.
+This becomes the foundational colour on links, call-to-action buttons and selected items.
+Backgrounds are grey (they work well with light and dark mode), and headings are set in Georgia.
 
-To give your site its own look, write a few brand decisions in a small JSON
-file:
+Sprinkles provides multiple levels of customization as explained in subsequent pages.
+However, for most sites, a few key decisions are enough to give it a unique look.
+And, theme is the easiest way to apply those decisions consistently across your site.
+
+Building a theme is a simple matter of few CSS variables that define your site's colors, fonts, and other design tokens.
+But, to even make it simpler, write your brand/design decisions in a JSON file and generate the theme CSS from it.
+Sprinkles provide CLI tools to generate the theme CSS from your JSON file:
 
 ```json title="theme.json"
 {
@@ -121,11 +126,9 @@ Sprinkles' styles:
 @import './site-theme.css';
 ```
 
-The generator also makes sure every text colour stands out from its
-background, in light and in dark, so you never check colour values by hand.
-Try the **Theme** menu in the header of this site to see the same components
-in another site's theme.
+Do note that the generator is not just helping you generate the theme CSS, it also makes sure every
+text colour stands out from its background, in light and in dark, so you never check colour values by hand.
+Try the **Theme** menu in the header of this site to see the same components in another site's theme.
 
-[Customization](/styling/customization) gives an overview of every way to
-change how Sprinkles looks, and [Setting up a theme](/styling/setting-up-theme)
-explains each theme input.
+[Customization](/styling/customization) gives an overview of every way to change how Sprinkles looks,
+and [Setting up a theme](/styling/setting-up-theme) explains each theme input.
