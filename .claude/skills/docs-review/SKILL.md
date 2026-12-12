@@ -1,6 +1,6 @@
 ---
 name: docs-review
-description: Review and rewrite Sprinkles' documentation so it reads like a tutorial and a genuine human guide for someone new to the library. Use this skill whenever the user asks to review, proofread, edit, rewrite, tidy, restructure or "make readable" any page under site/content/docs, writes or adds a docs page or a component's docs, or says the docs read AI-written, robotic, clipped, awkward, confusing or hard to follow, even if they never say "review". Also use it before publishing any new guide or component page, and when deciding whether content belongs in the docs site or in doc/.
+description: Review and rewrite Sprinkles' documentation so it reads like a tutorial and a genuine human guide for someone new to the library. Use this skill whenever the user asks to review, proofread, edit, rewrite, tidy, restructure or "make readable" any page under site/content/docs, writes or adds a docs page or a component's docs, or says the docs read AI-written, robotic, clipped, awkward, confusing or hard to follow, even if they never say "review". Also use it before publishing any new guide or component page, when deciding whether content belongs in the docs site or in doc/, and when the user has edited a docs page themselves and asks Claude to study or learn from the change.
 ---
 
 # Docs review
@@ -75,6 +75,12 @@ colour page went through three rewordings of the same explanation, each
 rejected, before a rebuild that started from what the reader sees was
 accepted. Go back to the reader's question and rebuild the order.
 
+When the user edits a page themselves, their edit is the standard. Diff it
+against the last commit, and for each change name the principle, not just
+the new wording: which rule below it applies, or what new rule it implies.
+Add a new rule here and its before/after to `references/examples.md`, and
+keep this skill's quotes of the page in step with the page.
+
 ### 5. Check
 
 Run, from the repo root:
@@ -83,7 +89,7 @@ Run, from the repo root:
 pnpm run format:check        # Prettier also aligns MDX tables
 pnpm exec astro check
 pnpm run build:site
-python3 .claude/skills/docs-review/scripts/check_site.py --pages /styling/basic /styling/customization
+python3 .claude/skills/docs-review/scripts/check_site.py --pages /getting-started/installation /styling/customization
 ```
 
 `check_site.py` reads the built site in `dist-site/`. It reports every
@@ -116,10 +122,10 @@ A guide is read in order, so its order is part of its meaning.
 **Talk to the reader like a guide.** The docs are a tutorial the reader
 follows with us, so write as a guide: "we" for the docs and the reader
 working through them together, "you" for the reader. Open a page by saying
-what the reader learned before and what this page will do: "In Styling
-basics, we learned that in dark mode, each colour switches to a version made
+what the reader learned before and what this page will do: "On the
+Installation page, we learned that in dark mode, each colour switches to a version made
 for a dark background. On this page, we'll explain how that works in more
-detail, using the blue of a link as an example." Use the same voice at
+detail, using the blue for a link as an example." Use the same voice at
 turns in the page ("Let's see what that means for blue"). Keep it to the
 openings and turns, and write the instructions between them plainly.
 
@@ -146,11 +152,27 @@ work out from the page itself. Two things broke this:
   resolves to (`light-dark(#274dea, #6995fe)`), and introduce internal names
   only in a table that says what each one is for.
 
-**Show what goes wrong.** For an idea about how something looks, put the
-failing case next to the working ones. The colour page shows the light-mode
-link blue on a dark page, at a contrast of 2.7:1. That one panel explains why
-dark mode needs its own colours better than any paragraph did. Compute such
-numbers from the code (`theme/colour.js`), never type them in.
+**Show the problem before its solution.** When a page explains why
+something exists, let the reader see the problem first, on its own, and only
+then the solution. The colour page once stated both together ("A blue that's
+easy to read on a white page is hard to read on a dark one. So most tokens
+hold two colours"), then showed one figure: the link in light mode, in dark
+mode, and, as a third panel, the light-mode blue on a dark page. The reader
+got the answer before the failure that makes it necessary. The owner rebuilt
+it in four steps:
+
+1. State the problem, and say what the example below shows: a colour that
+   works in light mode doesn't work in dark mode.
+2. Show only the failure: the light-mode blue on a dark page, at 2.7:1.
+3. Give the solution as following from what the reader just saw: "So most
+   colour tokens hold two colours, one for light mode and one for dark
+   mode."
+4. Show the solution: the link in each mode.
+
+Give each figure one point, and name that point in the sentence before it.
+Compute the numbers a figure shows from the code (`theme/colour.js`), never
+type them in. This is for explaining why something exists; for a rule, the
+works/doesn't-work pair under "Show, then explain" still applies.
 
 **Say what the reader doesn't need to know.** When part of the design looks
 confusing and the reader never has to deal with it, say so plainly instead
@@ -171,6 +193,15 @@ time. Before introducing a term, search the repo for what it already calls
 the thing, and use that. A second name for one thing (we once had both
 "scale" and "primitive" for the same level) makes readers think there are
 two things.
+
+When a paragraph exists to explain one term, give it a heading of its own,
+usually an h3 inside the section that needs it. The owner asked for this
+when the colour page defined "band" inside a paragraph about tokens that
+hold one colour. A heading shows that a new idea starts, and gives other
+pages an anchor to link to. If the docs' name for a thing differs from the
+name the reader types, give both where the term is defined: the colour page
+says the `surface` prop calls the dark band `inverse` and the quiet band
+`muted`.
 
 **Show, then explain.** A rule needs an example of what to write and what goes
 wrong, followed by one plain sentence on why. A mechanism stated in compressed
@@ -200,9 +231,14 @@ refers to, read "uses" as a noun, and take "take" and "blues" as shorthand.
 The owner's rewrite: "These eight usages in the table above use eleven
 different blue colour values." Say where the thing is ("in the table
 above"). Use the literal verb ("use", not "take" or "follow"). Name things in
-full ("blue colour values", not "blues"). Pick a noun that can't be read as a
-verb ("usages", not "uses"). Prefer the longer literal phrase whenever the
-short one asks the reader to decode it.
+full ("blue colour values", not "blues"; "a blue colour", not "a blue"). Pick
+a noun that can't be read as a verb ("usages", not "uses"). Prefer the longer
+literal phrase whenever the short one asks the reader to decode it.
+
+Qualify a noun until the sentence is true as written. The owner changed
+"most tokens hold two colours" to "most colour tokens hold two colours",
+because the Installation page introduced tokens for font sizes and corners too, and
+those hold no colour.
 
 **Keep headings calm.** Every page shows its title from the frontmatter
 `title`, so don't add a `# H1` in the content. A guide page has few h2
@@ -226,6 +262,16 @@ called `theme.css` next to `@webf/sprinkles/theme.css` misleads; call it
 others. Repetition drifts: two copies end up saying different things. When the
 same fact has to appear on two pages (an overview and a detail page), word it
 the same way.
+
+When two pages walk the reader through the same steps, keep the steps on
+the page the reader meets first and take them out of the other, but merge
+only the overlap. Installation and Styling basics both explained how to
+load the styles, so that moved to Installation. When the whole of Styling
+basics was merged in, the owner moved "Give your site its own look" back
+out: it belongs under Styling, not in Installation. Ask before deleting a
+page. When a page does go, move every link to the new anchors and add a
+redirect for the old URL in `astro.config.ts`, because the site is
+published.
 
 A concept that later pages rely on gets its own page, early in the reading
 order: "How colour works" comes right after Styling basics, before Theme and
@@ -265,6 +311,8 @@ writing them.
 - Does the page answer the question you wrote down in step 1, starting from
   something the reader can see?
 - Is every name and number on the page one the reader will use?
+- Does the reader see each problem before its solution, and does each figure
+  make one point, named in the sentence before it?
 - Does every rule come with an example of what to write?
 - Do the pages agree with each other and with the code?
 - Do all links and anchors resolve, and does each page still show its title?

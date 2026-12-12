@@ -1,136 +1,22 @@
 ---
 title: Styling basics
-description: Load Sprinkles' styles, turn on dark mode and give your site its own look.
+description: Give your site its own look, first by setting a few design tokens, then by generating a theme.
 sidebar:
   label: Basics
   order: 1
 ---
 
-Sprinkles components are styled with Tailwind CSS v4. Their classes read
-design tokens: CSS variables that hold every colour, font size, corner radius
-and spacing value. Before a component looks right, your site has to load
-those tokens and classes.
-
-## Load the styles
-
-There are two ways to load them. Pick the one that matches your project, and
-use only one.
-
-### Without Tailwind
-
-If your site doesn't use Tailwind, import the precompiled stylesheet:
-
-```css
-@import '@webf/sprinkles/style.css';
-```
-
-It contains the design tokens and the classes Sprinkles' own components use,
-already compiled, and nothing else. It isn't a full Tailwind build: a
-Tailwind class in your own markup only works if a Sprinkles component
-happens to use it too.
-
-It doesn't reset your page either. Most Tailwind sites include Preflight,
-Tailwind's reset, which clears the browser's default margins, borders and
-fonts on every element. This stylesheet doesn't; each Sprinkles component
-clears those defaults on its own elements only. See
-[CSS reset](/styling/css-reset).
-
-You can also import it from JavaScript: `import '@webf/sprinkles/style.css'`.
-
-### With Tailwind CSS v4
-
-If your site already runs Tailwind, import Sprinkles' tokens after Tailwind:
-
-```css
-@import 'tailwindcss';
-@import '@webf/sprinkles/theme.css';
-```
-
-Tailwind then compiles Sprinkles' classes along with your own.
-`@webf/sprinkles/theme.css` tells Tailwind where Sprinkles' components are,
-so you don't need an extra `@source` line, and it turns every token into a
-class for your own markup, such as `bg-accent` or `text-foreground`.
-Sprinkles needs Tailwind v4; version 3 isn't supported.
-
-## Light and dark mode
-
-Light and dark are the two colour modes, and every component works in both.
-In light mode the page is light with dark text. In dark mode it's dark with
-light text, and each colour, your brand colour included, switches to a
-version made for a dark background. We'll see how in
-[How colour works](/styling/colour). Fonts and corners stay the same in both
-modes: they come from a theme, which [Customization](#customization) below
-introduces.
-
-Light is the default, so a site that does nothing stays light. To change
-that, set CSS's `color-scheme` property on `<html>`. To follow the visitor's
-system setting:
-
-```css
-html {
-  color-scheme: light dark;
-}
-```
-
-To always be dark:
-
-```css
-html {
-  color-scheme: dark;
-}
-```
-
-If your site runs Tailwind, you can put the class `scheme-light-dark` or
-`scheme-dark` on `<html>` instead.
-
-`color-scheme` works on any element, so you can make one section of a page
-dark: `.pricing { color-scheme: dark; }`. There's one catch. Menus, dialogs
-and tooltips don't render where you place them: Sprinkles moves them to the
-end of `<body>`, so they can float above the page. A menu opened from the
-dark section is outside it, so it opens light.
-[Styling overlays](/styling/overlays) shows how to give it the section's
-colour mode.
-
-### Let visitors choose
-
-To let visitors choose light, dark or their system setting, and remember
-their choice on their next visit, set `color-scheme` from a script:
-
-```js
-const Key = 'color-scheme';
-
-// choice: 'light' | 'dark' | 'system'
-function applyScheme(choice) {
-  document.documentElement.style.colorScheme =
-    choice === 'system' ? 'light dark' : choice;
-}
-
-function setScheme(choice) {
-  try {
-    localStorage.setItem(Key, choice);
-  } catch {
-    // Storage can be blocked; the choice still applies for this visit.
-  }
-  applyScheme(choice);
-}
-
-let saved = 'light';
-try {
-  saved = localStorage.getItem(Key) ?? 'light';
-} catch {}
-applyScheme(saved);
-```
-
-Put the whole snippet in an inline `<script>` in `<head>`, so a returning
-visitor's choice applies before the page appears, without a flash of the
-wrong colour mode. Then call `setScheme` from your toggle.
-
-## Customization
+On the [Installation](/getting-started/installation) page, we loaded
+Sprinkles' styles and saw how to turn on dark mode. On this page, we'll give
+your site its own look, first by setting a few design tokens to try it out,
+then by generating a theme for the whole site.
 
 Out of the box, Sprinkles' accent, the colour that stands for your brand,
 is blue. Links, accent buttons and selected items use it. Backgrounds are
 grey, which works well in light and dark mode, and headings are set in
 Georgia.
+
+## Try your own look with a few tokens
 
 The quickest way to see Sprinkles in your own look is to set a few design
 tokens yourself. Put this rule in your own stylesheet, below the line that
@@ -153,6 +39,8 @@ read these tokens. It takes a minute and needs no tools, so it's a good way
 to experiment. A few colours that go with the accent, such as the focus
 ring, stay blue, because they have tokens of their own.
 [Semantic tokens](/styling/semantic-tokens) lists every token you can set.
+
+## Generate a theme for your whole site
 
 When you're ready to give your whole site your brand, generate a theme. You
 write your decisions in a small JSON file, and the `sprinkles theme` command

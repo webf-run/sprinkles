@@ -1,6 +1,5 @@
 ---
-// A link in a token's two colours, each on its own page, plus the
-// light-mode colour on the dark page to show why dark mode needs its own.
+// A link in a token's two colours, each on its own mode's page.
 import { contrast } from '../../../theme/colour.js';
 
 interface Props {
@@ -19,12 +18,6 @@ const DarkPage = '#1b1b1b';
 const panels = [
   { label: 'Light mode', page: LightPage, ink: '#4b4b4b', colour: light },
   { label: 'Dark mode', page: DarkPage, ink: '#b0b0b0', colour: dark },
-  {
-    label: 'Dark mode with the light-mode blue',
-    page: DarkPage,
-    ink: '#b0b0b0',
-    colour: light,
-  },
 ].map((panel) => ({
   ...panel,
   ratio: contrast(panel.colour, panel.page).toFixed(1),

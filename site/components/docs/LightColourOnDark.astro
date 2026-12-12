@@ -1,0 +1,35 @@
+---
+// A link in a token's light-mode colour on the dark-mode page, with its contrast.
+import { contrast } from '../../../theme/colour.js';
+
+interface Props {
+  /** The token's light-mode colour. */
+  colour: string;
+}
+
+const { colour } = Astro.props;
+
+// The page's background in dark mode: --color-surface.
+const DarkPage = '#1b1b1b';
+const ratio = contrast(colour, DarkPage).toFixed(1);
+---
+
+<div class:list={['not-content grid gap-3 sm:grid-cols-3']}>
+  <figure
+    class:list={['m-0 flex flex-col gap-3 rounded-xl p-4']}
+    style={`background: ${DarkPage}; color: #b0b0b0`}
+  >
+    <figcaption class:list={['m-0 text-sm']}>
+      Dark mode with the light-mode colour
+    </figcaption>
+    <p
+      class:list={['m-0 text-lg font-semibold underline']}
+      style={`color: ${colour}`}
+    >
+      See pricing
+    </p>
+    <p class:list={['m-0 font-mono text-xs']}>
+      {colour}, contrast {ratio}:1
+    </p>
+  </figure>
+</div>

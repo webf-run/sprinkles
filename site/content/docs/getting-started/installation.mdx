@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Add Sprinkles to a Solid.js project, load its styles and use your first component.
+description: Add Sprinkles to a Solid.js project, load its styles, use your first component and turn on dark mode.
 sidebar:
   label: Installation
 ---
@@ -8,7 +8,8 @@ sidebar:
 Sprinkles is a [Solid.js](https://www.solidjs.com) component library styled
 with Tailwind CSS. You add it to a project that already uses Solid: an Astro
 site, a SolidStart app, or an app built with Vite, Rsbuild or any other
-bundler that has a Solid plugin.
+bundler that has a Solid plugin. On this page, we'll install it, load its
+styles, use a first component and turn on dark mode.
 
 ## Before you start
 
@@ -52,14 +53,16 @@ npm install lucide-solid
 
 ## Load the styles
 
-Sprinkles' styles come in two forms. If your project doesn't use Tailwind,
-import `style.css`, a stylesheet that's already compiled. If your project
-runs Tailwind CSS v4, import `theme.css` into your Tailwind stylesheet
-instead. It holds Sprinkles' design tokens, the CSS variables for its
-colours, fonts and sizes, and Tailwind then builds Sprinkles' classes along
-with yours. Use one or the other, never both.
-[Styling basics](/styling/basic#load-the-styles) explains what each one
-contains.
+Sprinkles' components are styled with Tailwind CSS v4, and their classes
+read design tokens: CSS variables that hold every colour, font size, corner
+radius and spacing value. Before a component looks right, your site has to
+load those tokens and classes.
+
+They come in two forms. If your project doesn't use Tailwind, import
+`style.css`, a stylesheet that's already compiled. If your project runs
+Tailwind CSS v4, import `theme.css` into your Tailwind stylesheet instead,
+and Tailwind then builds Sprinkles' classes along with yours. Use one or the
+other, never both.
 
 ### Without Tailwind
 
@@ -70,6 +73,20 @@ or your app's entry file:
 import '@webf/sprinkles/style.css';
 ```
 
+You can also import it from a CSS file, with
+`@import '@webf/sprinkles/style.css';`.
+
+The stylesheet contains the design tokens and the classes Sprinkles' own
+components use, already compiled, and nothing else. It isn't a full Tailwind
+build: a Tailwind class in your own markup only works if a Sprinkles
+component happens to use it too.
+
+It doesn't reset your page either. Most Tailwind sites include Preflight,
+Tailwind's reset, which clears the browser's default margins, borders and
+fonts on every element. This stylesheet doesn't. Each Sprinkles component
+clears those defaults on its own elements only. See
+[CSS reset](/styling/css-reset).
+
 ### With Tailwind CSS v4
 
 Import Sprinkles' tokens after Tailwind in your stylesheet:
@@ -79,13 +96,15 @@ Import Sprinkles' tokens after Tailwind in your stylesheet:
 @import '@webf/sprinkles/theme.css';
 ```
 
-If your project doesn't run Tailwind yet, set it up first with
+Sprinkles needs Tailwind v4, and doesn't work with version 3. If your
+project doesn't run Tailwind yet, set it up first with
 [Tailwind's guide for your framework](https://tailwindcss.com/docs/installation/framework-guides).
 
 Tailwind builds only the classes it finds in the files it scans, and it
 skips packages in `node_modules`. `@webf/sprinkles/theme.css` points
 Tailwind at Sprinkles' components for you, so you don't need an `@source`
-line for them.
+line for them. It also turns every token into a class you can use in your
+own markup, such as `bg-accent` or `text-foreground`.
 
 ### Build for current browsers
 
@@ -220,10 +239,82 @@ import { SaveButton } from '../components/SaveButton';
 <SaveButton client:load />
 ```
 
+## Turn on dark mode
+
+Light and dark are the two colour modes, and every component works in both.
+In light mode the page is light with dark text. In dark mode it's dark with
+light text, and each colour, your brand colour included, switches to a
+version made for a dark background. We'll see how in
+[How colour works](/styling/colour). Fonts and corners stay the same in both
+modes: they come from a theme, which we'll meet in
+[Styling basics](/styling/basic).
+
+Light is the default, so a site that does nothing stays light. To change
+that, set CSS's `color-scheme` property on `<html>`. To follow the visitor's
+system setting:
+
+```css
+html {
+  color-scheme: light dark;
+}
+```
+
+To always be dark:
+
+```css
+html {
+  color-scheme: dark;
+}
+```
+
+If your site runs Tailwind, you can put the class `scheme-light-dark` or
+`scheme-dark` on `<html>` instead.
+
+`color-scheme` works on any element, so you can make one section of a page
+dark: `.pricing { color-scheme: dark; }`. There's one catch. Menus, dialogs
+and tooltips don't render where you place them: Sprinkles moves them to the
+end of `<body>`, so they can float above the page. A menu opened from the
+dark section is outside it, so it opens light.
+[Styling overlays](/styling/overlays) shows how to give it the section's
+colour mode.
+
+### Let visitors choose
+
+To let visitors choose light, dark or their system setting, and remember
+their choice on their next visit, set `color-scheme` from a script:
+
+```js
+const Key = 'color-scheme';
+
+// choice: 'light' | 'dark' | 'system'
+function applyScheme(choice) {
+  document.documentElement.style.colorScheme =
+    choice === 'system' ? 'light dark' : choice;
+}
+
+function setScheme(choice) {
+  try {
+    localStorage.setItem(Key, choice);
+  } catch {
+    // Storage can be blocked; the choice still applies for this visit.
+  }
+  applyScheme(choice);
+}
+
+let saved = 'light';
+try {
+  saved = localStorage.getItem(Key) ?? 'light';
+} catch {}
+applyScheme(saved);
+```
+
+Put the whole snippet in an inline `<script>` in `<head>`, so a returning
+visitor's choice applies before the page appears, without a flash of the
+wrong colour mode. Then call `setScheme` from your toggle.
+
 ## Next steps
 
-- [Styling basics](/styling/basic) shows how to turn on dark mode and give
-  your site its own look.
+- [Styling basics](/styling/basic) shows how to give your site its own look.
 - The [components](/components) and [blocks](/blocks) pages show
   everything Sprinkles has.
 - Each component has a page with its parts, options, states and props. Start

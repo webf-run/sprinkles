@@ -25,7 +25,7 @@ Your theme and the colour mode are two separate choices. The theme is your
 site's look: its brand colour, greys, fonts, corners and spacing. The colour
 mode is either light, with dark text on light backgrounds, or dark, with
 light text on dark backgrounds. As we saw in
-[How colour works](/styling/colour#each-token-holds-two-colours), a theme
+[How colour works](/styling/colour#most-colour-tokens-hold-two-colours), a theme
 holds a light and a dark value for each colour that needs one, and the
 colour mode picks which of the two the visitor sees.
 
@@ -40,7 +40,7 @@ You set the two with different CSS, though both end up on the same element.
 The theme is the variables this page lists, in a rule on `:root`, which is
 CSS's name for the `<html>` element. The colour mode is the `color-scheme`
 property, also on `<html>`, as
-[Light and dark mode](/styling/basic#light-and-dark-mode) shows.
+[Turn on dark mode](/getting-started/installation#turn-on-dark-mode) shows.
 
 ## Start your theme file
 
@@ -97,7 +97,7 @@ Write them with CSS's `light-dark()` function, light first:
 ```
 
 The browser shows one value or the other depending on `color-scheme`.
-[How colour works](/styling/colour#each-token-holds-two-colours) shows why
+[How colour works](/styling/colour#most-colour-tokens-hold-two-colours) shows why
 most colours need both.
 
 The values can be hex values, as above, or colours from Sprinkles' palette

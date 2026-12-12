@@ -183,8 +183,8 @@ Styling basics. It opens from what the reader sees:
 > "blue". It uses `--color-accent`, a CSS variable named for what the colour
 > is for.
 
-It then shows a link in each mode, and the light-mode blue on a dark page at
-2.7:1, before any code. The code shows real values,
+It then shows the light-mode blue failing on a dark page at 2.7:1, and then a
+link in each mode, before any code. The code shows real values,
 `light-dark(#274dea, #6995fe)`. Palette names appear only after that, in a
 table of everything blue is used for, with each use's light-mode and
 dark-mode colour. That table accounts for all eleven blues, so the uneven
@@ -206,9 +206,9 @@ Before, opening "How colour works in Sprinkles":
 
 The owner's version, which every page now follows:
 
-> In Styling basics, we learned that in dark mode, each colour switches to a
-> version made for a dark background. On this page, we'll explain how that
-> works in more detail, using the blue of a link as an example, and see where
+> On the Installation page, we learned that in dark mode, each colour
+> switches to a version made for a dark background. On this page, we'll explain how that
+> works in more detail, using the blue for a link as an example, and see where
 > Sprinkles' colours come from.
 
 What changed: the page speaks to the reader as a guide ("we learned", "we'll
@@ -230,3 +230,37 @@ What changed: "those" became "the table above", so the reader knows where to
 look; "uses", which reads like a verb, became "usages"; "take", a figure of
 speech, became the literal "use"; and "blues", shorthand, became "blue colour
 values". The sentence is longer and nothing in it needs decoding.
+
+## A solution shown before its problem
+
+Before, in "How colour works in Sprinkles":
+
+> A blue that's easy to read on a white page is hard to read on a dark one. So
+> most tokens hold two colours, one for light mode and one for dark mode.
+> Here's `--color-accent` on a link in each mode, and what dark mode would
+> look like without a colour of its own:
+
+followed by one figure with three panels: the link in light mode, the link in
+dark mode, and the light-mode blue on a dark page at 2.7:1.
+
+The owner's rewrite:
+
+> A blue colour that is easy to read on a white page is hard to read on a dark
+> one. The following example illustrates the point where a colour that works in
+> light mode does not work in dark mode.
+
+followed by a figure with one panel, the light-mode blue on a dark page at
+2.7:1, and then:
+
+> So most colour tokens hold two colours, one for light mode and one for dark
+> mode. Here's `--color-accent` on a link in each mode:
+
+followed by a figure with two panels, the link in light mode and in dark mode.
+
+What changed: the reader sees the failure on its own before being told the
+fix, so "So most colour tokens hold two colours" reads as the answer to what
+they just saw. The old figure gave the answer first and the failure third, as
+an afterthought ("and what dark mode would look like without …"). Each figure
+now makes one point, and the sentence before it names that point. Two nouns
+became literal as well: "a blue colour" for "a blue", and "most colour tokens"
+for "most tokens", since tokens also hold font sizes and corners.

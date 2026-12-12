@@ -54,7 +54,12 @@ Flag every passage with a real problem of this kind, for example:
   own project, and can't work out from the page (an upstream system's
   numbering, or internal names in an example);
 - a page that explains how something is built before showing what the
-  reader sees or does.
+  reader sees or does;
+- an example or figure that shows a solution before the reader has seen the
+  problem it solves, or that makes two points at once;
+- a noun that is shorthand ("a blue" for "a blue colour") or too broad for
+  the sentence to be true as written ("tokens" where only colour tokens are
+  meant).
 
 Don't flag commas, spelling variants or matters of taste that don't hurt
 understanding. Don't invent problems: if a page is fine, say so.
