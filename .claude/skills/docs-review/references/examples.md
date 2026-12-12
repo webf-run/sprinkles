@@ -35,6 +35,10 @@ After:
 What changed: the reader sees what to write and what fails, then gets the
 reason in everyday words ("a copy", "already been made").
 
+This passage has since moved from Design tokens to Customization's "Style
+one part of a page", where the same pair uses `--radius-surface` and
+`--radius-2xl` (see "A how-to section on a reference page" below).
+
 ## A matrix where one example would do
 
 Before: a table headed "Primitive: raw values | Semantic: one role, every
@@ -394,3 +398,31 @@ pages:
   used by name, and the same page, which sets `var(--text-fluid-2xl)` in a
   section. It became Customization's wording: "You rarely need a primitive
   yourself, because the tokens cover almost everything."
+
+## A how-to section on a reference page
+
+Before: after the page was renamed from Semantic tokens to Design tokens, it
+still had "## Changing them", with "For the whole site", "For one part of a
+page" and "In your own markup". The owner: "This whole Changing them section
+makes no sense here now."
+
+Two things had gone wrong. "Them" had meant semantic tokens, and the new
+title and recap now cover all three levels. And the section taught again
+what Customization, then the page right before it in the sidebar, had
+just taught: the same `theme.json` example, the same CSS on a section, and the
+same works/doesn't-work pair.
+
+After: the section is gone, and Design tokens is a reference again. It goes
+from the recap to a short paragraph on what the tables show (the input that
+sets each token, and the Tailwind class each token gives you), then to the
+tables. The parts only it had moved to where a reader looks for them:
+
+- The reason a primitive changed on a section does nothing moved to
+  Customization, next to its own works/doesn't-work pair. Customization had
+  linked to Design tokens for it.
+- The type tokens' line height and letter spacing companions moved next to
+  the Type table, beside the related advice about `leading-*` classes.
+- "Set a role's tokens together, and check their contrast" moved under the
+  table of a role's tokens, which shows the group.
+- The link to giving a section a theme of its own moved to Customization's
+  sentence that nothing checks colors set in CSS.

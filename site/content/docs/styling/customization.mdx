@@ -2,7 +2,7 @@
 title: Customization
 description: Make Sprinkles look like your site, across the whole site or in one part of a page, without copying components.
 sidebar:
-  order: 4
+  order: 3
 ---
 
 import ExampleBlock from '../../../playground/ExampleBlock.astro';
@@ -30,7 +30,8 @@ through them:
    for rather than for a component: the soft grey that sets a section apart
    from the page. CtaCard uses the same grey. The default theme sets it to
    `var(--color-gray-42)`. A theme you generate sets it to color values
-   instead, such as Studio's `light-dark(#f7f1eb, #26221e)`.
+   instead, such as `light-dark(#f7f1eb, #26221e)` in the Studio theme,
+   which you can try in the **Theme** menu in the header.
 3. `--color-gray-42` is a **primitive**: one of the greys in Sprinkles'
    [palette](/styling/color#where-the-colors-come-from), a raw color
    value.
@@ -249,7 +250,10 @@ dialogs that open from the section can carry the same attribute, so the rule
 styles them too; see [Styling overlays](/styling/overlays).
 
 Nothing checks colors you set in CSS, so pick ones your theme already uses
-for the same kind of thing, as `surface-muted` is here.
+for the same kind of thing, as `surface-muted` is here. When a part of the
+page needs colors of its own, give it a
+[theme of its own](/styling/generate-theme#scope-a-theme-to-part-of-a-page)
+instead, so its colors are picked and checked together.
 
 Set semantic and component tokens this way. Using a primitive as a value, as
 `var(--radius-lg)` does above, is fine, but changing a primitive itself on a
@@ -265,5 +269,6 @@ section does nothing:
 }
 ```
 
-[Design tokens](/styling/design-tokens#for-one-part-of-a-page) explains
-why.
+Why the second line does nothing: `--radius-surface` is defined once, for
+the whole page, as a copy of `--radius-2xl`. By the time your section
+changes `--radius-2xl`, the copy has already been made.

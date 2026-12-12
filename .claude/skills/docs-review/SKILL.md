@@ -262,6 +262,18 @@ page adds ("This page lists the semantic tokens, the ones you'll set most
 often"). Name the page you link to by its title ("Styling basics", not "the
 basic styling guide").
 
+A reference page lists; it doesn't teach the steps again. Design tokens once
+had "Changing them", a how-to section that repeated Customization, which the
+reader had read shortly before. The owner said it made no sense there. Keep
+the steps on the guide page, and give the reference page one paragraph on
+how to read its tables, with a link to the steps. Move anything only the
+how-to section said to where a reader looks for it: a fact about one token
+beside that token's table, a reason beside the example it explains.
+
+When a page is renamed or its purpose changes, read every heading against
+the new title. "Changing them" stopped making sense when "them" stopped
+meaning semantic tokens.
+
 **Answer the question the reader will ask next.** When an explanation
 raises a doubt, answer it right there, in a Starlight `<Card>` whose title
 is the reader's question. After the three levels of token, a reader wonders
@@ -378,6 +390,15 @@ A concept that later pages rely on gets its own page, early in the reading
 order: "How color works" comes right after Styling basics, before Theme and
 Customization. When you add such a page, go through the pages after it and
 replace their own explanations of the concept with a link to it.
+
+An overview comes before the pages that go into detail. Customization, the
+map of every way to change the look, now comes before Generate a theme,
+which details one of those ways; the owner moved it there. A reader who
+knows the map knows where each detail page fits, and Generate a theme's
+`components` input points back to a concept Customization has already
+explained. When pages move, update every sentence that depends on the
+order: "the next page", the list of next steps at the end of a page, and a
+name such as "Studio" used before the page that introduces it.
 
 **Keep user docs and maintainer notes apart.** Everything a site's developer
 needs lives in the docs site, `site/content/docs/`. `doc/` is for maintainers

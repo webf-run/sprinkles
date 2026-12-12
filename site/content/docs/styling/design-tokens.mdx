@@ -1,6 +1,6 @@
 ---
 title: Design tokens
-description: The tokens that components share, for type, corners, spacing and color, what each one changes, and how to set it.
+description: Every token that components share, for type, corners, spacing and color, with what it changes and the theme input that sets it.
 sidebar:
   order: 5
 ---
@@ -13,7 +13,8 @@ three levels of design tokens:
 - **Primitive** tokens are the raw values for type, corners, spacing and color.
   They are the building blocks for semantic and component tokens.
 - Primitive tokens only exist to name the raw values, so that a common
-  vocabulary can be used across the library.
+  vocabulary can be used across the library. Names are easier for people to
+  remember and share than raw values.
 - **Semantic tokens** are named after what a value is used for, never after a
   component. In the default theme, most of them take their values from
   primitives. Components use them to style themselves consistently.
@@ -48,90 +49,15 @@ Sprinkles' type scale: it's `var(--text-fluid-3xl)` until your theme picks
 another step. [Customization](/styling/customization#how-a-component-gets-its-look)
 shows how the levels fit together.
 
-## Changing them
+The tables below list each semantic token, what uses it, and the
+`theme.json` input that sets it, if there is one.
+[Generate a theme](/styling/generate-theme#inputs) explains each input. To
+set a token in CSS instead, for the whole site or for one part of a page,
+see [Customization](/styling/customization#style-one-part-of-a-page).
 
-### For the whole site
-
-Use your theme. The type and corner tokens have inputs of their own, and the
-color tokens are generated from your color inputs: `accent`, `highlight`,
-`neutral`, `inverse` and `scrim`.
-
-```json title="theme.json"
-{
-  "accent": "#5d00b1",
-  "type": { "title": "2xl", "titleWeight": "normal" },
-  "corners": { "control": "full" }
-}
-```
-
-The tables below name the input behind each token.
-
-Many colors come in groups, such as the accent with its hover shade, its
-pressed shade and the text color that sits on it. A generated theme picks
-each group together, so the text stays readable. You can also set color
-tokens yourself in CSS, to try a color or to match one your site already
-uses. Set the whole group then, and check its contrast yourself, as
-[Write a theme by hand](/styling/theme#check-contrast) shows.
-
-### For one part of a page
-
-Set the token in CSS on any element, and only the components inside it
-change:
-
-```css
-.pricing {
-  --radius-control: 9999px;
-  --font-weight-title: 400;
-}
-```
-
-Set the tokens listed on this page, because those are the ones components
-read. Changing the primitive behind one, such as `--radius-lg`, does nothing
-inside a section:
-
-```css
-.pricing {
-  /* Works: every button and field inside .pricing becomes a pill. */
-  --radius-control: 9999px;
-
-  /* Does nothing: buttons and fields don't read --radius-lg. */
-  --radius-lg: 9999px;
-}
-```
-
-Why the second line does nothing: `--radius-control` is defined once, for
-the whole page, as a copy of `--radius-lg`. By the time your section changes
-`--radius-lg`, the copy has already been made.
-
-Each type token has two companions named after it: `--text-title` has
-`--text-title--line-height` and `--text-title--letter-spacing`. When you
-change a type token in CSS, set all three to the same step. Otherwise the
-title takes the new size but keeps the old line height and letter spacing.
-(In `theme.json`, `type.title` sets all three for you.)
-
-```css
-.pricing {
-  --text-title: var(--text-fluid-2xl);
-  --text-title--line-height: var(--text-fluid-2xl--line-height);
-  --text-title--letter-spacing: var(--text-fluid-2xl--letter-spacing);
-}
-```
-
-To use another of your theme's colors in a section, point a color token at
-it with `var()`, as in `--cta-card-fill: var(--color-surface-muted)`. Nothing
-checks contrast in CSS, so when a part of the page needs colors of its own,
-give it a [theme of its own](/styling/generate-theme#scope-a-theme-to-part-of-a-page)
-instead; its colors are then picked and checked together.
-
-Menus, dialogs and tooltips open outside the section.
-[Styling overlays](/styling/overlays) shows how to give them the section's
-tokens too.
-
-### In your own markup
-
-If you load Sprinkles with Tailwind, each token is also a class (the tables
-below list them), so your own headings and sections can match Sprinkles'
-blocks and change along with your theme. A heading with
+If you load Sprinkles with Tailwind, each token is also a class, such as
+`text-title` or `bg-accent`. With these classes, your own headings and sections can
+match Sprinkles' blocks and change along with your theme. A heading with
 `font-heading text-title font-title` gets the heading font, and the title
 size and weight. With the precompiled `style.css`, only the classes
 Sprinkles' own components use are included.
@@ -153,6 +79,20 @@ sizes that grow with the screen width, from `xs` to `5xl`.
 `type.titleWeight` takes `light`, `normal`, `medium`, `semibold` or `bold`.
 It applies to titles set in the heading font; titles in the body font, such
 as those inside FeatureCard and BenefitCard, stay semibold.
+
+Each type token has two companions named after it: `--text-title` has
+`--text-title--line-height` and `--text-title--letter-spacing`. In
+`theme.json`, `type.title` sets all three for you. When you change a type
+token in CSS, set all three to the same step. Otherwise, the title takes the
+new size but keeps the old line height and letter spacing:
+
+```css
+.pricing {
+  --text-title: var(--text-fluid-2xl);
+  --text-title--line-height: var(--text-fluid-2xl--line-height);
+  --text-title--letter-spacing: var(--text-fluid-2xl--letter-spacing);
+}
+```
 
 Because a type token sets the line height and letter spacing along with the
 size, don't add `leading-*` or `tracking-*` classes next to `text-title`.
@@ -214,6 +154,14 @@ Every role has the same set of tokens:
 | `--color-<role>-foreground`        | Text and icons on the solid background                       |
 | `--color-<role>-subtle`            | A pale background                                            |
 | `--color-<role>-subtle-foreground` | Text and icons on the pale background                        |
+
+A role's text colors are picked to be readable on that role's backgrounds,
+so all of a role's tokens are picked together. A generated theme does that
+for you. If you set a role's tokens yourself in CSS, set all of them, and
+check their contrast as
+[Write a theme by hand](/styling/theme#check-contrast) shows.
+
+Sprinkles has seven roles:
 
 | Role          | Meaning                                                            | Theme input |
 | ------------- | ------------------------------------------------------------------ | ----------- |
