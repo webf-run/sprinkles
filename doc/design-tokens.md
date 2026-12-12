@@ -38,7 +38,7 @@ else lives next to what it describes:
    `lib/` with the `design-scale` rule, which sites use too through
    `@webf/sprinkles/eslint`.
 
-The colour rules in the guide's Setting up a theme page (no tinted fills, one
+The colour rules in the guide's Generate a theme page (no tinted fills, one
 accent, the highlight only on the dark band, no decorative chips, flat by
 default) bind components as much as sites.
 

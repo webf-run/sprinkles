@@ -34,11 +34,12 @@ colour tokens are generated from your colour inputs: `accent`, `highlight`,
 
 The tables below name the input behind each token.
 
-Colour values always come from your theme. Many colours come in groups, such
-as the accent with its hover shade, its pressed shade and the text colour
-that sits on it, and the generator picks each group together so the text
-stays readable. Don't write a colour value such as `#5d00b1` into a token
-yourself.
+Many colours come in groups, such as the accent with its hover shade, its
+pressed shade and the text colour that sits on it. A generated theme picks
+each group together, so the text stays readable. You can also set colour
+tokens yourself in CSS, to try a colour or to match one your site already
+uses. Set the whole group then, and check its contrast yourself, as
+[Write a theme by hand](/styling/theme#check-contrast) shows.
 
 ### For one part of a page
 
@@ -87,7 +88,7 @@ title takes the new size but keeps the old line height and letter spacing.
 To use another of your theme's colours in a section, point a colour token at
 it with `var()`, as in `--cta-card-fill: var(--color-surface-muted)`. Nothing
 checks contrast in CSS, so when a part of the page needs colours of its own,
-give it a [theme of its own](/styling/setting-up-theme#scope-a-theme-to-part-of-a-page)
+give it a [theme of its own](/styling/generate-theme#scope-a-theme-to-part-of-a-page)
 instead; its colours are then picked and checked together.
 
 Menus, dialogs and tooltips open outside the section.
@@ -164,8 +165,8 @@ each one into classes: `--color-accent` gives you `bg-accent`, `text-accent`,
 `border-accent` and so on.
 
 Each colour has a light and a dark value, and switches with the
-`color-scheme` of the element it's on (see
-[Light and dark mode](/styling/basic#light-and-dark-mode)). A few stay the
+`color-scheme` of the element it's on, as
+[How colour works](/styling/colour) explains. A few stay the
 same in both: the dark and accent bands, the scrim over photos, and the
 highlight colour.
 

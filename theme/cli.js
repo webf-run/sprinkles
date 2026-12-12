@@ -17,7 +17,7 @@ Writes the tokens for a site's brand decisions (accent, highlight, neutral,
 inverse, scrim, fonts, radius, cards, density, type, corners) and component
 tokens (components) as CSS, to stdout or --out.
 Import the file after @webf/sprinkles' CSS.
-Guide: https://sprinkles.webf.run/styling/setting-up-theme`;
+Guide: https://sprinkles.webf.run/styling/generate-theme`;
 
 const [command, ...args] = process.argv.slice(2);
 

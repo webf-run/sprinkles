@@ -155,3 +155,78 @@ in CSS you may point a token at another colour the theme made
 Before: the docs called the raw level of tokens "Scale" while the repo already
 called it "primitive" (`primitives.css`, "palette primitive"), and "scale"
 already meant the design scale. After: "primitive" everywhere.
+
+## A concept explained from its internals
+
+Before: a page titled "Colour palette" that opened by defending the palette
+("its rows have different lengths, and the numbers jump around"), then
+showed:
+
+> ```css
+> --color-accent: light-dark(var(--color-blue-593), var(--color-blue-369));
+> ```
+>
+> Spectrum gives each colour two rows of 16 shades … The shades are numbered
+> from 100 to 1600 in both rows. …
+>
+> An entry's number runs from 0 for white to 1000 for black: it's 1000 minus
+> ten times the colour's lightness, on a scale of 0 to 100.
+
+Every fact was true. The owner's verdict: "How is someone going to know 593
+and 369? Then you added 100 to 1600, which we don't even use." Three
+rewordings of this order were rejected.
+
+After: a page titled "How colour works in Sprinkles", placed right after
+Styling basics. It opens from what the reader sees:
+
+> A Sprinkles component never names a colour directly. A link doesn't say
+> "blue". It uses `--color-accent`, a CSS variable named for what the colour
+> is for.
+
+It then shows a link in each mode, and the light-mode blue on a dark page at
+2.7:1, before any code. The code shows real values,
+`light-dark(#274dea, #6995fe)`. Palette names appear only after that, in a
+table of everything blue is used for, with each use's light-mode and
+dark-mode colour. That table accounts for all eleven blues, so the uneven
+rows need no separate explanation. It ends with a works/doesn't-work pair:
+`var(--color-accent)` changes with your theme, and `var(--color-blue-593)`
+doesn't.
+
+What changed: the order runs from what the reader sees to where it comes
+from; every name is one they meet; the failure is shown, not described; and
+one complete example replaced three abstract reasons.
+
+## A page that doesn't talk to its reader
+
+Before, opening "How colour works in Sprinkles":
+
+> Styling basics says that in dark mode, each colour switches to a version
+> made for a dark background. This page shows how that works, using the blue
+> of a link as the example, and where Sprinkles' colours come from.
+
+The owner's version, which every page now follows:
+
+> In Styling basics, we learned that in dark mode, each colour switches to a
+> version made for a dark background. On this page, we'll explain how that
+> works in more detail, using the blue of a link as an example, and see where
+> Sprinkles' colours come from.
+
+What changed: the page speaks to the reader as a guide ("we learned", "we'll
+explain"), so it reads as the next step of a tutorial they're following, not
+as a description of itself.
+
+## A sentence the reader has to decode
+
+Before, right after a table of everything blue is used for:
+
+> Those eight uses take eleven different blues.
+
+After:
+
+> These eight usages in the table above use eleven different blue colour
+> values.
+
+What changed: "those" became "the table above", so the reader knows where to
+look; "uses", which reads like a verb, became "usages"; "take", a figure of
+speech, became the literal "use"; and "blues", shorthand, became "blue colour
+values". The sentence is longer and nothing in it needs decoding.

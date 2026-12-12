@@ -17,13 +17,6 @@ export default defineConfig({
   site: 'https://sprinkles.webf.run',
   trailingSlash: 'never',
 
-  // The guides that moved into Styling.
-  redirects: {
-    '/getting-started/styling': '/styling/basic',
-    '/advanced/make-a-theme': '/styling/setting-up-theme',
-    '/advanced/css-reset': '/styling/css-reset',
-  },
-
   integrations: [
     solid(),
     starlight({
@@ -53,12 +46,13 @@ export default defineConfig({
                 label: 'Getting Started',
                 items: [
                   {
+                    label: 'Why Sprinkles',
+                    slug: 'getting-started/why-sprinkles',
+                  },
+                  {
                     label: 'Installation',
                     slug: 'getting-started/installation',
                   },
-                  { label: 'Astro', slug: 'getting-started/astro' },
-                  { label: 'SolidStart', slug: 'getting-started/solid-start' },
-                  { label: 'Vite + Solid.js', slug: 'getting-started/vite' },
                 ],
               },
               {

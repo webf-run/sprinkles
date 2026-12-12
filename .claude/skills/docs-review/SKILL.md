@@ -29,6 +29,11 @@ docs review that doesn't know the behaviour can only polish wording.
 Note the reading order: the sidebar order in `astro.config.ts` and each page's
 `sidebar.order`. A page must make sense to someone arriving in that order.
 
+Write down, in one sentence, the question the reader comes to the page with
+("why is my link a different blue in dark mode?", "how do I give my site its
+own colours?"). The page is done when it answers that question. If you can't
+write the sentence, ask the user what the page is for before writing it.
+
 ### 2. Get a fresh read
 
 Spawn a subagent with the brief in `references/newcomer-brief.md`, listing the
@@ -65,6 +70,11 @@ words: a clipped paragraph with better words is still a clipped paragraph.
 `references/examples.md` has before/after pairs from this repo; read them
 before your first rewrite to calibrate.
 
+When the user rejects a draft, change the approach, not the wording. The
+colour page went through three rewordings of the same explanation, each
+rejected, before a rebuild that started from what the reader sees was
+accepted. Go back to the reader's question and rebuild the order.
+
 ### 5. Check
 
 Run, from the repo root:
@@ -83,7 +93,9 @@ Renaming a heading changes its anchor, so run it after every rewrite.
 
 When a change affects layout (titles, heading sizes, tables, examples), look
 at the rendered page. Serve `dist-site` and screenshot it with headless
-Chrome rather than reasoning about CSS.
+Chrome rather than reasoning about CSS. Headless Chrome won't make a window
+narrower than about 500 px; a narrower screenshot is cut off on the right, and
+it looks like the page overflows when it doesn't.
 
 ### 6. Report
 
@@ -100,6 +112,52 @@ in `references/examples.md` show the real cases.
 with what the reader is trying to do or why it matters, then the answer, then
 the details. Each section should answer the question the previous one raised.
 A guide is read in order, so its order is part of its meaning.
+
+**Talk to the reader like a guide.** The docs are a tutorial the reader
+follows with us, so write as a guide: "we" for the docs and the reader
+working through them together, "you" for the reader. Open a page by saying
+what the reader learned before and what this page will do: "In Styling
+basics, we learned that in dark mode, each colour switches to a version made
+for a dark background. On this page, we'll explain how that works in more
+detail, using the blue of a link as an example." Use the same voice at
+turns in the page ("Let's see what that means for blue"). Keep it to the
+openings and turns, and write the instructions between them plainly.
+
+**Explain a concept from what the reader can see.** Start with something on
+their screen, then what produces it, then where that comes from, then how to
+change it. "How colour works" starts with the blue of a link, then the token
+the link reads, then the two colours the token holds, then the palette those
+come from, then how a theme replaces them. Drafts that started from how the
+palette is built (Spectrum's rows, a lightness formula) lost the reader
+before reaching anything they recognised. Title and open the page with what
+the reader learns, never with an oddity to defend ("Why the palette is
+uneven"). Answer the oddity on the way.
+
+**Only show names the reader will use.** Every name, number and code value
+on a page should be one the reader types, meets in their own project, or can
+work out from the page itself. Two things broke this:
+
+- An upstream system's vocabulary. Spectrum numbers its shades 100 to 1600,
+  and nothing in Sprinkles uses those numbers. Bringing them in to explain
+  the palette gave the reader a second numbering system to keep apart from
+  the first.
+- Internal names in a code example. `--color-accent: light-dark(var(--color-blue-593), var(--color-blue-369))`
+  made readers ask how anyone would know 593 and 369. Show what the value
+  resolves to (`light-dark(#274dea, #6995fe)`), and introduce internal names
+  only in a table that says what each one is for.
+
+**Show what goes wrong.** For an idea about how something looks, put the
+failing case next to the working ones. The colour page shows the light-mode
+link blue on a dark page, at a contrast of 2.7:1. That one panel explains why
+dark mode needs its own colours better than any paragraph did. Compute such
+numbers from the code (`theme/colour.js`), never type them in.
+
+**Say what the reader doesn't need to know.** When part of the design looks
+confusing and the reader never has to deal with it, say so plainly instead
+of explaining its internals: "Nothing in the name `blue-593` tells you that
+`blue-369` is its dark-mode partner, and you don't need to know. The tokens
+hold the pairs, and you use the tokens." If it can't honestly be said, the
+confusing part is a design problem; tell the user.
 
 **Introduce things before you use them.** Don't mention a concept the reader
 hasn't met yet, even in passing. A sentence such as "Props aren't one of the
@@ -123,7 +181,10 @@ works/doesn't-work code pair.
 **Explain with one worked example, not a matrix.** A table whose rows are a
 sample (Colour, Type, Shape) makes readers wonder whether those rows are the
 whole list. Walk one real case through the idea instead, then say that the
-rest works the same way.
+rest works the same way. Choose a case that accounts for the whole thing
+being explained: the colour page lists every use of blue, and those seven
+uses account for all eleven blues in the palette. "Why does blue have eleven
+colours and yellow six?" then answers itself.
 
 **Write full sentences.** Avoid what makes text read machine-written:
 chains of colons and semicolons; lists of bold labels followed by fragments;
@@ -131,6 +192,17 @@ telegraphic phrases ("one role, every component"); slogans of the form "X, not
 Y"; and vague words that hide the point, such as "follows", "the job", "the
 set", "works this way" or "moves nothing". If a bullet list is really an
 argument, write it as a paragraph.
+
+**Point at things by name, and use the literal word.** A short sentence
+that leaves the reader to fill in its meaning is not plain. "Those eight
+uses take eleven different blues" makes the reader work out what "those"
+refers to, read "uses" as a noun, and take "take" and "blues" as shorthand.
+The owner's rewrite: "These eight usages in the table above use eleven
+different blue colour values." Say where the thing is ("in the table
+above"). Use the literal verb ("use", not "take" or "follow"). Name things in
+full ("blue colour values", not "blues"). Pick a noun that can't be read as a
+verb ("usages", not "uses"). Prefer the longer literal phrase whenever the
+short one asks the reader to decode it.
 
 **Keep headings calm.** Every page shows its title from the frontmatter
 `title`, so don't add a `# H1` in the content. A guide page has few h2
@@ -155,6 +227,11 @@ others. Repetition drifts: two copies end up saying different things. When the
 same fact has to appear on two pages (an overview and a detail page), word it
 the same way.
 
+A concept that later pages rely on gets its own page, early in the reading
+order: "How colour works" comes right after Styling basics, before Theme and
+Customization. When you add such a page, go through the pages after it and
+replace their own explanations of the concept with a link to it.
+
 **Keep user docs and maintainer notes apart.** Everything a site's developer
 needs lives in the docs site, `site/content/docs/`. `doc/` is for maintainers
 only: how the generator works, rules for adding tokens, plans. Write in `doc/`
@@ -172,10 +249,22 @@ the source. Don't promise behaviour the library doesn't have, and don't drop
 a caveat the reader will hit (for example, that menus opened from a dark
 section stay light unless they're given the section's name).
 
+When a page shows values from the tokens (swatches, colour names, a table of
+what uses what), render them with a component in `site/components/docs/`
+that reads the token files at build time, as `Palette.astro` and
+`PaletteUses.astro` read `lib/tokens/primitives.css`. Make it throw on a name
+that doesn't exist, so a renamed token fails the build instead of leaving
+the page out of date. Check numeric claims ("none of the numbers is a
+Tailwind step", "these three are equally dark") with a short script before
+writing them.
+
 ## Before you finish
 
 - Read each page top to bottom as the newcomer. Is there a sentence you'd
   have to read twice, or a term you'd have to search for?
+- Does the page answer the question you wrote down in step 1, starting from
+  something the reader can see?
+- Is every name and number on the page one the reader will use?
 - Does every rule come with an example of what to write?
 - Do the pages agree with each other and with the code?
 - Do all links and anchors resolve, and does each page still show its title?

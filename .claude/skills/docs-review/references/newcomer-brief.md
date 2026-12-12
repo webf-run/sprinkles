@@ -49,7 +49,12 @@ Flag every passage with a real problem of this kind, for example:
 - two pages that contradict each other, or that describe the same thing with
   different words;
 - vague words that hide the point ("follows", "the job", "the set", "works
-  this way").
+  this way");
+- a name, number or code value the reader won't type, won't meet in their
+  own project, and can't work out from the page (an upstream system's
+  numbering, or internal names in an example);
+- a page that explains how something is built before showing what the
+  reader sees or does.
 
 Don't flag commas, spelling variants or matters of taste that don't hurt
 understanding. Don't invent problems: if a page is fine, say so.
@@ -65,5 +70,9 @@ Report, grouped by file, in reading order. For each finding give:
   technical facts exactly as the page states them, don't add claims about
   how the library behaves that the page doesn't make, and say so when you
   think a fact is missing rather than inventing one.
+
+Also answer, for each page as a whole: after reading it, what would a
+newcomer believe, and what would they do next? Point to where they would lose
+the thread, or come away believing something false.
 
 End with the five most damaging problems across all pages.

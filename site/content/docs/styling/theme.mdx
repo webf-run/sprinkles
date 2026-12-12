@@ -1,19 +1,46 @@
 ---
-title: Theme
+title: Write a theme by hand
 description: Write your site's theme in CSS yourself. Every variable a theme can set, what to write in it, and what to check.
 sidebar:
-  label: Theme
-  order: 2
+  label: Write a theme by hand
+  order: 6
 ---
 
-**A theme is a just a bunch of CSS variables (CSS custom properties) that allow you to customize
-Sprinkles to your site's look and feel. All the components then use those variables for their styling.**
+In [Generate a theme](/styling/generate-theme), we let the
+`sprinkles theme` command write a theme for us. On this page, we'll write
+one by hand instead: every variable a theme can set, what to write in each
+one, and the contrast to check before you ship it. You'd do this when you
+want to choose colours yourself, for example when your brand guidelines fix
+exact hover colours, or to change a few variables without running the
+command.
 
-You can write that file yourself. This page lists every variable a theme can set,
-what to write in each one, and what to check (contrast, readability and accessibility) before you ship it.
-However, this gets very tedious to do by hand. So, Sprinkles provides a CLI tool. It helps to generate
-the same kind of file from a few decisions in a JSON file and checks every colour for you.
-[Setting up a theme](/styling/setting-up-theme) shows how.
+It takes care, because most colours need a light and a dark value, and each
+one has to be checked by hand. The result is the same kind of file the
+command writes: a CSS file that sets Sprinkles' design tokens, imported
+after Sprinkles' styles.
+
+## Themes and colour modes
+
+Your theme and the colour mode are two separate choices. The theme is your
+site's look: its brand colour, greys, fonts, corners and spacing. The colour
+mode is either light, with dark text on light backgrounds, or dark, with
+light text on dark backgrounds. As we saw in
+[How colour works](/styling/colour#each-token-holds-two-colours), a theme
+holds a light and a dark value for each colour that needs one, and the
+colour mode picks which of the two the visitor sees.
+
+This site's header shows the difference. The **Theme** menu switches between
+two themes, Sprinkles and Studio, and the sun and moon button next to it
+switches between light and dark, so you can try all four combinations.
+Switch the mode, and each colour turns into its light or dark version while
+the fonts and corners stay as they are. Switch the theme, and the brand
+colour, greys, fonts and corners all change.
+
+You set the two with different CSS, though both end up on the same element.
+The theme is the variables this page lists, in a rule on `:root`, which is
+CSS's name for the `<html>` element. The colour mode is the `color-scheme`
+property, also on `<html>`, as
+[Light and dark mode](/styling/basic#light-and-dark-mode) shows.
 
 ## Start your theme file
 
@@ -29,8 +56,7 @@ rule on `:root`. This one makes buttons pill-shaped and sets headings in Merriwe
 
 Every variable on this page already has a value, or falls back to one, so
 set only the ones you want to change. Anything you leave out keeps
-Sprinkles' look. Sprinkles' other guides call these variables design tokens;
-the two words mean the same thing.
+Sprinkles' look.
 
 Import the file after Sprinkles' styles:
 
@@ -55,7 +81,7 @@ leave the rule unlayered.
 
 A rule on `:root` applies to the whole site. To give one part of a page its
 own theme, see
-[Scope a theme to part of a page](/styling/setting-up-theme#scope-a-theme-to-part-of-a-page).
+[Scope a theme to part of a page](/styling/generate-theme#scope-a-theme-to-part-of-a-page).
 
 ## Colours
 
@@ -70,8 +96,14 @@ Write them with CSS's `light-dark()` function, light first:
 }
 ```
 
-The browser shows one value or the other depending on `color-scheme`, as
-[Light and dark mode](/styling/basic#light-and-dark-mode) explains.
+The browser shows one value or the other depending on `color-scheme`.
+[How colour works](/styling/colour#each-token-holds-two-colours) shows why
+most colours need both.
+
+The values can be hex values, as above, or colours from Sprinkles' palette
+by name: `#1b1b1b` is `var(--color-gray-902)`.
+[Use palette colours by name](/styling/colour#use-palette-colours-by-name)
+shows them all.
 
 A few colours look the same in light and dark mode, so you write them with
 one value and no `light-dark()`. Most of them belong to the bands. A band is
@@ -91,19 +123,24 @@ value:
 
 ### Check contrast
 
-With a hand-written theme, nothing checks your colours for you. Every text
-colour has to stand out from the background it sits on, in light mode and in
-With a hand-written theme, nothing checks your colours for you. Every text
-colour has to stand out from the background it sits on, in light mode and in
-dark mode. Sprinkles holds text and icons to a **contrast ratio of 4.5:1, the
-WCAG 2.2 AA minimum for body text, and holds the outlines of form fields and
-focus rings to 3:1**. Check each pair with a contrast checker: the light value
-against the light background, then the dark value against the dark
-background.
-(`--color-surface`), a slightly darker fill (`--color-surface-muted`), the
-quiet band (`--color-surface-quiet`) and the cards in Sprinkles' blocks
-(`--color-surface-raised`). When this page says "every surface", it means
-all four.
+With a hand-written theme, nothing checks your colours for you, so check
+them yourself. Sprinkles' own colours meet two contrast targets, and your
+theme's should too. Text and icons need a contrast ratio of at least 4.5:1
+against their background, the WCAG 2.2 AA minimum for body text. The
+outlines of form fields and focus rings need at least 3:1.
+
+The tables further down this page list, for each colour, the backgrounds it
+has to stand out from. Check each pair twice with a contrast checker: the
+colour's light value against the background's light value, then its dark
+value against the background's dark value.
+
+Most text sits on one of four backgrounds: the page (`--color-surface`), a
+slightly darker fill (`--color-surface-muted`), the quiet band
+(`--color-surface-quiet`) and the cards in Sprinkles' blocks
+(`--color-surface-raised`). When the tables say "every surface", they mean
+these four. The dark band and the accent band, `--color-surface-inverse` and
+`--color-surface-accent`, have "surface" in their names too, but they aren't
+among the four; the tables list their checks separately.
 
 Check against the backgrounds you didn't change, too. If you change only the
 accent, it still has to stand out from Sprinkles' default greys. These are
@@ -174,9 +211,10 @@ it changes, and the contrast to check.
 
 ### Greys: backgrounds, text and borders
 
-As Sprinkles is based on Adobe Spectrum design guidelines, it naturally follows the same approach to colour and contrast.
-And, thus grey colours and tones make up most of a page. Keep them grey rather than tinted, as the
-[colour rules](/styling/setting-up-theme#colour-rules) explain; slightly warm or cool greys are fine.
+Greys make up most of a page: its backgrounds, its text and its borders, as
+in Adobe Spectrum, which Sprinkles is based on. Keep them grey rather than
+tinted, as the [colour rules](/styling/generate-theme#colour-rules) explain.
+Slightly warm or cool greys are fine.
 Some of these, such as the surfaces, are backgrounds only. They have no check of their own, because the text colours
 are checked against them.
 
@@ -226,7 +264,7 @@ Each of its red, green and blue values is 0.56 × your scrim's value, plus
 
 The highlight is a bright second colour for the call-to-action button on the
 dark band (`<Button variant='highlight'>`). The
-[colour rules](/styling/setting-up-theme#colour-rules) keep it off the page's
+[colour rules](/styling/generate-theme#colour-rules) keep it off the page's
 normal background, and these four take one value each:
 
 | Variable                       | What it changes                      | Contrast to check                                                                    |

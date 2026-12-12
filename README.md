@@ -15,8 +15,14 @@ Documentation, with every component and block: <https://sprinkles.webf.run>.
 
 Components are published as uncompiled Solid JSX (`dist/index.jsx`, under the
 `solid` export condition), so the same build works for client rendering, SSR
-and hydration. Your bundler must compile Solid JSX from dependencies:
-`vite-plugin-solid`, `@astrojs/solid-js` and SolidStart do this out of the box.
+and hydration. It needs Solid 1.9, and your bundler must compile Solid JSX
+from dependencies: the Solid plugins for Astro, SolidStart, Vite and Rsbuild
+do this out of the box.
+
+Colours use CSS `light-dark()`, so build for Chrome and Edge 123, Firefox 128
+and Safari 17.5 or later. Vite 8 and Rsbuild target older browsers by
+default and rewrite `light-dark()`, which breaks every colour; see
+[Installation](https://sprinkles.webf.run/getting-started/installation#build-for-current-browsers).
 
 ## Styles
 
@@ -31,7 +37,7 @@ classes are found automatically:
 Without Tailwind, import the precompiled `@webf/sprinkles/style.css`.
 
 Give a site its own look with a theme generated from a few brand decisions;
-see [Setting up a theme](https://sprinkles.webf.run/styling/setting-up-theme).
+see [Generate a theme](https://sprinkles.webf.run/styling/generate-theme).
 
 ## Light and dark
 

@@ -1,0 +1,90 @@
+---
+// Sprinkles' palette: the primitives in lib/tokens/primitives.css, grouped
+// by hue, lightest first.
+import css from '../../../lib/tokens/primitives.css?raw';
+
+// Greys first, then the hues around the colour wheel.
+const Order = [
+  'gray',
+  'red',
+  'orange',
+  'yellow',
+  'green',
+  'seafoam',
+  'blue',
+  'indigo',
+  'purple',
+  'fuchsia',
+];
+
+type Swatch = { name: string; shade: number; hex: string };
+
+const hues = new Map<string, Swatch[]>();
+for (const [, hue, shade, hex] of css.matchAll(
+  /--color-([a-z]+)-(\d+):\s*(#[0-9a-f]{6});/g
+)) {
+  const swatches = hues.get(hue) ?? [];
+  swatches.push({ name: `${hue}-${shade}`, shade: Number(shade), hex });
+  hues.set(hue, swatches);
+}
+
+// A hue missing from Order goes last.
+const rank = (hue: string) =>
+  Order.includes(hue) ? Order.indexOf(hue) : Order.length;
+const families = [...hues]
+  .sort(([a], [b]) => rank(a) - rank(b))
+  .map(([hue, swatches]) => ({
+    hue,
+    swatches: swatches.sort((a, b) => a.shade - b.shade),
+  }));
+---
+
+<div class:list={['not-content']}>
+  {
+    families.map(({ hue, swatches }) => (
+      <section
+        aria-labelledby={`palette-${hue}`}
+        class:list={['mt-12 first:mt-0']}
+      >
+        <h3
+          id={`palette-${hue}`}
+          class:list={[
+            'm-0 text-lg font-semibold capitalize',
+            'text-(--sl-color-white)',
+          ]}
+        >
+          {hue}
+        </h3>
+        <ul
+          class:list={[
+            'm-0 mt-4 grid list-none gap-x-4 gap-y-6 p-0',
+            'grid-cols-[repeat(auto-fill,minmax(7rem,1fr))]',
+          ]}
+        >
+          {swatches.map(({ name, hex }) => (
+            <li class:list={['m-0']}>
+              <div
+                class:list={[
+                  'h-16 rounded-lg border border-(--sl-color-gray-6)',
+                ]}
+                style={`background: ${hex}`}
+              />
+              <p
+                class:list={[
+                  'm-0 mt-2 font-mono text-sm text-(--sl-color-white)',
+                ]}
+              >
+                {name}
+              </p>
+              <p
+                class:list={['m-0 font-mono text-xs text-(--sl-color-gray-3)']}
+              >
+                {hex}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

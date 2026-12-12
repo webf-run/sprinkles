@@ -1,0 +1,54 @@
+---
+// A link in a token's two colours, each on its own page, plus the
+// light-mode colour on the dark page to show why dark mode needs its own.
+import { contrast } from '../../../theme/colour.js';
+
+interface Props {
+  /** The token's light-mode colour. */
+  light: string;
+  /** The token's dark-mode colour. */
+  dark: string;
+}
+
+const { light, dark } = Astro.props;
+
+// The page's background in each mode: --color-surface.
+const LightPage = '#ffffff';
+const DarkPage = '#1b1b1b';
+
+const panels = [
+  { label: 'Light mode', page: LightPage, ink: '#4b4b4b', colour: light },
+  { label: 'Dark mode', page: DarkPage, ink: '#b0b0b0', colour: dark },
+  {
+    label: 'Dark mode with the light-mode blue',
+    page: DarkPage,
+    ink: '#b0b0b0',
+    colour: light,
+  },
+].map((panel) => ({
+  ...panel,
+  ratio: contrast(panel.colour, panel.page).toFixed(1),
+}));
+---
+
+<div class:list={['not-content grid gap-3 sm:grid-cols-3']}>
+  {
+    panels.map(({ label, page, ink, colour, ratio }) => (
+      <figure
+        class:list={['m-0 flex flex-col gap-3 rounded-xl p-4']}
+        style={`background: ${page}; color: ${ink}`}
+      >
+        <figcaption class:list={['m-0 text-sm']}>{label}</figcaption>
+        <p
+          class:list={['m-0 text-lg font-semibold underline']}
+          style={`color: ${colour}`}
+        >
+          See pricing
+        </p>
+        <p class:list={['m-0 font-mono text-xs']}>
+          {colour}, contrast {ratio}:1
+        </p>
+      </figure>
+    ))
+  }
+</div>

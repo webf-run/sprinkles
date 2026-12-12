@@ -1,28 +1,32 @@
 ---
 title: Installation
-description: Install Sprinkles in an Astro, SolidStart or Vite + Solid.js project.
+description: Add Sprinkles to a Solid.js project, load its styles and use your first component.
 sidebar:
   label: Installation
 ---
 
-import { Link } from '@webf/sprinkles';
-
 Sprinkles is a [Solid.js](https://www.solidjs.com) component library styled
-with Tailwind CSS. It works anywhere Solid works: **Astro**, **SolidStart** or
-a plain **Vite + Solid.js** app. The package is the same in all three; only the
-setup around it differs.
+with Tailwind CSS. You add it to a project that already uses Solid: an Astro
+site, a SolidStart app, or an app built with Vite, Rsbuild or any other
+bundler that has a Solid plugin.
 
-## Requirements
+## Before you start
 
-- Node.js 20 or later
-- A Solid.js 1.9 project that uses [Vite](https://vite.dev) (Astro and
-  SolidStart both do)
-- npm, pnpm, yarn or bun
+Sprinkles needs Solid 1.9. Solid 2 is now the version npm installs by
+default, and some starters, such as Vite's and Rsbuild's Solid templates and
+`npx astro add solid`, set up new projects on it. Check that `solid-js` in
+your `package.json` is version 1.9.
 
-## Install the package
+Sprinkles ships its components as Solid source code that hasn't been
+compiled yet, and your project's Solid plugin compiles them along with your
+own code. That's how one package works for pages rendered in the browser,
+on the server, or on the server first and then brought to life in the
+browser (hydrated). The Solid plugins for Astro, SolidStart, Vite and
+Rsbuild compile Sprinkles without extra configuration. If your build leaves
+out `node_modules`, as many webpack setups do for Babel, include
+`node_modules/@webf/sprinkles`.
 
-Sprinkles needs `solid-js` as a peer dependency. Your project already has it
-if it is a Solid project.
+## Install Sprinkles
 
 ```bash
 # npm
@@ -38,51 +42,189 @@ yarn add @webf/sprinkles
 bun add @webf/sprinkles
 ```
 
-## Set up your framework
+Components that show an icon, such as a button's `icon` prop, take an icon
+from [lucide-solid](https://lucide.dev/guide/packages/lucide-solid). If you
+pass icons to them, install it as well:
 
-Sprinkles ships its JSX uncompiled, so your app's own Solid setup compiles it.
-That is how one build works for client rendering, server rendering and
-hydration. Pick your framework for the exact steps.
-
-| You are using                         | Read                                       |
-| ------------------------------------- | ------------------------------------------ |
-| Astro                                 | [Astro](/getting-started/astro)            |
-| SolidStart                            | [SolidStart](/getting-started/solid-start) |
-| Vite with Solid.js, no meta-framework | [Vite + Solid.js](/getting-started/vite)   |
+```bash
+npm install lucide-solid
+```
 
 ## Load the styles
 
-Every setup needs one stylesheet, and there are two ways to get it:
+Sprinkles' styles come in two forms. If your project doesn't use Tailwind,
+import `style.css`, a stylesheet that's already compiled. If your project
+runs Tailwind CSS v4, import `theme.css` into your Tailwind stylesheet
+instead. It holds Sprinkles' design tokens, the CSS variables for its
+colours, fonts and sizes, and Tailwind then builds Sprinkles' classes along
+with yours. Use one or the other, never both.
+[Styling basics](/styling/basic#load-the-styles) explains what each one
+contains.
 
-|                 | Precompiled                         | Tailwind CSS v4                              |
-| --------------- | ----------------------------------- | -------------------------------------------- |
-| Import          | `@webf/sprinkles/style.css`         | `@webf/sprinkles/theme.css`                  |
-| Needs Tailwind  | No                                  | Yes, v4                                      |
-| Resets your CSS | No                                  | Only if you import `tailwindcss` (Preflight) |
-| Best for        | Apps without Tailwind, quick starts | Apps that already use Tailwind               |
+### Without Tailwind
 
-[Styling basics](/styling/basic) explains both, and how to
-switch on dark mode.
+Import the stylesheet once, in a file every page loads, such as your layout
+or your app's entry file:
 
-## Try a component
+```ts
+import '@webf/sprinkles/style.css';
+```
 
-Once your framework is set up, render a component:
+### With Tailwind CSS v4
 
-```tsx
-import { Link } from '@webf/sprinkles';
+Import Sprinkles' tokens after Tailwind in your stylesheet:
 
-export function Hello() {
-  return <Link href='/styling/basic'>Hello Sprinkles</Link>;
+```css
+@import 'tailwindcss';
+@import '@webf/sprinkles/theme.css';
+```
+
+If your project doesn't run Tailwind yet, set it up first with
+[Tailwind's guide for your framework](https://tailwindcss.com/docs/installation/framework-guides).
+
+Tailwind builds only the classes it finds in the files it scans, and it
+skips packages in `node_modules`. `@webf/sprinkles/theme.css` points
+Tailwind at Sprinkles' components for you, so you don't need an `@source`
+line for them.
+
+### Build for current browsers
+
+Sprinkles' colours use CSS's `light-dark()` function, which holds one colour
+for light mode and one for dark mode. Some bundlers build CSS for older
+browsers by default and rewrite `light-dark()` into a form that breaks every
+Sprinkles colour: buttons lose their background, for example. Vite 8 does
+this, and so do SolidStart, which builds with Vite, and Rsbuild. Astro
+doesn't, so an Astro site needs no change.
+
+Tell your bundler to build for the browsers Sprinkles supports: Chrome and
+Edge 123, Firefox 128 and Safari 17.5, or later. These are the first
+versions that run both Tailwind CSS v4 and `light-dark()`. In Vite and
+SolidStart, set `build.cssTarget`:
+
+```ts title="vite.config.ts"
+export default defineConfig({
+  // Your plugins stay as they are.
+  build: {
+    cssTarget: ['chrome123', 'edge123', 'firefox128', 'safari17.5'],
+  },
+});
+```
+
+In Rsbuild, set `output.overrideBrowserslist`:
+
+```ts title="rsbuild.config.ts"
+export default defineConfig({
+  // Your plugins stay as they are.
+  output: {
+    overrideBrowserslist: [
+      'chrome >= 123',
+      'edge >= 123',
+      'firefox >= 128',
+      'safari >= 17.5',
+    ],
+  },
+});
+```
+
+With another bundler, find the setting for the browsers it builds for and
+set the same versions.
+
+## Use a component
+
+Import components from `@webf/sprinkles` and use them like any other Solid
+component:
+
+```tsx title="src/components/Signup.tsx"
+import { Button, TextField } from '@webf/sprinkles';
+
+export function Signup() {
+  return (
+    <form>
+      <TextField label='Email' type='email' />
+      <Button type='submit'>Subscribe</Button>
+    </form>
+  );
 }
 ```
 
-It renders as:
+Components don't read `window` or `document` while they render, so they
+work in pages rendered in the browser, rendered on the server, or
+hydrated, and with streaming.
 
-<Link href='/styling/basic'>Hello Sprinkles</Link>
+## Use Sprinkles in Astro
+
+In an `.astro` file, a component that only displays something renders on
+the server, and sends no JavaScript to the browser:
+
+```astro title="src/pages/index.astro"
+---
+import { Badge, Button } from '@webf/sprinkles';
+---
+
+<Badge>New</Badge>
+<Button href='/pricing'>See pricing</Button>
+```
+
+A component that responds to the user needs a
+[client directive](https://docs.astro.build/en/reference/directives-reference/#client-directives),
+which tells Astro to run it in the browser too. Tabs, dialogs, menus, form
+fields and toasts all respond to the user. Astro calls a component that runs
+in the browser an island:
+
+```astro title="src/pages/settings.astro"
+---
+import { Switch } from '@webf/sprinkles/components/Switch';
+---
+
+<Switch label='Email notifications' client:load />
+```
+
+Two things about islands affect how you use Sprinkles in `.astro` files.
+
+### Import islands from their own path
+
+When an `.astro` file uses a component as an island, Astro sends the
+browser everything in the file the component was imported from.
+`@webf/sprinkles` is one file that brings in every component, so an island
+imported from it ships all of Sprinkles. Import the component from its own
+path, as the Switch above does, and only that component ships.
+
+This applies only to the import in the `.astro` file. Inside a Solid
+component, importing from `@webf/sprinkles` is fine, because the bundler
+keeps only the components you use.
+
+### Pass functions and JSX from a Solid component
+
+Astro renders an island on the server, then sends its props to the browser
+as text, so the island can start up there. A function or a piece of JSX
+can't be turned into text, so you can't pass either as a prop from an
+`.astro` file. That rules out any prop that takes a callback, and the
+`icon` prop of a [Button](/actions/button), which takes an icon component
+from lucide-solid. Write a small Solid component that sets those props, and
+use that as the island instead:
+
+```tsx title="src/components/SaveButton.tsx"
+import { Button } from '@webf/sprinkles';
+import Save from 'lucide-solid/icons/save';
+
+export function SaveButton() {
+  return <Button icon={Save}>Save</Button>;
+}
+```
+
+```astro title="src/pages/editor.astro"
+---
+import { SaveButton } from '../components/SaveButton';
+---
+
+<SaveButton client:load />
+```
 
 ## Next steps
 
-- Browse every component on the [components](/components) and
-  [blocks](/blocks) pages.
-- Open a component's page for its anatomy, options, states and props, for
-  example [Button](/actions/button).
+- [Styling basics](/styling/basic) shows how to turn on dark mode and give
+  your site its own look.
+- The [components](/components) and [blocks](/blocks) pages show
+  everything Sprinkles has.
+- Each component has a page with its parts, options, states and props. Start
+  with [Button](/actions/button).

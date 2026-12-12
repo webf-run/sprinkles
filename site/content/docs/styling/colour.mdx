@@ -1,0 +1,248 @@
+---
+title: How colour works in Sprinkles
+description: How components get their colours, why each colour has a light-mode and a dark-mode version, and how Sprinkles' default palette supplies them.
+sidebar:
+  label: How colour works
+  order: 2
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import ModeDemo from '../../../components/docs/ModeDemo.astro';
+import Palette from '../../../components/docs/Palette.astro';
+import PaletteUses from '../../../components/docs/PaletteUses.astro';
+
+In [Styling basics](/styling/basic#light-and-dark-mode), we learned that in
+dark mode, each colour switches to a version made for a dark background. On
+this page, we'll explain how that works in more detail, using the blue of a
+link as an example, and see where Sprinkles' colours come from. The pages
+after this one, on themes and customization, assume you know what a token is
+and why each one holds two colours.
+
+## Components use tokens
+
+A Sprinkles component never names a colour directly. A link doesn't say
+"blue". It uses `--color-accent`, one of the design tokens we met in Styling
+basics. What matters is the name: `--color-accent` is named for what the
+colour is for, not for the colour it holds. There's a token for body text,
+`--color-foreground`, one for borders, `--color-border`, one for errors,
+`--color-negative`, and so on. [Semantic tokens](/styling/semantic-tokens)
+lists them all.
+
+Every link and every accent button (`<Button variant='accent'>`) uses the
+same token, so changing the token changes all of them at once. That's how a
+theme gives your site its own colours. Your own CSS can use the same tokens:
+
+```css
+.price {
+  color: var(--color-accent);
+}
+```
+
+With Tailwind, each colour token also gives you classes: `text-accent` does
+the same as the CSS above, and `bg-accent` sets a background.
+
+## Each token holds two colours
+
+A blue that's easy to read on a white page is hard to read on a dark one. So
+most tokens hold two colours, one for light mode and one for dark mode.
+Here's `--color-accent` on a link in each mode, and what dark mode would
+look like without a colour of its own:
+
+<ModeDemo light='#274dea' dark='#6995fe' />
+
+Text needs a contrast of at least 4.5:1 against its background to be easy
+to read. The light-mode blue has 6.3:1 against a white page, but only 2.7:1
+against a dark one. So dark mode uses a lighter blue, which has 6.0:1.
+
+The token holds both colours in CSS's `light-dark()` function. The browser
+shows the first one in light mode and the second in dark mode, depending on
+the `color-scheme` you set in Styling basics. With its colours filled in,
+`--color-accent` is:
+
+```css
+--color-accent: light-dark(#274dea, #6995fe);
+```
+
+A few tokens hold one colour for both modes, and most of them belong to the
+bands. A band is a full-width background behind a whole section of a page.
+The dark band, the near-black background behind heroes and footers, and the
+accent band, a section in your brand colour, are meant to look the same
+whatever the mode, so their tokens hold a single colour.
+
+## Where the colours come from
+
+The colours inside the tokens come from Sprinkles' default palette: greys
+and nine hues, taken from Adobe Spectrum 2, the design system Sprinkles is
+based on. Each palette colour is a CSS variable too, named after its hue
+and a number. `--color-blue-593` is `#274dea`, the light-mode blue above.
+Other pages call palette colours primitives.
+
+The number says how dark the colour is, from 0 for white to 1000 for black.
+`blue-56` is almost white, and `blue-823` is a deep navy. Sprinkles skips
+the numbers Tailwind uses, such as 500, so the two palettes never clash.
+With Tailwind, `bg-blue-500` is still Tailwind's own blue.
+
+Unlike Tailwind's palette, this one isn't a range of shades to choose from.
+It holds the colours the default theme's tokens use, and nothing else.
+Let's see what that means for blue. The table below lists everything blue
+is used for, and the blue colour value used for it in light mode and in dark
+mode:
+
+<PaletteUses
+  rows={[
+    { use: 'Links and accent buttons', light: 'blue-593', dark: 'blue-369' },
+    {
+      use: 'Informative messages, such as help notes',
+      light: 'blue-593',
+      dark: 'blue-369',
+    },
+    { use: 'Both, when hovered', light: 'blue-656', dark: 'blue-308' },
+    { use: 'Both, when pressed', light: 'blue-720', dark: 'blue-231' },
+    {
+      use: 'The pale background of an informative message',
+      light: 'blue-56',
+      dark: 'blue-823',
+    },
+    { use: 'The keyboard focus ring', light: 'blue-466', dark: 'blue-502' },
+    { use: 'The accent band', light: 'blue-593', dark: 'blue-593' },
+    {
+      use: 'The focus ring on the dark band and the accent band',
+      light: 'blue-255',
+      dark: 'blue-255',
+    },
+  ]}
+/>
+
+These eight usages in the table above use eleven different blue colour
+values, and they are all the blue colour values in the palette at the bottom
+of this page. Every hue in the palette is like this: it holds only the
+colour values that some token uses. Many tokens use blue, so it has eleven
+colour values. Yellow only marks
+[categories](/styling/semantic-tokens#categorical-colours), so it has six.
+
+Links and informative messages, which are help and status messages that are
+neither good nor bad, use the same blue colour values only in the default
+theme. They use two different tokens, `--color-accent` and
+`--color-informative`, so when your theme changes the accent, informative
+messages stay blue.
+
+Each dark-mode colour was picked to stand out from a dark page about as much
+as its light-mode partner stands out from a white one. A pressed button
+moves further from the page's colour than a normal one: darker in light
+mode, `blue-720`, and lighter in dark mode, `blue-231`. So you can't work
+out one name from the other. Nothing in `blue-593` tells you that `blue-369`
+is its partner, and most of the time you don't need to know, because the
+tokens hold the pairs and you use the tokens.
+
+## Your theme brings its own colours
+
+You can set these tokens one at a time, as
+[Styling basics](/styling/basic#customization) shows for a quick try. But
+the accent alone is seven tokens, and each one needs a light-mode and a
+dark-mode colour that text stays readable on. To give your whole site its
+own colours, you generate a theme instead: you give the theme generator your
+brand colour, and it writes every token that colour changes.
+[Generate a theme](/styling/generate-theme), the next page, shows how. Here,
+we'll look at what the generator writes, and how that differs from the
+default theme.
+
+In the default theme, every token names colours from this palette.
+`--color-accent`, for example, names `blue-593` and `blue-369`, the two
+blues in the table's first row. Your browser's developer tools show it that
+way too.
+
+A theme you [generate](/styling/generate-theme) works differently. The
+generator builds new colours for the tokens your choices change, and picks
+each one so that text on it is readable in light and dark mode. It writes
+the colour values themselves into your theme file, as hex values, and
+doesn't add them to the palette. Give it a deep rose as your accent:
+
+```json title="theme.json"
+{ "accent": "#9d174d" }
+```
+
+The accent token it writes holds the two rose colour values directly:
+
+```css
+--color-accent: light-dark(#9d174d, #f26c94);
+```
+
+For the deep rose, the generator writes nine rose colour values in place of
+the nine blue colour values the accent uses in the table above: for links
+and accent buttons, their hover and pressed colours, the two focus rings and
+the accent band, in light and dark mode. The other two blues in the table
+belong to informative messages, which aren't part of the accent, so they
+stay blue.
+
+So a site with a generated theme uses both kinds of token. In developer
+tools, the tokens your theme changed show hex values, and the tokens it
+didn't change, such as `--color-informative`, still name palette colours.
+Your theme's own colours have no names, so there's no `--color-rose-593`
+to use. The palette on this page is the default theme's, and its colours
+stay available whatever your theme.
+
+A theme can change these colours:
+
+- The accent, and with it the accent band.
+- The highlight, a bright second colour for the call-to-action button on
+  the dark band.
+- The greys of backgrounds, text and borders.
+- The dark band.
+- The shade laid over photos.
+
+Two groups of colours stay the same on every site, whatever your theme, and
+keep using the palette. They're the four status roles, `informative`,
+`positive`, `notice` and `negative`, such as the red of errors, and the
+[categorical colours](/styling/semantic-tokens#categorical-colours), which
+tell categories apart.
+
+## Use palette colours by name
+
+Palette names give you and your team a shared vocabulary. `blue-593` means
+exactly one colour, `#274dea`, so designers and developers can name it
+without passing hex values around.
+
+The names are also an escape hatch. In your own CSS, use a token wherever
+one fits, because a token changes with your theme and in dark mode:
+
+```css
+.price {
+  color: var(--color-accent);
+}
+```
+
+When no token fits, such as a diagram that needs one particular blue, use a
+palette colour. It's one fixed colour, so it stays the same whatever your
+theme, and in dark mode too:
+
+```css
+.diagram-arrow {
+  stroke: var(--color-blue-593);
+}
+```
+
+To give it a dark-mode version, write the pair yourself with
+`light-dark()`, taking the partner from the table above:
+
+```css
+.diagram-arrow {
+  stroke: light-dark(var(--color-blue-593), var(--color-blue-369));
+}
+```
+
+Nothing checks the contrast of colours you pick this way, so check it
+yourself. Tailwind's own colours, such as `bg-blue-500`, are fixed colours
+too.
+
+Sprinkles ships an ESLint rule that flags palette colours in class names,
+both Sprinkles' and Tailwind's, such as `text-blue-593` and `bg-blue-500`,
+so that using one is a deliberate choice. When you mean it, turn the rule
+off for that line with an `eslint-disable-next-line` comment. The rule
+checks the classes in your components, not your CSS files.
+[Customization](/styling/customization#the-class-prop) shows how to add it.
+
+Here's the whole default palette, with every name you can use. Each hue has
+its own group, from lightest to darkest.
+
+<Palette />

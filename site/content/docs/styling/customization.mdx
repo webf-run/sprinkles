@@ -2,7 +2,7 @@
 title: Customization
 description: Make Sprinkles look like your site, across the whole site or in one part of a page, without copying components.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 import ExampleBlock from '../../../playground/ExampleBlock.astro';
@@ -28,15 +28,20 @@ through them:
    `var(--color-surface-quiet)`.
 2. `--color-surface-quiet` is a **semantic token**, named for what it's used
    for rather than for a component: the soft grey that sets a section apart
-   from the page. CtaCard uses the same grey. Your theme sets its value, for
-   example `var(--color-gray-42)`.
+   from the page. CtaCard uses the same grey. The default theme sets it to
+   `var(--color-gray-42)`. A theme you generate sets it to colour values
+   instead, such as Studio's `light-dark(#f7f1eb, #26221e)`.
 3. `--color-gray-42` is a **primitive**: one of the greys in Sprinkles'
-   palette, a raw colour value.
+   [palette](/styling/colour#where-the-colours-come-from), a raw colour
+   value.
 
 So there are two places to change the card's background. Change
 `--color-surface-quiet`, through your theme, and every soft grey section
 changes along with the card. Set `--cta-card-fill`, and only CTA cards
-change. You rarely touch primitives yourself; your theme picks them.
+change. You rarely need a primitive yourself, because the tokens cover
+almost everything.
+[Use palette colours by name](/styling/colour#use-palette-colours-by-name)
+shows when you might.
 
 Sizes and corners work the same way. A CTA card's title size is
 `--text-title`, a semantic token whose default is the primitive
@@ -55,11 +60,27 @@ From the broadest to the most specific:
 | Component tokens | One component that should look different from the rest                                                  | `theme.json`, or CSS |
 | The `class` prop | One element, in one place                                                                               | Your markup          |
 
-Start at the top, and move down only when the approach above can't do what
-you need. The higher you stay, the less there is to maintain. A theme
-restyles the whole site in a few lines, and the generator checks every colour
-in it for contrast. A `class` changes one element, has to be repeated
-everywhere you want the same change, and nothing checks it.
+Where you start depends on what you're doing:
+
+- To try Sprinkles in your own look, set a few semantic tokens in CSS, as
+  [Styling basics](/styling/basic#customization) shows. It takes a minute
+  and needs no tools.
+- To fit Sprinkles into a site you already have, match it one token at a
+  time. Set the semantic tokens your site already has values for, such as
+  its corners, fonts and brand colour, and a component's own tokens where
+  one component needs to look different. So far, Card, CtaCard and Eyebrow
+  have component tokens; each component's page lists its tokens under
+  "Styling".
+- To give a new site your brand, or to control every colour at once,
+  generate a theme. It sets each colour together with the colours that go
+  with it, in light and dark mode, and picks every one so that text on it is
+  readable.
+
+The approaches combine: a theme for your brand, tokens for what it doesn't
+cover, and `class` for layout. The further down the table you go, the more
+you maintain yourself. Tokens you set by hand aren't checked for contrast,
+and a `class` changes one element, has to be repeated everywhere you want
+the same change, and nothing checks it.
 
 ### Your theme
 
@@ -77,16 +98,17 @@ Sprinkles uses, in light and dark:
 }
 ```
 
-Colour values always come from your theme. From one colour, such as your
-accent, the generator makes a hover shade, a pressed shade and a text colour
-that's readable on it, all chosen to work together. Everywhere else, you
-choose between the colours your theme made; you never write a new colour
-value. [Setting up a theme](/styling/setting-up-theme) explains every input.
+From one colour, such as your accent, the generator makes a hover shade, a
+pressed shade and a text colour that's readable on it, all chosen to work
+together. That's the main reason to generate your colours rather than set
+them by hand. [Generate a theme](/styling/generate-theme) explains every
+input.
 
 ### Semantic tokens
 
-Your theme and semantic tokens are both set in `theme.json`. The difference
-is how far they reach. The theme's `radius` makes every corner on the site
+You can set semantic tokens in `theme.json`, as below, or in CSS, as
+[Styling basics](/styling/basic#customization) shows. The difference from
+your theme's own inputs is how far they reach. The theme's `radius` makes every corner on the site
 rounder or squarer. The semantic token `--radius-control` changes only the
 corners of controls, such as buttons and fields.
 
@@ -181,7 +203,7 @@ steps and colour tokens Sprinkles defines. It flags:
 
 - arbitrary values, such as `text-[15px]`;
 - fractional spacing, such as `gap-2.5`, since spacing comes in 4 px steps;
-- palette colours, such as `bg-purple-705`, which your theme can't change;
+- palette colours, such as `bg-purple-594`, which your theme can't change;
 - classes that reach inside a component, such as `[&_h3]:text-lg`.
 
 It checks `class`, `class:list`, `classList`, props such as `imageClass`, and

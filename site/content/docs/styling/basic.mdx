@@ -54,46 +54,110 @@ Sprinkles needs Tailwind v4; version 3 isn't supported.
 
 ## Light and dark mode
 
-Every component works in both. Light is the default, so a site that does
-nothing stays light. To follow the visitor's system setting, or to always be
-dark, set `color-scheme` on `<html>`:
+Light and dark are the two colour modes, and every component works in both.
+In light mode the page is light with dark text. In dark mode it's dark with
+light text, and each colour, your brand colour included, switches to a
+version made for a dark background. We'll see how in
+[How colour works](/styling/colour). Fonts and corners stay the same in both
+modes: they come from a theme, which [Customization](#customization) below
+introduces.
+
+Light is the default, so a site that does nothing stays light. To change
+that, set CSS's `color-scheme` property on `<html>`. To follow the visitor's
+system setting:
 
 ```css
-/* Follow the system setting (Tailwind: class="scheme-light-dark" on <html>) */
 html {
   color-scheme: light dark;
 }
+```
 
-/* Or always dark (Tailwind: class="scheme-dark") */
+To always be dark:
+
+```css
 html {
   color-scheme: dark;
 }
 ```
 
-`color-scheme` works on any element, so you can make one part of a page
-dark, such as the footer. Menus, dialogs and tooltips open outside that part
-of the page, though, so they stay light unless you tell them otherwise;
-[Styling overlays](/styling/overlays) shows how.
+If your site runs Tailwind, you can put the class `scheme-light-dark` or
+`scheme-dark` on `<html>` instead.
 
-To switch with a toggle, set `color-scheme` from the toggle's state, for
-example `document.documentElement.style.colorScheme = 'dark'`. The toggle in
-the header of this site works this way.
-[Setting up a theme](/styling/setting-up-theme#light-and-dark) shows how to
-remember the visitor's choice between visits.
+`color-scheme` works on any element, so you can make one section of a page
+dark: `.pricing { color-scheme: dark; }`. There's one catch. Menus, dialogs
+and tooltips don't render where you place them: Sprinkles moves them to the
+end of `<body>`, so they can float above the page. A menu opened from the
+dark section is outside it, so it opens light.
+[Styling overlays](/styling/overlays) shows how to give it the section's
+colour mode.
+
+### Let visitors choose
+
+To let visitors choose light, dark or their system setting, and remember
+their choice on their next visit, set `color-scheme` from a script:
+
+```js
+const Key = 'color-scheme';
+
+// choice: 'light' | 'dark' | 'system'
+function applyScheme(choice) {
+  document.documentElement.style.colorScheme =
+    choice === 'system' ? 'light dark' : choice;
+}
+
+function setScheme(choice) {
+  try {
+    localStorage.setItem(Key, choice);
+  } catch {
+    // Storage can be blocked; the choice still applies for this visit.
+  }
+  applyScheme(choice);
+}
+
+let saved = 'light';
+try {
+  saved = localStorage.getItem(Key) ?? 'light';
+} catch {}
+applyScheme(saved);
+```
+
+Put the whole snippet in an inline `<script>` in `<head>`, so a returning
+visitor's choice applies before the page appears, without a flash of the
+wrong colour mode. Then call `setScheme` from your toggle.
 
 ## Customization
 
-Out of the box, Sprinkles uses `blue` as its accent colour, also referred to as brand color.
-This becomes the foundational colour on links, call-to-action buttons and selected items.
-Backgrounds are grey (they work well with light and dark mode), and headings are set in Georgia.
+Out of the box, Sprinkles' accent, the colour that stands for your brand,
+is blue. Links, accent buttons and selected items use it. Backgrounds are
+grey, which works well in light and dark mode, and headings are set in
+Georgia.
 
-Sprinkles provides multiple levels of customization as explained in subsequent pages.
-However, for most sites, a few key decisions are enough to give it a unique look.
-And, theme is the easiest way to apply those decisions consistently across your site.
+The quickest way to see Sprinkles in your own look is to set a few design
+tokens yourself. Put this rule in your own stylesheet, below the line that
+imports Sprinkles' styles:
 
-Building a theme is a simple matter of few CSS variables that define your site's colors, fonts, and other design tokens.
-But, to even make it simpler, write your brand/design decisions in a JSON file and generate the theme CSS from it.
-Sprinkles provide CLI tools to generate the theme CSS from your JSON file:
+```css
+:root {
+  /* Pill-shaped buttons and fields */
+  --radius-control: 9999px;
+
+  /* A deep rose for links and accent buttons, hovered and pressed too */
+  --color-accent: light-dark(#9d174d, #f26c94);
+  --color-accent-hover: light-dark(#820f3f, #f787a5);
+  --color-accent-down: light-dark(#6a0831, #fca6ba);
+}
+```
+
+Every button, field and link on the page changes at once, because they all
+read these tokens. It takes a minute and needs no tools, so it's a good way
+to experiment. A few colours that go with the accent, such as the focus
+ring, stay blue, because they have tokens of their own.
+[Semantic tokens](/styling/semantic-tokens) lists every token you can set.
+
+When you're ready to give your whole site your brand, generate a theme. You
+write your decisions in a small JSON file, and the `sprinkles theme` command
+writes every token they change, including all the colours that go with your
+accent:
 
 ```json title="theme.json"
 {
@@ -126,9 +190,13 @@ Sprinkles' styles:
 @import './site-theme.css';
 ```
 
-Do note that the generator is not just helping you generate the theme CSS, it also makes sure every
-text colour stands out from its background, in light and in dark, so you never check colour values by hand.
-Try the **Theme** menu in the header of this site to see the same components in another site's theme.
+The generator picks every colour so that text on it is readable in light
+and dark mode, so you never check contrast by hand. To see the same
+components in another site's theme, try the **Theme** menu in this site's
+header.
 
-[Customization](/styling/customization) gives an overview of every way to change how Sprinkles looks,
-and [Setting up a theme](/styling/setting-up-theme) explains each theme input.
+Next, [How colour works](/styling/colour) explains where these colours come
+from, and [Generate a theme](/styling/generate-theme) shows how to make a
+theme of your own and explains each theme input.
+[Customization](/styling/customization) then gives an overview of every way
+to change how Sprinkles looks.

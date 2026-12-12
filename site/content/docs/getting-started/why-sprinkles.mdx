@@ -1,0 +1,135 @@
+---
+title: Why Sprinkles
+description: What Sprinkles decides for you, what it leaves to you, and how it compares with shadcn/ui and other libraries.
+---
+
+Sprinkles is a component library for [Solid.js](https://www.solidjs.com). You
+install it as a package, use its components as they are, and give them your
+site's look with a theme. This page explains the thinking behind it, so you
+can decide whether it suits your project before you install it.
+
+## Fixed behaviour, your own look
+
+Sprinkles takes its foundation from
+[Adobe Spectrum 2](https://spectrum.adobe.com), the design system behind
+Adobe's own apps. From Spectrum come the sizes of controls, the states every
+control has (hovered, pressed, focused, disabled), the contrast every colour
+has to reach, the colours that signal a status, and the colour palette. The
+interactive components are built on [Ark UI](https://ark-ui.com), which
+handles the keyboard and screen readers.
+
+That foundation is the same on every site. A select opens, filters and
+closes the same way everywhere, a button focused with the keyboard always
+shows a ring around it, and a red alert always means something went wrong.
+You can't change how a component behaves, and that's on purpose. Getting
+behaviour right for the keyboard, for screen readers and on touch screens is
+the hardest part of building a component, and it's the same work on every
+site, so Sprinkles does it once.
+
+How a component looks is yours to decide. Your theme sets the brand colour,
+the greys, the fonts, how round the corners are, whether cards cast a shadow
+and how much space sits between sections. A few components, such as Card
+and CtaCard, also have variables of their own, so you can change one of
+them without changing the rest.
+[Customization](/styling/customization) shows every way to change the look,
+and none of them means copying a component's code.
+
+That puts Sprinkles between two other kinds of tool. A design system, such
+as Spectrum itself, decides how a product looks as well as how it behaves.
+A kit of parts, such as shadcn/ui, leaves both to you. Sprinkles decides how
+its components behave, and leaves how they look to you.
+
+## Your website and your app, in a look of your own
+
+Sprinkles has two kinds of building block. Components are the controls of an
+app: buttons, fields, menus, dialogs and tables. Blocks are the sections of a
+website: heroes, feature cards, testimonials, calls to action and footers.
+Both read the same theme, so a marketing site and the app behind its sign-in
+button share one look, set in one place.
+
+That look is your own. Sites built with Bootstrap or Material UI tend to look
+alike. Both can be themed, but their shapes, spacing and shadows are easy to
+recognise, and a new brand colour rarely hides them. A Sprinkles theme
+changes more than colour: the fonts, the shape of corners, the style of
+cards, the size of titles, the space between sections and the dark
+background behind heroes. Write a few of those decisions in a short JSON
+file, and the `sprinkles theme` command works out every colour from them, in
+light and dark mode, and checks that all text stays readable. Use the
+**Theme** menu in this site's header to see the same components as two
+different sites, and [Generate a theme](/styling/generate-theme) to make
+your own.
+
+## How Sprinkles compares
+
+### shadcn/ui
+
+[shadcn/ui](https://ui.shadcn.com) copies each component's source code into
+your project with a command-line tool. It's a quick way to start, and
+because the code is yours, you can change anything in it.
+
+The cost comes later. Each component you copy is code your team now
+maintains. When shadcn/ui fixes a bug or improves a component, the change
+doesn't reach your copy until you bring it in by hand, and every project
+that copied the component keeps a version of its own.
+
+The parts you copy are also small. A dialog in shadcn/ui is put together from
+several pieces each time you use one:
+
+```tsx
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Rename</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Rename page</DialogTitle>
+    </DialogHeader>
+    …
+    <DialogFooter>
+      <Button>Rename</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+In Sprinkles, a dialog is one component, and you fill in its parts:
+
+```tsx
+<Dialog
+  title='Rename page'
+  trigger={(props) => <Button {...props}>Rename</Button>}
+  footer={<Button>Rename</Button>}
+>
+  …
+</Dialog>
+```
+
+Where the title goes, the space around it and where the buttons sit are
+decided once, inside the component. The component stays the thing you
+install, update and share between projects, and when Sprinkles fixes one,
+every site gets the fix by updating the package.
+
+### ui-sdk
+
+[ui-sdk](https://ui-sdk.dev) goes further in the same direction as
+shadcn/ui. It supplies behaviours with no styles, such as popups, listboxes
+and drag and drop, and your AI coding agent, following instructions that
+ui-sdk provides, combines them into components in your own code. That suits a product that needs interactions no library has, such as a
+timeline you can scrub. As with shadcn/ui, the components and how they look
+are yours to build and maintain.
+
+## Is Sprinkles right for your project?
+
+Sprinkles is made for small teams that want ready-made components for
+Solid.js, and a site that still looks like their own, without building and
+maintaining a component library themselves. The same package works however
+your pages render: on the server, in the browser, or on the server first and
+then hydrated in the browser. Your site doesn't need Tailwind either, because
+Sprinkles also ships a precompiled stylesheet.
+It works in Astro, SolidStart, Vite, Rsbuild and any other bundler with a
+Solid plugin, as [Installation](/getting-started/installation) shows.
+
+It's the wrong choice if you need to change how components behave, or want
+to design each component yourself. [Ark UI](https://ark-ui.com), which
+Sprinkles is built on, gives you the behaviour with no look at all, and
+shadcn/ui gives you code to own.

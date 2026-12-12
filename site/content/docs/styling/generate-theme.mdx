@@ -1,8 +1,8 @@
 ---
-title: Setting up a theme
+title: Generate a theme
 description: Generate your site's design tokens from a few brand decisions, checked for contrast in light and dark.
 sidebar:
-  order: 4
+  order: 3
 ---
 
 import ExampleBlock from '../../../playground/ExampleBlock.astro';
@@ -10,13 +10,20 @@ import ExampleBlock from '../../../playground/ExampleBlock.astro';
 import PreviewOutput from '../../../examples/theme/preview.eg.tsx';
 import previewCode from '../../../examples/theme/preview.eg.tsx?raw';
 
-A theme is a short JSON file of brand decisions: an accent colour (your brand
-colour), a highlight colour (a bright colour for the call to action on dark
-sections), how warm the greys are, the fonts, and a few more. The
-`sprinkles theme` command turns it into a CSS file that sets every token
-those decisions affect, in light and dark, and checks that all text stands
-out from its background (WCAG 2.2 AA contrast). You never pick or check
-colour values by hand.
+In [How colour works](/styling/colour), we saw that every component reads
+its colours from tokens, and that each colour token holds one colour for
+light mode and one for dark mode. A theme is a CSS file that sets those
+tokens, along with the ones for fonts, corners and spacing. On this page,
+we'll generate one with the `sprinkles theme` command.
+
+You give the command a short JSON file of brand decisions: an accent colour
+(your brand colour), a highlight colour (a bright second colour for the
+call-to-action button on the dark band, the dark background behind heroes
+and footers), how warm the greys are, the fonts, and a few more. It writes
+every token those decisions change, in light and dark mode, and picks every
+colour so that text on it is readable, to WCAG 2.2 AA contrast. You pick two
+colours, and the command picks all the others. You can also
+[write a theme by hand](/styling/theme), but most sites never need to.
 
 Switch the **Theme** menu in the header between Sprinkles and Studio to see
 the same components in two themes. Studio, a dance studio's site, is the
@@ -109,6 +116,12 @@ for. This is part of Studio's:
 }
 ```
 
+The colours are hex values, written straight into the tokens. Unlike
+Sprinkles' default theme, a generated theme doesn't give its colours names
+in a palette.
+[How colour works](/styling/colour#your-theme-brings-its-own-colours)
+explains the difference.
+
 Import it after Sprinkles' styles, and keep it outside any `@layer`.
 Sprinkles puts its own tokens in a cascade layer, and a rule outside any
 layer always beats one inside, so your values win without `!important`.
@@ -133,43 +146,14 @@ Load both.
 ## Light and dark
 
 Every colour the generator writes has a light and a dark value, so your theme
-works in both. `color-scheme` on `<html>` picks which one shows; light is the
+works in both, as [How colour works](/styling/colour) explains. `color-scheme` on `<html>` picks which one shows; light is the
 default (see [Styling basics](/styling/basic#light-and-dark-mode)).
 
 A few colours don't change between light and dark: the dark band, the accent
 band, the scrim over photos, and the highlight colour.
 
-To let visitors choose light, dark or their system setting, and remember the
-choice:
-
-```js
-const Key = 'color-scheme';
-
-// choice: 'light' | 'dark' | 'system'
-function applyScheme(choice) {
-  document.documentElement.style.colorScheme =
-    choice === 'system' ? 'light dark' : choice;
-}
-
-function setScheme(choice) {
-  try {
-    localStorage.setItem(Key, choice);
-  } catch {
-    // Storage can be blocked; the choice still applies for this visit.
-  }
-  applyScheme(choice);
-}
-
-let saved = 'light';
-try {
-  saved = localStorage.getItem(Key) ?? 'light';
-} catch {}
-applyScheme(saved);
-```
-
-Put the whole snippet in an inline `<script>` in `<head>`, so a returning
-visitor's choice applies before the page appears, without a flash of the
-wrong scheme. Then call `setScheme` from your toggle.
+To let visitors choose light or dark and remember their choice, see
+[Let visitors choose](/styling/basic#let-visitors-choose).
 
 ## Colour
 
@@ -298,12 +282,20 @@ next section shows. The glow then follows the theme without extra CSS.
 
 ### Switch between themes
 
-Generate each theme on an attribute of `<html>`, and set the attribute:
+To switch the whole site between themes, for example to let visitors pick
+one, generate each theme so that it applies only when `<html>` has a
+matching attribute. The `--selector` option from the previous section does
+this. `data-brand` below is a name you choose: Sprinkles doesn't read it,
+only the generated CSS does.
 
 ```sh
-npx sprinkles theme studio.json --selector ":root[data-brand='studio']" > studio.css
-npx sprinkles theme gallery.json --selector ":root[data-brand='gallery']" > gallery.css
+npx sprinkles theme studio.json --selector ":root[data-brand='studio']" > src/styles/studio.css
+npx sprinkles theme gallery.json --selector ":root[data-brand='gallery']" > src/styles/gallery.css
 ```
+
+Import both after Sprinkles' styles, as
+[The generated file](#the-generated-file) shows. Then pick one by setting
+the attribute:
 
 ```js
 document.documentElement.dataset.brand = 'studio';
@@ -312,10 +304,13 @@ document.documentElement.dataset.brand = 'studio';
 delete document.documentElement.dataset.brand;
 ```
 
-The theme and the colour scheme are independent: `data-brand` picks the
-palette, and `color-scheme` picks its light or dark half. Set both before the
-page appears. This site switches themes the same way, with
-`data-sprinkles-theme`.
+The theme and the colour mode are separate choices, as
+[Themes and colour modes](/styling/theme#themes-and-colour-modes) explains:
+`data-brand` picks the theme, and `color-scheme` picks whether it shows
+light or dark. Set the attribute in the same inline script in `<head>` that
+sets the colour mode, as [Let visitors choose](/styling/basic#let-visitors-choose)
+shows, so a returning visitor gets their theme before the page appears. This
+site does the same, with an attribute it calls `data-sprinkles-theme`.
 
 ## Troubleshooting
 
