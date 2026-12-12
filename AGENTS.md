@@ -19,7 +19,7 @@ Solid.js component library styled with Tailwind CSS v4, plus an Astro Starlight 
 - `theme/`: the theme generator (`generate.js`), the `sprinkles theme` CLI
   (`cli.js`), Spectrum 2's palette data (`spectrum.json`) and the default
   theme's inputs (`default.json`). Ships; outside `lib/` for the same reason
-  as `eslint/`. `generate.js` explains how each colour is picked.
+  as `eslint/`. `generate.js` explains how each color is picked.
 - `scripts/`: `sync-spectrum.mjs`, `build-tokens.mjs` and
   `check-tokens.mjs`. Nothing in here ships.
 - `site/`: the docs site. Nothing in here ships. Everything a site's
@@ -63,15 +63,15 @@ site/style/
 `lib/theme.css` is what apps import. It imports the token files, then sets up
 Tailwind: `@source`, the Ark state variants and the hand-written utilities.
 
-| File              | Holds                                                                         |
-| ----------------- | ----------------------------------------------------------------------------- |
-| `primitives.css`  | generated: the Spectrum 2 swatches; only tokens refer to them                 |
-| `semantic.css`    | generated: colour with meaning (roles, surfaces, text, borders, focus, bands) |
-| `categorical.css` | generated: colour as a label (seafoam, indigo, purple, fuchsia, yellow)       |
-| `options.css`     | generated: fonts, title roles, section spacing, corners, card shadow          |
-| `scales.css`      | overlay shadow, containers, fluid type, leading, tracking, the band's glow    |
-| `motion.css`      | easing and overlay animations                                                 |
-| `components.css`  | component tokens: one utility per token, each with its semantic fallback      |
+| File              | Holds                                                                        |
+| ----------------- | ---------------------------------------------------------------------------- |
+| `primitives.css`  | generated: the Spectrum 2 swatches; only tokens refer to them                |
+| `semantic.css`    | generated: color with meaning (roles, surfaces, text, borders, focus, bands) |
+| `categorical.css` | generated: color as a label (seafoam, indigo, purple, fuchsia, yellow)       |
+| `options.css`     | generated: fonts, title roles, section spacing, corners, card shadow         |
+| `scales.css`      | overlay shadow, containers, fluid type, leading, tracking, the band's glow   |
+| `motion.css`      | easing and overlay animations                                                |
+| `components.css`  | component tokens: one utility per token, each with its semantic fallback     |
 
 - `@theme static` emits every token as a CSS variable on `:root` inside
   `@layer theme`, so an app's own unlayered `:root { --color-accent: … }`
@@ -146,7 +146,7 @@ what it uses instead of relying on Preflight:
   It inherits the font family only, so set a text size too.
 - Padding or a border with a set width or height: `box-border`.
 - Headings, paragraphs, lists and figures: `m-0`; lists also `list-none p-0`.
-- Links: `no-underline`, plus `text-inherit` when the link sets no colour.
+- Links: `no-underline`, plus `text-inherit` when the link sets no color.
 - A dashed or dotted border on one side: `border-0 border-b border-dashed`.
   `border-dashed` styles all four sides, and only a reset zeroes the other
   three.
@@ -165,9 +165,9 @@ what it uses instead of relying on Preflight:
   prop holding JSX that is read in `when` and in the body is created twice
   and breaks hydration. Resolve it first: `const label = children(() =>
 props.label)`.
-- **Light and dark:** colour tokens are `light-dark(<light>, <dark>)` and
+- **Light and dark:** color tokens are `light-dark(<light>, <dark>)` and
   follow `color-scheme` (light unless the app opts in). Components never use
-  `dark:` variants; a new colour token needs both values, and
+  `dark:` variants; a new color token needs both values, and
   `pnpm check:tokens` checks contrast in both schemes.
 - Overlays animate with the `animate-*-in/-out` keyframe tokens under
   `motion-safe:`; Ark waits for an animation, not a transition, before it

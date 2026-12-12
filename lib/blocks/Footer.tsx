@@ -25,7 +25,7 @@ export interface FooterSocial {
 /** The band a footer sits on: the page surface, the quiet band (`muted`), or the dark band. */
 export type FooterSurface = 'default' | 'muted' | 'inverse';
 
-/** Colours for each footer surface. Text colour is set on the footer and inherited. */
+/** Colors for each footer surface. Text color is set on the footer and inherited. */
 export const FooterSurfaces: Record<
   FooterSurface,
   {
@@ -82,7 +82,7 @@ interface FooterBrandProps {
 
 /** The logo (slot, image or text) and an optional line about the site. */
 export function FooterBrand(props: FooterBrandProps) {
-  const colours = () => FooterSurfaces[props.surface];
+  const colors = () => FooterSurfaces[props.surface];
 
   return (
     <div class='flex flex-col items-start gap-4'>
@@ -98,7 +98,7 @@ export function FooterBrand(props: FooterBrandProps) {
             <span
               class={cn(
                 'font-heading text-fluid-2xl font-semibold',
-                colours().strong
+                colors().strong
               )}
             >
               {props.logoText}
@@ -106,7 +106,7 @@ export function FooterBrand(props: FooterBrandProps) {
           </Show>
         ))}
       <Show when={props.description}>
-        <p class={cn('m-0 max-w-sm text-fluid-sm', colours().muted)}>
+        <p class={cn('m-0 max-w-sm text-fluid-sm', colors().muted)}>
           {props.description}
         </p>
       </Show>
@@ -123,16 +123,16 @@ interface FooterBottomProps {
 
 /** The last row: copyright on the left, social links on the right. */
 export function FooterBottom(props: FooterBottomProps) {
-  const colours = () => FooterSurfaces[props.surface];
+  const colors = () => FooterSurfaces[props.surface];
 
   return (
     <div
       class={cn(
         'flex flex-col-reverse gap-4 border-t py-6 @2xl:flex-row @2xl:items-center @2xl:justify-between',
-        colours().rule
+        colors().rule
       )}
     >
-      <p class={cn('m-0 text-fluid-sm', colours().muted)}>
+      <p class={cn('m-0 text-fluid-sm', colors().muted)}>
         © {props.year ?? new Date().getFullYear()} {props.copyright}
       </p>
 
@@ -147,8 +147,8 @@ export function FooterBottom(props: FooterBottomProps) {
                   aria-label={social.label}
                   size='l'
                   variant='secondary'
-                  fillStyle={colours().social.fillStyle}
-                  staticColor={colours().social.staticColor}
+                  fillStyle={colors().social.fillStyle}
+                  staticColor={colors().social.staticColor}
                   class='rounded-full px-0'
                 />
               </li>
@@ -215,31 +215,31 @@ function ContactItem(props: {
  */
 export function Footer(props: FooterProps) {
   const surface = () => props.surface ?? 'default';
-  const colours = () => FooterSurfaces[surface()];
+  const colors = () => FooterSurfaces[surface()];
   const inverse = () => surface() === 'inverse';
   const hasContact = () => Boolean(props.address || props.phone || props.email);
 
   return (
-    <footer class={cn('@container w-full', colours().root, props.class)}>
+    <footer class={cn('@container w-full', colors().root, props.class)}>
       <div class={FooterContainer}>
         <Show when={props.ctaTitle}>
           <div
             class={cn(
               'flex flex-col gap-6 border-b py-10 @3xl:flex-row @3xl:items-center @3xl:justify-between @3xl:py-12',
-              colours().rule
+              colors().rule
             )}
           >
             <div class='flex max-w-2xl flex-col gap-2'>
               <h2
                 class={cn(
                   'm-0 font-heading text-title font-title',
-                  colours().strong
+                  colors().strong
                 )}
               >
                 {props.ctaTitle}
               </h2>
               <Show when={props.ctaDescription}>
-                <p class={cn('m-0 text-fluid-md', colours().muted)}>
+                <p class={cn('m-0 text-fluid-md', colors().muted)}>
                   {props.ctaDescription}
                 </p>
               </Show>
@@ -292,18 +292,18 @@ export function Footer(props: FooterProps) {
               <address class='not-italic'>
                 <ul class='m-0 flex list-none flex-col gap-3 p-0 text-fluid-sm'>
                   <Show when={props.address}>
-                    <ContactItem icon={MapPin} iconClass={colours().icon}>
+                    <ContactItem icon={MapPin} iconClass={colors().icon}>
                       {props.address}
                     </ContactItem>
                   </Show>
                   <Show when={props.phone}>
                     {(phone) => (
-                      <ContactItem icon={Phone} iconClass={colours().icon}>
+                      <ContactItem icon={Phone} iconClass={colors().icon}>
                         <Link
                           href={telHref(phone())}
                           variant='secondary'
                           quiet
-                          class={colours().link}
+                          class={colors().link}
                         >
                           {phone()}
                         </Link>
@@ -312,12 +312,12 @@ export function Footer(props: FooterProps) {
                   </Show>
                   <Show when={props.email}>
                     {(email) => (
-                      <ContactItem icon={Mail} iconClass={colours().icon}>
+                      <ContactItem icon={Mail} iconClass={colors().icon}>
                         <Link
                           href={`mailto:${email()}`}
                           variant='secondary'
                           quiet
-                          class={colours().link}
+                          class={colors().link}
                         >
                           {email()}
                         </Link>
@@ -337,7 +337,7 @@ export function Footer(props: FooterProps) {
               <h2
                 class={cn(
                   'm-0 text-fluid-xs font-semibold uppercase',
-                  colours().muted
+                  colors().muted
                 )}
               >
                 {props.linksTitle ?? 'Quick links'}
@@ -355,7 +355,7 @@ export function Footer(props: FooterProps) {
                               quiet
                               class={cn(
                                 'text-fluid-sm font-medium',
-                                colours().link
+                                colors().link
                               )}
                             >
                               {link.label}

@@ -19,7 +19,7 @@ const Square: Record<Size, string> = {
 
 /**
  * Quiet: no fill or border until hovered (Spectrum's quiet action button).
- * The role's colour moves to the icon; hover and press tint the background.
+ * The role's color moves to the icon; hover and press tint the background.
  */
 const QuietLook: Record<ButtonVariant, string> = {
   accent:
@@ -55,7 +55,7 @@ export interface IconButtonProps {
   variant?: ButtonVariant;
   fillStyle?: ButtonFillStyle;
   size?: Size;
-  /** Over photos or colour: white or black regardless of the theme. */
+  /** Over photos or color: white or black regardless of the theme. */
   staticColor?: StaticColor;
   /** No fill or border until hovered, for toolbars, table rows and headers. */
   quiet?: boolean;

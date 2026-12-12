@@ -36,7 +36,7 @@ For a decision that must be made before anything else, an
   parts={[
     {
       name: 'Container',
-      note: 'A 2 px border in the role’s colour, or a tint of it.',
+      note: 'A 2 px border in the role’s color, or a tint of it.',
     },
     { name: 'Icon', note: 'From the variant; none for neutral.' },
     { name: 'Heading (optional)', note: 'What it’s about, in one line.' },
@@ -49,7 +49,7 @@ For a decision that must be made before anything else, an
 
 ## Variants
 
-`variant` says what kind of message it is. The colour and the icon follow,
+`variant` says what kind of message it is. The color and the icon follow,
 so red always means something is wrong.
 
 | Variant       | Use it for                                  |
@@ -90,7 +90,7 @@ would interrupt for no reason.
   `role="alert"`, which screen readers announce as soon as it appears; render
   it only when it's needed rather than hiding and showing it.
 - The icon is decorative; the heading and the body carry the meaning, so
-  colour is never the only cue.
+  color is never the only cue.
 - Body text keeps `foreground` contrast on every tint; icons use the role's
   `-subtle-foreground` on a tint, checked by `pnpm check:tokens`.
 

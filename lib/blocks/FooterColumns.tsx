@@ -46,10 +46,10 @@ export interface FooterColumnsProps {
  */
 export function FooterColumns(props: FooterColumnsProps) {
   const surface = () => props.surface ?? 'default';
-  const colours = () => FooterSurfaces[surface()];
+  const colors = () => FooterSurfaces[surface()];
 
   return (
-    <footer class={cn('@container w-full', colours().root, props.class)}>
+    <footer class={cn('@container w-full', colors().root, props.class)}>
       <div class={FooterContainer}>
         <div class='flex flex-col gap-12 py-12 @4xl:flex-row @4xl:justify-between @4xl:gap-16'>
           <div class='@4xl:max-w-xs'>
@@ -72,7 +72,7 @@ export function FooterColumns(props: FooterColumnsProps) {
                   <h2
                     class={cn(
                       'm-0 text-fluid-sm font-semibold',
-                      colours().strong
+                      colors().strong
                     )}
                   >
                     {column.title}
@@ -80,7 +80,7 @@ export function FooterColumns(props: FooterColumnsProps) {
                   <ul
                     class={cn(
                       'm-0 flex list-none flex-col gap-3 p-0 text-fluid-sm',
-                      colours().muted
+                      colors().muted
                     )}
                   >
                     <For each={column.links}>
@@ -92,7 +92,7 @@ export function FooterColumns(props: FooterColumnsProps) {
                                 href={href()}
                                 variant='secondary'
                                 quiet
-                                class={colours().link}
+                                class={colors().link}
                               >
                                 {link.label}
                               </Link>

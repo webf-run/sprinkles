@@ -20,7 +20,7 @@ export default function Example() {
           ],
           action: { label: 'Book a tour', href: '#tour' },
           credit: {
-            text: 'Julian Lupyan · CC0 · colour-graded',
+            text: 'Julian Lupyan · CC0 · color-graded',
             href: 'https://commons.wikimedia.org/wiki/File:Ivy_Covered_Building_in_the_Princeton_University_Campus,_New_Jersey.jpg',
           },
         },

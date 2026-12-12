@@ -1,5 +1,5 @@
 /*
- * Semantic colours: colour with meaning. The roles (accent, neutral, the
+ * Semantic colors: color with meaning. The roles (accent, neutral, the
  * status roles, highlight), surfaces, text, borders, focus rings and
  * bands. Components and blocks use these.
  *
@@ -115,7 +115,7 @@
     var(--color-blue-369)
   );
 
-  /* Neutral: emphasis without colour */
+  /* Neutral: emphasis without color */
   --color-neutral: light-dark(var(--color-gray-834), var(--color-gray-126));
   --color-neutral-hover: light-dark(
     var(--color-gray-941),

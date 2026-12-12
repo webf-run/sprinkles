@@ -13,14 +13,14 @@ export type Size = 's' | 'm' | 'l' | 'xl';
 export type Role =
   'accent' | 'neutral' | 'informative' | 'positive' | 'notice' | 'negative';
 
-/** Colours for labels that carry no meaning. */
+/** Colors for labels that carry no meaning. */
 export type Categorical =
   'seafoam' | 'indigo' | 'purple' | 'fuchsia' | 'yellow';
 
-/** How strongly a colour is applied. */
+/** How strongly a color is applied. */
 export type FillStyle = 'bold' | 'subtle' | 'outline';
 
-/** For controls placed over photos or colour: ignore the theme, use white or black. */
+/** For controls placed over photos or color: ignore the theme, use white or black. */
 export type StaticColor = 'white' | 'black';
 
 /** Height of a control at each size. */
@@ -97,7 +97,7 @@ export const FocusWithinRing =
  */
 export const ControlReset = 'box-border m-0 font-inherit';
 
-/** Colour transitions for interactive states; nothing moves when the user asks for less motion. */
+/** Color transitions for interactive states; nothing moves when the user asks for less motion. */
 export const Transition =
   'motion-safe:transition-colors motion-safe:duration-100 motion-safe:ease-standard';
 

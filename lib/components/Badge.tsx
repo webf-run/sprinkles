@@ -9,7 +9,7 @@ import { cn } from '../utils';
 export type BadgeVariant = Tone;
 
 /**
- * `bold`, `subtle` and `outline` show the variant's colour. `quiet` is a
+ * `bold`, `subtle` and `outline` show the variant's color. `quiet` is a
  * grey hairline and muted text whatever the variant: a descriptor (a
  * programme, a skill), not a status.
  */
@@ -59,11 +59,11 @@ const IconSizes: Record<Size, string> = {
 };
 
 export interface BadgeProps {
-  /** A semantic role, `highlight`, or a categorical colour. `quiet` badges ignore it. */
+  /** A semantic role, `highlight`, or a categorical color. `quiet` badges ignore it. */
   variant?: BadgeVariant;
   fillStyle?: BadgeFillStyle;
   size?: Size;
-  /** Over photos or colour: white or black regardless of the theme. */
+  /** Over photos or color: white or black regardless of the theme. */
   staticColor?: StaticColor;
   icon?: Component<{ class?: string; 'aria-hidden'?: boolean | 'true' }>;
   class?: string;
@@ -78,7 +78,7 @@ export interface BadgeProps {
 export function Badge(props: BadgeProps) {
   const fill = () => props.fillStyle ?? 'subtle';
   const size = () => props.size ?? 'm';
-  const colour = () => {
+  const color = () => {
     if (props.staticColor) return StaticFills[props.staticColor][fill()];
     const style = fill();
     return style === 'quiet'
@@ -90,7 +90,7 @@ export function Badge(props: BadgeProps) {
     <span
       class={cn(
         badge({ size: size(), fillStyle: fill() }),
-        colour(),
+        color(),
         props.class
       )}
     >

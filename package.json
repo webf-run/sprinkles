@@ -56,7 +56,7 @@
     "theme/cli.js",
     "theme/generate.js",
     "theme/components.js",
-    "theme/colour.js",
+    "theme/color.js",
     "theme/spectrum.json",
     "theme/default.json"
   ],
@@ -102,7 +102,7 @@
     "@astrojs/solid-js": "^7.0.2",
     "@astrojs/starlight": "^0.43.1",
     "@astrojs/starlight-tailwind": "^5.0.0",
-    "@fontsource-variable/ibm-plex-sans": "^5.2.8",
+    "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@tailwindcss/cli": "^4.3.2",
     "@tailwindcss/vite": "^4.3.3",

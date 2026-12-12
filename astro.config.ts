@@ -17,6 +17,12 @@ export default defineConfig({
   site: 'https://sprinkles.webf.run',
   trailingSlash: 'never',
 
+  // Old URLs of renamed pages, so published links keep working.
+  redirects: {
+    '/styling/semantic-tokens': '/styling/design-tokens',
+    '/styling/colour': '/styling/color',
+  },
+
   integrations: [
     solid(),
     starlight({

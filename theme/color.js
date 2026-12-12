@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Colour maths shared by the theme generator and `pnpm check:tokens`: WCAG
+ * Color maths shared by the theme generator and `pnpm check:tokens`: WCAG
  * 2.2 contrast, OKLCH and CIELAB lightness.
  */
 
@@ -16,28 +16,28 @@ export function hex(channels) {
   return `#${channels.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
 }
 
-/** Relative luminance. @param {string} colour */
-export function luminance(colour) {
-  const [r, g, b] = rgb(colour).map((c) => {
+/** Relative luminance. @param {string} color */
+export function luminance(color) {
+  const [r, g, b] = rgb(color).map((c) => {
     const v = c / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** Contrast ratio of two colours, 1–21. @param {string} a @param {string} b */
+/** Contrast ratio of two colors, 1–21. @param {string} a @param {string} b */
 export function contrast(a, b) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
 
 /**
- * `colour` laid over `base` at `alpha`, as one colour: what a translucent
+ * `color` laid over `base` at `alpha`, as one color: what a translucent
  * scrim looks like over a photo.
- * @param {string} colour @param {string} base @param {number} alpha
+ * @param {string} color @param {string} base @param {number} alpha
  */
-export function over(colour, base, alpha) {
-  const top = rgb(colour);
+export function over(color, base, alpha) {
+  const top = rgb(color);
   const bottom = rgb(base);
   return hex(top.map((c, i) => c * alpha + bottom[i] * (1 - alpha)));
 }
@@ -51,12 +51,12 @@ const toGamma = (c) =>
   c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055;
 
 /**
- * OKLCH of a colour: lightness 0–1, chroma, hue in degrees (0 when grey).
+ * OKLCH of a color: lightness 0–1, chroma, hue in degrees (0 when grey).
  * Björn Ottosson's OKLab, https://bottosson.github.io/posts/oklab/.
- * @param {string} colour
+ * @param {string} color
  */
-export function oklch(colour) {
-  const [r, g, b] = rgb(colour).map((c) => toLinear(c / 255));
+export function oklch(color) {
+  const [r, g, b] = rgb(color).map((c) => toLinear(c / 255));
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
   const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
@@ -69,7 +69,7 @@ export function oklch(colour) {
 }
 
 /**
- * The colour at an OKLCH point, and whether it lies outside sRGB (in which
+ * The color at an OKLCH point, and whether it lies outside sRGB (in which
  * case the hex is clipped to it).
  * @param {number} L @param {number} C @param {number} H
  */
@@ -91,9 +91,9 @@ export function fromOklch(L, C, H) {
   return { hex: hex(channels), clipped };
 }
 
-/** CIELAB lightness L*, 0 (black) to 100 (white). @param {string} colour */
-export function lightness(colour) {
-  const y = luminance(colour);
+/** CIELAB lightness L*, 0 (black) to 100 (white). @param {string} color */
+export function lightness(color) {
+  const y = luminance(color);
   return y > 216 / 24389 ? 116 * Math.cbrt(y) - 16 : (24389 / 27) * y;
 }
 

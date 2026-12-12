@@ -54,7 +54,7 @@ export interface CtaSectionProps {
 /** A full-width band that asks for one action: eyebrow, title, description and buttons. */
 export function CtaSection(props: CtaSectionProps) {
   const surface = () => props.surface ?? 'inverse';
-  const colours = () => Surfaces[surface()];
+  const colors = () => Surfaces[surface()];
   // White text and controls on either dark band.
   const onBand = () => surface() === 'inverse' || surface() === 'accent';
   const titleId = `cta-section-${createUniqueId()}`;
@@ -62,7 +62,7 @@ export function CtaSection(props: CtaSectionProps) {
   return (
     <section
       aria-labelledby={titleId}
-      class={cn('w-full', colours().root, props.class)}
+      class={cn('w-full', colors().root, props.class)}
     >
       <div class='mx-auto box-border flex w-full max-w-4xl flex-col items-center px-4 py-section text-center sm:px-6'>
         <Show when={props.eyebrow}>
@@ -75,7 +75,7 @@ export function CtaSection(props: CtaSectionProps) {
           id={titleId}
           class={cn(
             'm-0 font-heading text-display font-title text-balance',
-            colours().title
+            colors().title
           )}
         >
           {props.title}
@@ -85,7 +85,7 @@ export function CtaSection(props: CtaSectionProps) {
           <p
             class={cn(
               'm-0 mt-5 max-w-2xl text-fluid-lg text-pretty',
-              colours().description
+              colors().description
             )}
           >
             {props.description}

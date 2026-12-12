@@ -26,7 +26,7 @@ export default function Example() {
         },
         {
           src: '/images/cc/restaurant.jpg',
-          alt: 'A table laid with colourful salads and shared plates in a bright dining room',
+          alt: 'A table laid with colorful salads and shared plates in a bright dining room',
           badge: 'Sundays',
           title: 'Long-table lunches',
           description:

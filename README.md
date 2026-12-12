@@ -19,9 +19,9 @@ and hydration. It needs Solid 1.9, and your bundler must compile Solid JSX
 from dependencies: the Solid plugins for Astro, SolidStart, Vite and Rsbuild
 do this out of the box.
 
-Colours use CSS `light-dark()`, so build for Chrome and Edge 123, Firefox 128
+Colors use CSS `light-dark()`, so build for Chrome and Edge 123, Firefox 128
 and Safari 17.5 or later. Vite 8 and Rsbuild target older browsers by
-default and rewrite `light-dark()`, which breaks every colour; see
+default and rewrite `light-dark()`, which breaks every color; see
 [Installation](https://sprinkles.webf.run/getting-started/installation#build-for-current-browsers).
 
 ## Styles

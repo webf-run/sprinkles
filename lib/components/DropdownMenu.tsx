@@ -25,7 +25,7 @@ export interface DropdownMenuItem {
   icon?: IconComponent;
   /** A keyboard shortcut to show, such as `⌘D`. Display only: bind it yourself. */
   shortcut?: string;
-  /** Destructive: negative colour. */
+  /** Destructive: negative color. */
   negative?: boolean;
   disabled?: boolean;
   /** Runs when this item is chosen, before the menu's `onSelect`. */

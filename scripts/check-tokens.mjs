@@ -3,14 +3,14 @@
  * Guards the design-token rules (doc/design-tokens.md):
  *   1. no component / feature words in token names;
  *   2. no two tokens with the same literal value inside one category;
- *   3. no palette primitive that shadows one of Tailwind's own colours
+ *   3. no palette primitive that shadows one of Tailwind's own colors
  *      (`red-600` would silently restyle an app's `bg-red-600`);
  *   4. WCAG 2.2 AA contrast for every text/background pair the roles define
  *      (4.5:1), and 3:1 for control borders and the focus rings, in the light
  *      AND the dark scheme: a `light-dark(a, b)` value is checked as `a`,
  *      then as `b`. White text over a photo is checked on the scrim at 56%
  *      over a white photo, the least the blocks lay over one. Component
- *      colour tokens (theme/components.js) are checked against what sits on
+ *      color tokens (theme/components.js) are checked against what sits on
  *      them, as a theme sets them or through their fallbacks;
  *   5. a theme file sets only Sprinkles' tokens, and its title roles,
  *      corners and component tokens name primitives and semantic tokens,
@@ -30,7 +30,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { contrast, isHex, over } from '../theme/colour.js';
+import { contrast, isHex, over } from '../theme/color.js';
 import { ComponentPairs, componentToken } from '../theme/components.js';
 
 const args = process.argv.slice(2);
@@ -97,7 +97,7 @@ for (const file of files.flatMap(tokenFiles)) {
       fail(`${file}: "${name}" contains a component/feature word`);
     if (TAILWIND_HUES.test(name)) {
       fail(
-        `${file}: "${name}" shadows Tailwind's own colour of that name; pick another shade number`
+        `${file}: "${name}" shadows Tailwind's own color of that name; pick another shade number`
       );
     }
   }
@@ -194,8 +194,8 @@ function pairs() {
     for (const fill of [role, `${role}-hover`, `${role}-down`])
       list.push([`${role}-foreground`, fill, 4.5]);
     list.push([`${role}-subtle-foreground`, `${role}-subtle`, 4.5]);
-    // A role's colour is also text on every surface, and so is its quiet
-    // text colour (Timeline labels, outline badges).
+    // A role's color is also text on every surface, and so is its quiet
+    // text color (Timeline labels, outline badges).
     for (const surface of SURFACES) {
       list.push([role, surface, 4.5]);
       list.push([`${role}-subtle-foreground`, surface, 4.5]);
@@ -208,11 +208,11 @@ function pairs() {
   list.push(['highlight-subtle-foreground', 'highlight-subtle', 4.5]);
   list.push(['highlight', 'surface-inverse', 4.5]);
 
-  for (const colour of CATEGORICAL) {
-    list.push([`${colour}-foreground`, colour, 4.5]);
-    list.push([`${colour}-subtle-foreground`, `${colour}-subtle`, 4.5]);
+  for (const color of CATEGORICAL) {
+    list.push([`${color}-foreground`, color, 4.5]);
+    list.push([`${color}-subtle-foreground`, `${color}-subtle`, 4.5]);
     for (const surface of SURFACES)
-      list.push([`${colour}-subtle-foreground`, surface, 4.5]);
+      list.push([`${color}-subtle-foreground`, surface, 4.5]);
   }
 
   for (const text of TEXT) {
@@ -233,8 +233,8 @@ function pairs() {
   return list;
 }
 
-/** A component token's colour in one scheme, through its fallback; null when unset with none, or transparent. */
-function resolveColour(tokens, name, scheme) {
+/** A component token's color in one scheme, through its fallback; null when unset with none, or transparent. */
+function resolveColor(tokens, name, scheme) {
   const component = componentToken(name);
   if (!component) return resolve(tokens, `--color-${name}`, scheme);
   const value = tokens.get(`--${name}`);
@@ -248,12 +248,12 @@ function resolveColour(tokens, name, scheme) {
 function checkComponentPairs(label, tokens, scheme) {
   let checked = 0;
   for (const [fg, bg, min] of ComponentPairs) {
-    const a = resolveColour(tokens, fg, scheme);
-    const b = resolveColour(tokens, bg, scheme);
+    const a = resolveColor(tokens, fg, scheme);
+    const b = resolveColor(tokens, bg, scheme);
     if (!a || !b) continue;
     if (!isHex(a) || !isHex(b)) {
       fail(
-        `${label}: can't check ${fg} on ${bg} (${a} / ${b}); use hex colours`
+        `${label}: can't check ${fg} on ${bg} (${a} / ${b}); use hex colors`
       );
       continue;
     }
@@ -290,7 +290,7 @@ function checkScheme(label, tokens, scheme) {
 
     if (!isHex(a) || !isHex(b)) {
       fail(
-        `${label}: can't check ${fg} on ${bg} (${a} / ${b}); use hex colours`
+        `${label}: can't check ${fg} on ${bg} (${a} / ${b}); use hex colors`
       );
       continue;
     }

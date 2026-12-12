@@ -46,7 +46,7 @@ interface SwitchState {
   emphasized?: boolean;
 }
 
-/** Track and thumb colours for one state; hover and press come from the row (`group/switch`). */
+/** Track and thumb colors for one state; hover and press come from the row (`group/switch`). */
 function switchTone(state: SwitchState): { track: string; thumb: string } {
   if (state.disabled) {
     return state.on
@@ -104,7 +104,7 @@ export interface SwitchProps extends FieldOptions {
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
-  /** Fills the track with the accent colour when on, instead of neutral. */
+  /** Fills the track with the accent color when on, instead of neutral. */
   emphasized?: boolean;
   /** Submitted with a plain form while on. */
   name?: string;

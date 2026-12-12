@@ -83,7 +83,7 @@ interface BoxState {
 }
 
 /**
- * The box's colours for one state. Chosen here rather than with stacked
+ * The box's colors for one state. Chosen here rather than with stacked
  * variants, so checked, invalid and disabled never fight over CSS order.
  * Hover and press come from the row (`group/checkbox`).
  */
@@ -117,7 +117,7 @@ export interface CheckboxProps extends FieldOptions {
   /** Shows a dash: some, but not all, of the things it stands for are checked. Wins over `checked`. */
   indeterminate?: boolean;
   onCheckedChange?: (checked: boolean) => void;
-  /** Fills a checked box with the accent colour instead of neutral, for checkboxes that should stand out. */
+  /** Fills a checked box with the accent color instead of neutral, for checkboxes that should stand out. */
   emphasized?: boolean;
   /** Submitted with a plain form while checked. */
   name?: string;

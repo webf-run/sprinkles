@@ -58,7 +58,7 @@ function baseFiles() {
     ],
     'semantic.css': [
       header([
-        `Semantic colours: colour with meaning. The roles (accent, neutral, the`,
+        `Semantic colors: color with meaning. The roles (accent, neutral, the`,
         `status roles, highlight), surfaces, text, borders, focus rings and`,
         `bands. Components and blocks use these.`,
       ]),
@@ -66,8 +66,8 @@ function baseFiles() {
     ],
     'categorical.css': [
       header([
-        `Categorical colours: colour as a label. They tell categories apart and`,
-        `carry no meaning; when colour means something, use a semantic role.`,
+        `Categorical colors: color as a label. They tell categories apart and`,
+        `carry no meaning; when color means something, use a semantic role.`,
       ]),
       theme(base.categorical),
     ],

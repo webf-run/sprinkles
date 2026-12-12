@@ -5,7 +5,7 @@ export default function Example() {
   return (
     <Field
       class='max-w-sm'
-      label='Theme colour'
+      label='Theme color'
       description='Used for links and buttons on this site.'
     >
       <ArkField.Input

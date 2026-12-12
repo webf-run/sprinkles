@@ -14,7 +14,7 @@ import { Eyebrow } from './Eyebrow';
  * - `accent`: the accent band (`surface-accent`).
  * - `muted`: the quiet band (`surface-quiet`).
  *
- * The exact colours come from the theme, so a site restyles them without
+ * The exact colors come from the theme, so a site restyles them without
  * changing this prop.
  */
 export type HeroBannerSurface = 'inverse' | 'accent' | 'muted';
@@ -43,7 +43,7 @@ interface Look {
   body: string;
   /** Fades from the band over the photo. `strip` is the small-screen fade for centred copy. */
   scrim: { overlay: string; soft: string; split: string; strip: string };
-  /** A pool of the band's colour behind centred copy. */
+  /** A pool of the band's color behind centred copy. */
   pool: string;
   action: { variant?: ButtonVariant; staticColor?: StaticColor };
   /** The eyebrow sits on a dark band. */
@@ -70,7 +70,7 @@ export interface HeroBannerProps {
   description?: string;
   primaryAction: HeroBannerAction;
   secondaryAction?: HeroBannerAction;
-  /** The colour laid over the photo behind the copy: dark (`inverse`, default), brand (`accent`) or pale (`muted`). */
+  /** The color laid over the photo behind the copy: dark (`inverse`, default), brand (`accent`) or pale (`muted`). */
   surface?: HeroBannerSurface;
   align?: HeroBannerAlign;
   contentSide?: HeroBannerContentSide;
@@ -86,7 +86,7 @@ export interface HeroBannerProps {
 }
 
 /*
- * Colours are semantic tokens, so a theme restyles the banners. `scheme-light`
+ * Colors are semantic tokens, so a theme restyles the banners. `scheme-light`
  * keeps a banner the same in a dark page, like a photo.
  *
  * The copy sits on a scrim at least 90% opaque, or on the plain band in a

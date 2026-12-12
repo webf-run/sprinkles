@@ -14,9 +14,9 @@ import {
  * - `outline` (default): a card on the raised surface with a quiet border,
  *   flat or raised as the theme says; the tone shows in the icon chip only.
  * - `subtle`: the card itself is tinted.
- * - `bold`: a solid card in the tone, with its foreground colour.
+ * - `bold`: a solid card in the tone, with its foreground color.
  *
- * Text colour is set on the card and inherited, so a site can recolour a
+ * Text color is set on the card and inherited, so a site can recolor a
  * card's text with one class.
  */
 export function cardSurface(tone: Tone, fillStyle: FillStyle): string {

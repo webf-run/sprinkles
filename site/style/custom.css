@@ -9,7 +9,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
-@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/figtree';
 @import '@fontsource-variable/jetbrains-mono';
 
 @import '../../lib/theme.css';
@@ -35,7 +35,7 @@
 /* Starlight reads its UI and code fonts from these. */
 @theme {
   --font-sans:
-    'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif,
+    'Figtree Variable', ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   --font-mono:
@@ -213,7 +213,7 @@ body {
   border-top: 1px solid var(--doc-code-border);
 
   /* Shiki's "css-variables" theme reads these instead of shipping its own
-     bundled theme, so the code panel follows the `--doc-code-*` colours
+     bundled theme, so the code panel follows the `--doc-code-*` colors
      above and so the docs' light/dark toggle. */
   --astro-code-foreground: var(--doc-code-foreground);
   --astro-code-background: transparent;

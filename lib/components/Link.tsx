@@ -15,7 +15,7 @@ const link = cva(
       variant: {
         /** Stands out from the text around it. */
         accent: 'text-accent hover:text-accent-hover active:text-accent-down',
-        /** Takes the colour of the text around it. */
+        /** Takes the color of the text around it. */
         secondary: 'text-inherit',
       },
       staticColor: {

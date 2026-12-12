@@ -32,7 +32,7 @@ export interface IconTileProps {
 
 /** A rounded square holding a decorative icon, e.g. beside an announcement. */
 export function IconTile(props: IconTileProps) {
-  const colour = () =>
+  const color = () =>
     props.variant === 'inverse'
       ? 'bg-surface-inverse text-foreground-inverse'
       : ToneFill[toTone(props.variant)][props.fillStyle ?? 'bold'];
@@ -40,7 +40,7 @@ export function IconTile(props: IconTileProps) {
   return (
     <span
       aria-hidden='true'
-      class={cn(tile({ size: props.size }), colour(), props.class)}
+      class={cn(tile({ size: props.size }), color(), props.class)}
     >
       <Dynamic component={props.icon} />
     </span>

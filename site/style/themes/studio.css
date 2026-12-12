@@ -11,7 +11,7 @@
   --color-accent-subtle: light-dark(#f7f1eb, #302c27);
   --color-accent-subtle-foreground: light-dark(#9d174d, #f26c94);
 
-  /* Neutral: emphasis without colour */
+  /* Neutral: emphasis without color */
   --color-neutral: light-dark(#2d2824, #dfdad4);
   --color-neutral-hover: light-dark(#16120e, #f7f1eb);
   --color-neutral-subtle: light-dark(#eee9e3, #3d3934);

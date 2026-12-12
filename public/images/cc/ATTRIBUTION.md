@@ -7,7 +7,7 @@ credit for the CC BY photos they use.
 
 Every file in this directory is used by a HeroBanner example, and the
 BentoGrid examples reuse some of them. Photos were resized (at most 1,920 px
-wide) and JPEG-compressed for web delivery; their colours were not altered
+wide) and JPEG-compressed for web delivery; their colors were not altered
 unless a derivative row says otherwise.
 
 ## Source photographs
@@ -29,10 +29,10 @@ derivatives are not mistaken for unmodified originals.
 
 | File                     | Based on                                                                                                                                                                                                       | Changes                                                                                  |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `cool-campus.jpg`        | [Ivy Covered Building in the Princeton University Campus, New Jersey](https://commons.wikimedia.org/wiki/File:Ivy_Covered_Building_in_the_Princeton_University_Campus,_New_Jersey.jpg), Julian Lupyan, CC0 1.0 | Cool colour grade; resized and compressed for web.                                       |
-| `cool-finance.jpg`       | [Denver Skyline at Blue Hour](https://commons.wikimedia.org/wiki/File:Denver_Skyline_at_Blue_Hour.jpg), Brian Papantonio, CC BY 2.0                                                                            | Cool colour grade; resized and compressed for web.                                       |
-| `cool-forest-lake.jpg`   | [View of lake in forest](https://commons.wikimedia.org/wiki/File:View_of_lake_in_forest.jpg), mirobo, CC0 1.0                                                                                                  | Cool colour grade; resized and compressed for web.                                       |
-| `cool-mountain-lake.jpg` | [Mountain lake and a clear blue sky](<https://commons.wikimedia.org/wiki/File:Mountain_lake_and_a_clear_blue_sky_(54844909972).jpg>), AS Photography / WDnet Studio Creation, CC BY 4.0                        | Cool colour grade; resized and compressed for web.                                       |
+| `cool-campus.jpg`        | [Ivy Covered Building in the Princeton University Campus, New Jersey](https://commons.wikimedia.org/wiki/File:Ivy_Covered_Building_in_the_Princeton_University_Campus,_New_Jersey.jpg), Julian Lupyan, CC0 1.0 | Cool color grade; resized and compressed for web.                                        |
+| `cool-finance.jpg`       | [Denver Skyline at Blue Hour](https://commons.wikimedia.org/wiki/File:Denver_Skyline_at_Blue_Hour.jpg), Brian Papantonio, CC BY 2.0                                                                            | Cool color grade; resized and compressed for web.                                        |
+| `cool-forest-lake.jpg`   | [View of lake in forest](https://commons.wikimedia.org/wiki/File:View_of_lake_in_forest.jpg), mirobo, CC0 1.0                                                                                                  | Cool color grade; resized and compressed for web.                                        |
+| `cool-mountain-lake.jpg` | [Mountain lake and a clear blue sky](<https://commons.wikimedia.org/wiki/File:Mountain_lake_and_a_clear_blue_sky_(54844909972).jpg>), AS Photography / WDnet Studio Creation, CC BY 4.0                        | Cool color grade; resized and compressed for web.                                        |
 | `clinic-doorway.jpg`     | [Doctor greeting a patient in clinic room two](https://commons.wikimedia.org/wiki/File:Doctor_greeting_a_patient_in_clinic_room_two.jpg), Shixart1985, CC BY 2.0                                               | Cropped from the portrait original to 4:3 and resized to 1,920 px wide; JPEG-compressed. |
 
 ## Pexels photos

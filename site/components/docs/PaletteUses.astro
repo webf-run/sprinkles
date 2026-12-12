@@ -1,7 +1,7 @@
 ---
-// What a set of palette colours is used for, with the colour each use takes
+// What a set of palette colors is used for, with the color each use takes
 // in light and dark mode. Names are checked against
-// lib/tokens/primitives.css, so a renamed colour fails the build.
+// lib/tokens/primitives.css, so a renamed color fails the build.
 import css from '../../../lib/tokens/primitives.css?raw';
 
 interface Row {
@@ -24,7 +24,7 @@ const palette = new Map(
 
 const hex = (name: string) => {
   const value = palette.get(name);
-  if (!value) throw new Error(`PaletteUses: no palette colour ${name}`);
+  if (!value) throw new Error(`PaletteUses: no palette color ${name}`);
   return value;
 };
 ---

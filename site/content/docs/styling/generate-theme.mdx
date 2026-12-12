@@ -10,19 +10,19 @@ import ExampleBlock from '../../../playground/ExampleBlock.astro';
 import PreviewOutput from '../../../examples/theme/preview.eg.tsx';
 import previewCode from '../../../examples/theme/preview.eg.tsx?raw';
 
-In [How colour works](/styling/colour), we saw that every component reads
-its colours from tokens, and that each colour token holds one colour for
+In [How color works](/styling/color), we saw that every component reads
+its colors from tokens, and that each color token holds one color for
 light mode and one for dark mode. A theme is a CSS file that sets those
 tokens, along with the ones for fonts, corners and spacing. On this page,
 we'll generate one with the `sprinkles theme` command.
 
-You give the command a short JSON file of brand decisions: an accent colour
-(your brand colour), a highlight colour (a bright second colour for the
+You give the command a short JSON file of brand decisions: an accent color
+(your brand color), a highlight color (a bright second color for the
 call-to-action button on the dark band, the dark background behind heroes
 and footers), how warm the greys are, the fonts, and a few more. It writes
 every token those decisions change, in light and dark mode, and picks every
-colour so that text on it is readable, to WCAG 2.2 AA contrast. You pick two
-colours, and the command picks all the others. You can also
+color so that text on it is readable, to WCAG 2.2 AA contrast. You pick two
+colors, and the command picks all the others. You can also
 [write a theme by hand](/styling/theme), but most sites never need to.
 
 Switch the **Theme** menu in the header between Sprinkles and Studio to see
@@ -69,20 +69,20 @@ command again; don't edit the CSS by hand.
 Every input is optional. One you leave out keeps Sprinkles' default, and the
 generated file sets only the tokens that differ from the default theme.
 
-| Input        | Type                                                       | Default                        | What it changes                                                                                                                                          |
-| ------------ | ---------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `accent`     | hex colour                                                 | `#3b63fb`                      | Your brand colour: links, accent buttons, selected states, the focus ring, and the accent band (a full-width section in this colour).                    |
-| `highlight`  | hex colour                                                 | `#ffa213`                      | A bright second colour, used only for the call-to-action button on the dark band (`<Button variant='highlight'>`).                                       |
-| `neutral`    | `'pure' \| 'warm' \| 'cool'`                               | `'pure'`                       | The greys of backgrounds, text and borders: Spectrum's pure greys, or slightly warm or cool ones.                                                        |
-| `inverse`    | `'neutral' \| 'accent'`                                    | `'neutral'`                    | The dark band, the full-width dark background behind heroes, calls to action and footers: near black, or a deep shade of your accent.                    |
-| `scrim`      | hex colour                                                 | `#000000`                      | The see-through colour laid over a photo so the text on it stays readable. It must be near black.                                                        |
-| `fonts`      | `{ heading?: string, body?: string }`                      | Georgia, Inter                 | `heading` sets `--font-heading`, used for headings in Sprinkles' blocks. `body` sets `--font-body`, which you apply yourself (see below).                |
-| `radius`     | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'2xl'`                        | How round cards are. Every other corner, from fields to dialogs, grows or shrinks in proportion.                                                         |
-| `cards`      | `'flat' \| 'raised'`                                       | `'flat'`                       | Flat cards are set off by a border; raised cards also cast a soft shadow.                                                                                |
-| `density`    | `'compact' \| 'default' \| 'roomy'`                        | `'default'`                    | The space above and below a section (`py-section`), which grows with the screen width from phone to desktop.                                             |
-| `type`       | `{ display?, title?, titleWeight? }`                       | `'5xl'`, `'3xl'`, `'semibold'` | The size of hero titles, the size of smaller titles such as a CTA card's, and how bold titles are. See [Semantic tokens](/styling/semantic-tokens#type). |
-| `corners`    | `{ control?, surface? }`                                   | `'lg'`, `'2xl'`                | Which step of the radius scale controls and cards use, or `'full'` for pill-shaped controls.                                                             |
-| `components` | token names and values                                     | none                           | One component that should look different. See [Customization](/styling/customization#component-tokens).                                                  |
+| Input        | Type                                                       | Default                        | What it changes                                                                                                                                      |
+| ------------ | ---------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accent`     | hex color                                                  | `#3b63fb`                      | Your brand color: links, accent buttons, selected states, the focus ring, and the accent band (a full-width section in this color).                  |
+| `highlight`  | hex color                                                  | `#ffa213`                      | A bright second color, used only for the call-to-action button on the dark band (`<Button variant='highlight'>`).                                    |
+| `neutral`    | `'pure' \| 'warm' \| 'cool'`                               | `'pure'`                       | The greys of backgrounds, text and borders: Spectrum's pure greys, or slightly warm or cool ones.                                                    |
+| `inverse`    | `'neutral' \| 'accent'`                                    | `'neutral'`                    | The dark band, the full-width dark background behind heroes, calls to action and footers: near black, or a deep shade of your accent.                |
+| `scrim`      | hex color                                                  | `#000000`                      | The see-through color laid over a photo so the text on it stays readable. It must be near black.                                                     |
+| `fonts`      | `{ heading?: string, body?: string }`                      | Georgia, Inter                 | `heading` sets `--font-heading`, used for headings in Sprinkles' blocks. `body` sets `--font-body`, which you apply yourself (see below).            |
+| `radius`     | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'2xl'`                        | How round cards are. Every other corner, from fields to dialogs, grows or shrinks in proportion.                                                     |
+| `cards`      | `'flat' \| 'raised'`                                       | `'flat'`                       | Flat cards are set off by a border; raised cards also cast a soft shadow.                                                                            |
+| `density`    | `'compact' \| 'default' \| 'roomy'`                        | `'default'`                    | The space above and below a section (`py-section`), which grows with the screen width from phone to desktop.                                         |
+| `type`       | `{ display?, title?, titleWeight? }`                       | `'5xl'`, `'3xl'`, `'semibold'` | The size of hero titles, the size of smaller titles such as a CTA card's, and how bold titles are. See [Design tokens](/styling/design-tokens#type). |
+| `corners`    | `{ control?, surface? }`                                   | `'lg'`, `'2xl'`                | Which step of the radius scale controls and cards use, or `'full'` for pill-shaped controls.                                                         |
+| `components` | token names and values                                     | none                           | One component that should look different. See [Customization](/styling/customization#component-tokens).                                              |
 
 Fonts are font stacks: `"'Merriweather', Georgia, serif"`. Sprinkles doesn't
 load fonts; load yours with `@font-face`, a font service or Fontsource.
@@ -116,10 +116,10 @@ for. This is part of Studio's:
 }
 ```
 
-The colours are hex values, written straight into the tokens. Unlike
-Sprinkles' default theme, a generated theme doesn't give its colours names
+The colors are hex values, written straight into the tokens. Unlike
+Sprinkles' default theme, a generated theme doesn't give its colors names
 in a palette.
-[How colour works](/styling/colour#your-theme-brings-its-own-colours)
+[How color works](/styling/color#your-theme-brings-its-own-colors)
 explains the difference.
 
 Import it after Sprinkles' styles, and keep it outside any `@layer`.
@@ -145,55 +145,55 @@ Load both.
 
 ## Light and dark
 
-Every colour the generator writes has a light and a dark value, so your theme
-works in both, as [How colour works](/styling/colour) explains. `color-scheme` on `<html>` picks which one shows; light is the
+Every color the generator writes has a light and a dark value, so your theme
+works in both, as [How color works](/styling/color) explains. `color-scheme` on `<html>` picks which one shows; light is the
 default (see [Turn on dark mode](/getting-started/installation#turn-on-dark-mode)).
 
-A few colours don't change between light and dark: the dark band, the accent
-band, the scrim over photos, and the highlight colour.
+A few colors don't change between light and dark: the dark band, the accent
+band, the scrim over photos, and the highlight color.
 
 To let visitors choose light or dark and remember their choice, see
 [Let visitors choose](/getting-started/installation#let-visitors-choose).
 
-## Colour
+## Color
 
-### How the generator picks colours
+### How the generator picks colors
 
-For each colour you give, the generator builds a ramp: 16 shades of that
-colour from light to dark, spaced like Adobe Spectrum 2's palette. If your
-colour is one of Spectrum's own, it uses Spectrum's shades. Each token then
-gets the shade closest to your colour that has enough contrast against every
+For each color you give, the generator builds a ramp: 16 shades of that
+color from light to dark, spaced like Adobe Spectrum 2's palette. If your
+color is one of Spectrum's own, it uses Spectrum's shades. Each token then
+gets the shade closest to your color that has enough contrast against every
 background it appears on: 4.5:1 for text, 3:1 for focus rings.
 
 - Your accent is used exactly as you gave it if it has enough contrast on the
   page, on the quiet band and on cards, and white text on it is readable too.
   If not, the generator moves it to the nearest darker shade that passes, so
-  a pale pink comes back as a deeper rose. Its hover and pressed colours are
+  a pale pink comes back as a deeper rose. Its hover and pressed colors are
   the next shades along.
 - The highlight moves to a lighter shade if it doesn't stand out on the dark
   band, and gets dark or white text, whichever is readable on its normal,
-  hover and pressed colours.
+  hover and pressed colors.
 - Sprinkles' blocks lay the scrim over photos at 56% opacity or more. The
   generator tests the worst case, your scrim at 56% over a white photo, and
   white text on that must reach 4.5:1. If it doesn't, the generator stops
-  with an error instead of quietly changing your colour.
+  with an error instead of quietly changing your color.
 - An unknown input, or a value of the wrong kind, also stops the generator
   with an error that names it.
 
-### Colour rules
+### Color rules
 
-The generator gives you readable colours. These guidelines, for your own
+The generator gives you readable colors. These guidelines, for your own
 pages as much as for Sprinkles', keep a site from looking busy:
 
 - Keep backgrounds grey. Don't decorate with pale tints such as lilac, peach
   or cream; `neutral` only makes the greys slightly warm or cool.
-- Use the accent colour for links, accent buttons and selected states, and
+- Use the accent color for links, accent buttons and selected states, and
   for the accent band if you want one, but not as decoration.
-- Use the highlight colour only on the dark band, never on the page's normal
+- Use the highlight color only on the dark band, never on the page's normal
   background.
-- Give a label a colour only when the colour means something: a coloured
+- Give a label a color only when the color means something: a colored
   [Badge](/feedback/badge) for a real status, the
-  [categorical colours](/styling/semantic-tokens#categorical-colours) for real
+  [categorical colors](/styling/design-tokens#categorical-colors) for real
   categories, and Badge's `fillStyle='quiet'` for labels that only describe.
 - Keep things flat. Only layers that float above the page, such as menus and
   dialogs, cast shadows, unless your theme sets `"cards": "raised"`.
@@ -304,26 +304,26 @@ document.documentElement.dataset.brand = 'studio';
 delete document.documentElement.dataset.brand;
 ```
 
-The theme and the colour mode are separate choices, as
-[Themes and colour modes](/styling/theme#themes-and-colour-modes) explains:
+The theme and the color mode are separate choices, as
+[Themes and color modes](/styling/theme#themes-and-color-modes) explains:
 `data-brand` picks the theme, and `color-scheme` picks whether it shows
 light or dark. Set the attribute in the same inline script in `<head>` that
-sets the colour mode, as [Let visitors choose](/getting-started/installation#let-visitors-choose)
+sets the color mode, as [Let visitors choose](/getting-started/installation#let-visitors-choose)
 shows, so a returning visitor gets their theme before the page appears. This
 site does the same, with an attribute it calls `data-sprinkles-theme`.
 
 ## Troubleshooting
 
-| Problem                                                         | Cause and fix                                                                                                                                                                    |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nothing changes                                                 | Your theme file is inside a CSS `@layer`, where Sprinkles' tokens beat it. Keep it outside any layer.                                                                            |
-| My edits to `site-theme.css` are gone                           | It's generated. Change `theme.json` and run `sprinkles theme` again.                                                                                                             |
-| The accent is darker than the brand colour                      | The brand colour doesn't reach 4.5:1 on every background it sits on, so the generator moved it to the nearest shade that does.                                                   |
-| `scrim: … under 4.5:1`                                          | Pick a darker scrim; near black with a hint of the brand works.                                                                                                                  |
-| The page is light though dark values are there                  | Set `color-scheme` on `<html>`, for example `light dark` to follow the system. Light is the default.                                                                             |
-| Cards have no shadow                                            | Cards are flat by default. Set `"cards": "raised"`.                                                                                                                              |
-| A token I added has no effect                                   | Components only read Sprinkles' own token names. Use an input instead of inventing a token such as `--color-brand`.                                                              |
-| In a scoped theme, the dark band's glow keeps the site's colour | The generator doesn't write the glow. Write it again on the section, as [Scope a theme to part of a page](#scope-a-theme-to-part-of-a-page) shows, or switch themes on `<html>`. |
+| Problem                                                        | Cause and fix                                                                                                                                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nothing changes                                                | Your theme file is inside a CSS `@layer`, where Sprinkles' tokens beat it. Keep it outside any layer.                                                                            |
+| My edits to `site-theme.css` are gone                          | It's generated. Change `theme.json` and run `sprinkles theme` again.                                                                                                             |
+| The accent is darker than the brand color                      | The brand color doesn't reach 4.5:1 on every background it sits on, so the generator moved it to the nearest shade that does.                                                    |
+| `scrim: … under 4.5:1`                                         | Pick a darker scrim; near black with a hint of the brand works.                                                                                                                  |
+| The page is light though dark values are there                 | Set `color-scheme` on `<html>`, for example `light dark` to follow the system. Light is the default.                                                                             |
+| Cards have no shadow                                           | Cards are flat by default. Set `"cards": "raised"`.                                                                                                                              |
+| A token I added has no effect                                  | Components only read Sprinkles' own token names. Use an input instead of inventing a token such as `--color-brand`.                                                              |
+| In a scoped theme, the dark band's glow keeps the site's color | The generator doesn't write the glow. Write it again on the section, as [Scope a theme to part of a page](#scope-a-theme-to-part-of-a-page) shows, or switch themes on `<html>`. |
 
 Every token a theme sets is listed in
-[Semantic tokens](/styling/semantic-tokens).
+[Design tokens](/styling/design-tokens).

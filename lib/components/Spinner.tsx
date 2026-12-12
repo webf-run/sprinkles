@@ -28,7 +28,7 @@ export interface SpinnerProps extends Pick<
   size?: Size;
   /** What the spinner is waiting for, read by screen readers. */
   label?: string;
-  /** `current` follows the text colour, e.g. inside a button. */
+  /** `current` follows the text color, e.g. inside a button. */
   tone?: 'accent' | 'current';
   staticColor?: StaticColor;
   class?: string;

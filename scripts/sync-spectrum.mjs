@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
  * Reads the pinned `@adobe/spectrum-tokens` (see package.json) and writes
- * `theme/spectrum.json`: the data the theme generator builds every colour
+ * `theme/spectrum.json`: the data the theme generator builds every color
  * token from.
  *
  *   - `gray`: Spectrum's neutral ramp, light and dark (gray-25 … gray-1000).
  *   - `hues`: every chromatic ramp (blue-100 … blue-1600), light and dark.
- *     The status roles and categorical colours come from these, and a theme
- *     colour that is a Spectrum swatch uses its own ramp.
+ *     The status roles and categorical colors come from these, and a theme
+ *     color that is a Spectrum swatch uses its own ramp.
  *   - `ratios`: the contrast of each step against the page (white in light,
  *     gray-25 in dark), averaged over the hues. Spectrum built every ramp
  *     to the same ratios, so the generator builds a ramp for any other
- *     colour to them too.
+ *     color to them too.
  *   - `fills`: the step of `<hue>-background-color-default`, light and dark.
  *
  * Then run `pnpm tokens` to rebuild `lib/tokens/` and the docs' themes.
@@ -22,7 +22,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
-import { contrast, hex } from '../theme/colour.js';
+import { contrast, hex } from '../theme/color.js';
 
 const require = createRequire(import.meta.url);
 // The package's `exports` hide package.json, so find it from `src/`.

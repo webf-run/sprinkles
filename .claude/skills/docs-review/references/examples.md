@@ -38,7 +38,7 @@ reason in everyday words ("a copy", "already been made").
 ## A matrix where one example would do
 
 Before: a table headed "Primitive: raw values | Semantic: one role, every
-component | Component: one component", with rows Colour, Type and Shape. Readers
+component | Component: one component", with rows Color, Type and Shape. Readers
 asked whether those three rows were the only kinds of token.
 
 After:
@@ -54,7 +54,7 @@ After:
 >    for rather than for a component: the soft grey that sets a section apart
 >    from the page. …
 > 3. `--color-gray-42` is a **primitive**: one of the greys in Sprinkles'
->    palette, a raw colour value.
+>    palette, a raw color value.
 >
 > Sizes and corners work the same way. …
 
@@ -68,9 +68,9 @@ Before:
 
 After:
 
-| Approach   | What it changes                                                                          | Where you set it |
-| ---------- | ---------------------------------------------------------------------------------------- | ---------------- |
-| Your theme | Your brand: accent colour, greys, fonts, how round corners are, card shadows and spacing | `theme.json`     |
+| Approach   | What it changes                                                                         | Where you set it |
+| ---------- | --------------------------------------------------------------------------------------- | ---------------- |
+| Your theme | Your brand: accent color, greys, fonts, how round corners are, card shadows and spacing | `theme.json`     |
 
 followed by a paragraph saying the point of the table: start at the top, and
 move down only when the approach above can't do what you need.
@@ -114,7 +114,7 @@ Before:
 
 After:
 
-> `highlight` | A bright second colour, used only for the call-to-action
+> `highlight` | A bright second color, used only for the call-to-action
 > button on the dark band (`<Button variant='highlight'>`).
 
 Also: "band", "surface" and "inverse" got one plain definition each, where
@@ -143,11 +143,11 @@ says which file is whose.
 
 ## Pages that contradict each other
 
-Before: one page said "Colours are always set this way" (through the theme);
-a few paragraphs later, a CSS example set a colour token on a section.
+Before: one page said "Colors are always set this way" (through the theme);
+a few paragraphs later, a CSS example set a color token on a section.
 
-After, the same rule on every page: colour values always come from the theme;
-in CSS you may point a token at another colour the theme made
+After, the same rule on every page: color values always come from the theme;
+in CSS you may point a token at another color the theme made
 (`var(--color-surface-muted)`), and nothing checks its contrast there.
 
 ## A second name for one thing
@@ -158,7 +158,7 @@ already meant the design scale. After: "primitive" everywhere.
 
 ## A concept explained from its internals
 
-Before: a page titled "Colour palette" that opened by defending the palette
+Before: a page titled "Color palette" that opened by defending the palette
 ("its rows have different lengths, and the numbers jump around"), then
 showed:
 
@@ -166,28 +166,28 @@ showed:
 > --color-accent: light-dark(var(--color-blue-593), var(--color-blue-369));
 > ```
 >
-> Spectrum gives each colour two rows of 16 shades … The shades are numbered
+> Spectrum gives each color two rows of 16 shades … The shades are numbered
 > from 100 to 1600 in both rows. …
 >
 > An entry's number runs from 0 for white to 1000 for black: it's 1000 minus
-> ten times the colour's lightness, on a scale of 0 to 100.
+> ten times the color's lightness, on a scale of 0 to 100.
 
 Every fact was true. The owner's verdict: "How is someone going to know 593
 and 369? Then you added 100 to 1600, which we don't even use." Three
 rewordings of this order were rejected.
 
-After: a page titled "How colour works in Sprinkles", placed right after
+After: a page titled "How color works in Sprinkles", placed right after
 Styling basics. It opens from what the reader sees:
 
-> A Sprinkles component never names a colour directly. A link doesn't say
-> "blue". It uses `--color-accent`, a CSS variable named for what the colour
+> A Sprinkles component never names a color directly. A link doesn't say
+> "blue". It uses `--color-accent`, a CSS variable named for what the color
 > is for.
 
 It then shows the light-mode blue failing on a dark page at 2.7:1, and then a
 link in each mode, before any code. The code shows real values,
 `light-dark(#274dea, #6995fe)`. Palette names appear only after that, in a
 table of everything blue is used for, with each use's light-mode and
-dark-mode colour. That table accounts for all eleven blues, so the uneven
+dark-mode color. That table accounts for all eleven blues, so the uneven
 rows need no separate explanation. It ends with a works/doesn't-work pair:
 `var(--color-accent)` changes with your theme, and `var(--color-blue-593)`
 doesn't.
@@ -198,18 +198,18 @@ one complete example replaced three abstract reasons.
 
 ## A page that doesn't talk to its reader
 
-Before, opening "How colour works in Sprinkles":
+Before, opening "How color works in Sprinkles":
 
-> Styling basics says that in dark mode, each colour switches to a version
+> Styling basics says that in dark mode, each color switches to a version
 > made for a dark background. This page shows how that works, using the blue
-> of a link as the example, and where Sprinkles' colours come from.
+> of a link as the example, and where Sprinkles' colors come from.
 
 The owner's version, which every page now follows:
 
-> On the Installation page, we learned that in dark mode, each colour
+> On the Installation page, we learned that in dark mode, each color
 > switches to a version made for a dark background. On this page, we'll explain how that
 > works in more detail, using the blue for a link as an example, and see where
-> Sprinkles' colours come from.
+> Sprinkles' colors come from.
 
 What changed: the page speaks to the reader as a guide ("we learned", "we'll
 explain"), so it reads as the next step of a tutorial they're following, not
@@ -223,44 +223,174 @@ Before, right after a table of everything blue is used for:
 
 After:
 
-> These eight usages in the table above use eleven different blue colour
+> These eight usages in the table above use eleven different blue color
 > values.
 
 What changed: "those" became "the table above", so the reader knows where to
 look; "uses", which reads like a verb, became "usages"; "take", a figure of
-speech, became the literal "use"; and "blues", shorthand, became "blue colour
+speech, became the literal "use"; and "blues", shorthand, became "blue color
 values". The sentence is longer and nothing in it needs decoding.
 
 ## A solution shown before its problem
 
-Before, in "How colour works in Sprinkles":
+Before, in "How color works in Sprinkles":
 
 > A blue that's easy to read on a white page is hard to read on a dark one. So
-> most tokens hold two colours, one for light mode and one for dark mode.
+> most tokens hold two colors, one for light mode and one for dark mode.
 > Here's `--color-accent` on a link in each mode, and what dark mode would
-> look like without a colour of its own:
+> look like without a color of its own:
 
 followed by one figure with three panels: the link in light mode, the link in
 dark mode, and the light-mode blue on a dark page at 2.7:1.
 
 The owner's rewrite:
 
-> A blue colour that is easy to read on a white page is hard to read on a dark
-> one. The following example illustrates the point where a colour that works in
+> A blue color that is easy to read on a white page is hard to read on a dark
+> one. The following example illustrates the point where a color that works in
 > light mode does not work in dark mode.
 
 followed by a figure with one panel, the light-mode blue on a dark page at
 2.7:1, and then:
 
-> So most colour tokens hold two colours, one for light mode and one for dark
+> So most color tokens hold two colors, one for light mode and one for dark
 > mode. Here's `--color-accent` on a link in each mode:
 
 followed by a figure with two panels, the link in light mode and in dark mode.
 
 What changed: the reader sees the failure on its own before being told the
-fix, so "So most colour tokens hold two colours" reads as the answer to what
+fix, so "So most color tokens hold two colors" reads as the answer to what
 they just saw. The old figure gave the answer first and the failure third, as
 an afterthought ("and what dark mode would look like without …"). Each figure
 now makes one point, and the sentence before it names that point. Two nouns
-became literal as well: "a blue colour" for "a blue", and "most colour tokens"
+became literal as well: "a blue color" for "a blue", and "most color tokens"
 for "most tokens", since tokens also hold font sizes and corners.
+
+## A guide that starts the steps before the words
+
+Before, opening Styling basics, the first page of the Styling guide:
+
+> On the Installation page, we loaded Sprinkles' styles and saw how to turn
+> on dark mode. On this page, we'll give your site its own look, first by
+> setting a few design tokens to try it out, then by generating a theme.
+
+The owner's version opens with the vocabulary instead:
+
+> Before you start customizing Sprinkles, we have to cover a few basic
+> concepts about Sprinkles' design tokens and theming.
+>
+> ### Key concepts
+>
+> - The library works with one key color, which represents your brand.
+> - […]
+> - A **theme** is a collection of design token values that gives your site
+>   a consistent look and feel.
+> - The default theme supports both light and dark color modes. […]
+> - **Color mode** is different from the theme itself. Color mode only
+>   affects the lightness or darkness of the colors, not the overall design
+>   system.
+
+and, after the list, says what's hard before the steps start:
+
+> Setting your own design tokens is relatively straightforward, with the
+> exception of color tokens: most of them need a color for each mode, and
+> text on both colors needs enough contrast. We'll explore how to set a few
+> key design tokens yourself, before generating a full theme for your site.
+
+What changed: the reader gets every word the Styling guide relies on before
+the first step, each in one full sentence with the term in bold, so later
+pages can use those words without stopping. Two ideas readers run together,
+theme and color mode, are kept apart in so many words. The owner's draft
+ended with "The band TBD"; the remaining terms (palette, the three levels of
+token, band, highlight, contrast) were filled in the same form, each worded
+like the page that explains it in full.
+
+## A familiar word that means something else here
+
+The owner's draft of Key concepts said:
+
+> The **brand**, **accent** or **primary color** generally all mean the same
+> thing: the key color that represents your brand.
+
+That's true in many libraries, and wrong in Sprinkles and Spectrum, where
+`<Button variant='primary'>` is a strong grey button. After:
+
+> - Other libraries call this key color the **brand** color or the
+>   **primary** color. Sprinkles calls it the **accent**, as Adobe Spectrum
+>   does, and its design token is `--color-accent`.
+> - In Sprinkles, as in Spectrum, **primary** means something else. A
+>   primary button, `<Button variant='primary'>`, is a strong grey button for
+>   an important action, and it doesn't use your brand color. For a button
+>   in your brand color, use `<Button variant='accent'>`.
+
+What changed: the reader's word is kept, so they can map what they know,
+and the page says where that word stops applying, with the code that would
+otherwise surprise them. The owner's draft set the principle; the code
+settled the fact.
+
+## A new term tied to one the reader knows
+
+Added by the owner, above the first rule that sets tokens:
+
+> The key thing to remember is that a design token is just a CSS variable,
+> i.e. a **custom property**.
+
+What changed: "design token" is our word; "custom property" is CSS's. With
+both, the `:root { --radius-control: 9999px; }` that follows reads as plain
+CSS the reader already knows how to write.
+
+## A reference page that starts without its context
+
+Before, opening the page then called Semantic tokens:
+
+> A semantic token is named after what a value is used for, never after a
+> component. `--text-title` is the font size of titles such as a CTA card's.
+> […]
+>
+> Each semantic token takes its value from a primitive, a step of one of
+> Sprinkles' scales […]
+
+The owner renamed the page Design tokens and opened it with a recap and an
+answer to the doubt it raises:
+
+> As explained in Styling basics, Sprinkles has three levels of design
+> tokens:
+>
+> - **Primitive** tokens are the raw values for type, corners, spacing and
+>   color. They are the building blocks for semantic and component tokens.
+> - […]
+> - **Semantic tokens** are named after what a value is used for, never
+>   after a component. […]
+> - **Component tokens** are named after the component they style.
+>
+> **Do I really need primitive tokens?** (a card)
+>
+> _An important thing to understand is that while building your own theme,
+> the primitive tokens are purely optional and you never need to define
+> them yourself. […]_
+>
+> **In practice, you will mostly define custom themes and interact with
+> semantic and component tokens, rather than primitives.**
+
+What changed: a reader who lands on the page from search gets the three
+levels before the tables, in the order they build on each other. The card
+answers the question the recap raises, and ends on what to do. The old
+opening definition, now a repeat, became what the page adds: "This page
+lists the semantic tokens, the ones you'll set most often."
+
+Three facts in the draft were then checked against the code and the other
+pages:
+
+- "Semantic tokens take their values from primitives" became "in the
+  default theme, most of them take their values from primitives". A
+  generated theme writes color values straight into the tokens, and five
+  default tokens (both fonts, the title weight, the section spacing and the
+  card shadow) hold raw values.
+- "Most of the component tokens take their values from semantic tokens"
+  became "Unless you set one, most component tokens take their value from a
+  semantic token". No component token is declared; each component falls back
+  to a semantic token until a site sets it (`lib/tokens/components.css`).
+- "The primitive tokens that Sprinkles provides are for the internal use of
+  the library" contradicted How color works, which shows palette colors
+  used by name, and the same page, which sets `var(--text-fluid-2xl)` in a
+  section. It became Customization's wording: "You rarely need a primitive
+  yourself, because the tokens cover almost everything."

@@ -58,7 +58,7 @@ const TrackMinWidth: Record<Size, string> = {
   xl: 'min-w-20',
 };
 
-interface SliderColours {
+interface SliderColors {
   /** The unfilled track. */
   track: string;
   /** The filled part of the track. */
@@ -67,13 +67,13 @@ interface SliderColours {
   thumb: string;
 }
 
-/** As in Spectrum, `emphasized` colours only the fill; the thumb stays neutral. */
+/** As in Spectrum, `emphasized` colors only the fill; the thumb stays neutral. */
 function sliderTone(state: {
   disabled?: boolean;
   readOnly?: boolean;
   invalid?: boolean;
   emphasized?: boolean;
-}): SliderColours {
+}): SliderColors {
   if (state.disabled) {
     return {
       track: 'bg-neutral-subtle',
@@ -117,7 +117,7 @@ export interface SliderOptions extends Omit<FieldOptions, 'required'> {
   hideValue?: boolean;
   trackStyle?: 'thin' | 'thick';
   thumbStyle?: ThumbStyle;
-  /** Fill with the accent colour instead of neutral. */
+  /** Fill with the accent color instead of neutral. */
   emphasized?: boolean;
   /** Required when there is no visible `label`. */
   'aria-label'?: string;
@@ -199,7 +199,7 @@ export function SliderBase(props: SliderBaseProps) {
     return `${longest}ch`;
   });
 
-  const colours = () =>
+  const colors = () =>
     sliderTone({
       disabled: props.disabled,
       readOnly: props.readOnly,
@@ -333,12 +333,12 @@ export function SliderBase(props: SliderBaseProps) {
                     class={cn(
                       'flex-1 overflow-hidden',
                       Track[props.trackStyle ?? 'thin'],
-                      colours().track
+                      colors().track
                     )}
                   >
                     <div
                       aria-hidden='true'
-                      class={cn('absolute inset-y-0', colours().fill)}
+                      class={cn('absolute inset-y-0', colors().fill)}
                       style={{
                         'inset-inline-start': `calc(${fill().start.percent}% + ${fill().start.shift} * var(--slider-thumb-width, 0px))`,
                         'inset-inline-end': `calc(${100 - fill().end.percent}% - ${fill().end.shift} * var(--slider-thumb-width, 0px))`,
@@ -370,7 +370,7 @@ export function SliderBase(props: SliderBaseProps) {
                         class={cn(
                           'box-border block rounded-full border-2 border-solid bg-surface',
                           ThumbShape[shape()][size()],
-                          colours().thumb,
+                          colors().thumb,
                           ThumbFocusRing,
                           Transition
                         )}

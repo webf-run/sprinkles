@@ -1,6 +1,6 @@
 ---
 title: Timeline
-description: A list of dated moments in five layouts and every colour, from a company’s history to the steps of an order.
+description: A list of dated moments in five layouts and every color, from a company’s history to the steps of an order.
 ---
 
 import Anatomy from '../../../playground/Anatomy.astro';
@@ -49,7 +49,7 @@ import trackingCode from '../../../examples/timeline/tracking.eg.tsx?raw';
 import { Timeline } from '@webf/sprinkles';
 ```
 
-A timeline tells a story in order. Each entry has a short label, such as a year, a time or a week, and a sentence about what happened. Visitors can scan the labels, then read only the moments they care about. Choose a [layout](#layouts) to match the space you have and a [colour](#colours) to match your brand. It is plain markup, so it can be rendered on the server with no hydration.
+A timeline tells a story in order. Each entry has a short label, such as a year, a time or a week, and a sentence about what happened. Visitors can scan the labels, then read only the moments they care about. Choose a [layout](#layouts) to match the space you have and a [color](#colors) to match your brand. It is plain markup, so it can be rendered on the server with no hydration.
 
 ## Anatomy
 
@@ -65,7 +65,7 @@ A timeline tells a story in order. Each entry has a short label, such as a year,
     },
     {
       name: 'Label',
-      note: 'A year, date, time or step, in the heading font and the timeline’s colour.',
+      note: 'A year, date, time or step, in the heading font and the timeline’s color.',
     },
     { name: 'Text', note: 'One short sentence about what happened.' },
   ]}
@@ -75,7 +75,7 @@ A timeline tells a story in order. Each entry has a short label, such as a year,
 
 ## Basic
 
-Pass `items`, each with a `label` and the `text` that goes with it. Entries appear in the order you give them. The `class` prop sets the width, so the timeline fits wherever you place it. With no other props you get the `vertical` layout in the `accent` colour.
+Pass `items`, each with a `label` and the `text` that goes with it. Entries appear in the order you give them. The `class` prop sets the width, so the timeline fits wherever you place it. With no other props you get the `vertical` layout in the `accent` color.
 
 <ExampleBlock code={basicCode} filename='Basic'>
   <BasicOutput />
@@ -121,15 +121,15 @@ Entries run along a line. Three to five short entries read best.
 
 ### Cards
 
-Each entry sits in a card with a coloured bar. Cards give every moment equal weight.
+Each entry sits in a card with a colored bar. Cards give every moment equal weight.
 
 <ExampleBlock code={layoutCardsCode} filename='Cards'>
   <LayoutCardsOutput />
 </ExampleBlock>
 
-## Colours
+## Colors
 
-The `variant` prop sets the colour of the labels and markers. It takes any of the library's tones: the roles (`accent`, `neutral`, `informative`, `positive`, `notice`, `negative`), `highlight`, and the categorical colours (`seafoam`, `indigo`, `purple`, `fuchsia`, `yellow`). The default is `accent`. Tones are semantic tokens, so a site that re-skins its tokens re-skins its timelines too, and each one looks right in the light and the dark scheme.
+The `variant` prop sets the color of the labels and markers. It takes any of the library's tones: the roles (`accent`, `neutral`, `informative`, `positive`, `notice`, `negative`), `highlight`, and the categorical colors (`seafoam`, `indigo`, `purple`, `fuchsia`, `yellow`). The default is `accent`. Tones are semantic tokens, so a site that re-skins its tokens re-skins its timelines too, and each one looks right in the light and the dark scheme.
 
 <ExampleBlock code={tonesCode} filename='All tones'>
   <TonesOutput />
@@ -137,7 +137,7 @@ The `variant` prop sets the colour of the labels and markers. It takes any of th
 
 | Tone                  | Mood              | Fits                               |
 | --------------------- | ----------------- | ---------------------------------- |
-| `accent`              | Your brand colour | Any site, and the safe default     |
+| `accent`              | Your brand color  | Any site, and the safe default     |
 | `informative`         | Calm blue         | Software, finance, public services |
 | `positive`, `seafoam` | Fresh green       | Charities, health, deliveries      |
 | `notice`, `highlight` | Warm orange       | Food, retail, events               |
@@ -155,7 +155,7 @@ Set `marker='number'` to number the entries. It suits steps that happen in order
 
 ### On dark backgrounds
 
-Set `variant='inverse'` when the timeline sits on a dark band (`bg-surface-inverse`). The text turns white, the rail turns pale, and the labels and markers use the `highlight` colour, the one tone made for dark bands. The timeline does not draw its own background, so put it on one.
+Set `variant='inverse'` when the timeline sits on a dark band (`bg-surface-inverse`). The text turns white, the rail turns pale, and the labels and markers use the `highlight` color, the one tone made for dark bands. The timeline does not draw its own background, so put it on one.
 
 <ExampleBlock code={inverseCode} filename='Dark band'>
   <InverseOutput />
@@ -163,9 +163,9 @@ Set `variant='inverse'` when the timeline sits on a dark band (`bg-surface-inver
 
 ## Timelines for different websites
 
-A timeline fits any site that has something to tell in order. Each example below combines a layout and a colour that suits its kind of website, and every one is yours to copy and change.
+A timeline fits any site that has something to tell in order. Each example below combines a layout and a color that suits its kind of website, and every one is yours to copy and change.
 
-| Website                  | What the entries show     | Layout and colour                  |
+| Website                  | What the entries show     | Layout and color                   |
 | ------------------------ | ------------------------- | ---------------------------------- |
 | Schools and institutions | History and milestones    | `vertical`, `accent`               |
 | Software and startups    | A company journey         | `alternating`, `indigo`            |
@@ -227,7 +227,7 @@ A quiet `neutral` timeline in the `split` layout puts year ranges in their own c
 
 ### Restaurants and bakeries
 
-A warm `notice` colour, a heading and a few friendly sentences tell a family story. This is often what makes a local business feel personal.
+A warm `notice` color, a heading and a few friendly sentences tell a family story. This is often what makes a local business feel personal.
 
 <ExampleBlock code={bakeryCode} filename='Bakery'>
   <BakeryOutput />
@@ -255,14 +255,14 @@ Put a short introduction beside the timeline for an "Our story" section. The exa
 - Write one sentence for each entry, or two at the most.
 - Use the same kind of label throughout: all years, all times or all weeks.
 - Three to six entries read best. For a longer history, show the key moments and link to the full story.
-- Use one colour for each timeline. Let the layout, not a rainbow, carry the variety.
+- Use one color for each timeline. Let the layout, not a rainbow, carry the variety.
 
 ## Accessibility
 
 - It is an ordered list (`<ol>`), so screen readers announce how many entries there are and which one they are on.
 - The markers are decorative and hidden from assistive technology. Everything that matters is in the label and the text.
 - Put the entries in the order you want them read, usually oldest first. A roadmap reads best soonest first. The `alternating` layout keeps the same reading order as the list.
-- The numbers inside markers use the tone's own pair of colours, which `pnpm check:tokens` checks at 4.5:1. Label colours also reach 4.5:1 on the page, the quiet band and cards (`surface`, `surface-muted`, `surface-quiet`, `surface-raised`), in both schemes and in every generated theme, and `pnpm check:tokens` checks them too. Dark backgrounds use white text on `surface-inverse`.
+- The numbers inside markers use the tone's own pair of colors, which `pnpm check:tokens` checks at 4.5:1. Label colors also reach 4.5:1 on the page, the quiet band and cards (`surface`, `surface-muted`, `surface-quiet`, `surface-raised`), in both schemes and in every generated theme, and `pnpm check:tokens` checks them too. Dark backgrounds use white text on `surface-inverse`.
 
 ## Do and don't
 

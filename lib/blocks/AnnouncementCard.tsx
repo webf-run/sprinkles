@@ -16,7 +16,7 @@ export interface AnnouncementCardProps {
   /** A short label above the title, such as a category. Leave it out for none. */
   tag?: string;
   /**
-   * Shows the tag in a colour, for a real status (`positive` for "Open").
+   * Shows the tag in a color, for a real status (`positive` for "Open").
    * Without it the tag is a quiet, grey label.
    */
   tagVariant?: BadgeVariant;

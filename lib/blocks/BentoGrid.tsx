@@ -34,7 +34,7 @@ export interface BentoImage {
   description?: string;
   /** A small label in the top corner: a category, a price, a status. */
   badge?: string;
-  /** The badge's colour. Defaults to the grid's `variant`, then white. */
+  /** The badge's color. Defaults to the grid's `variant`, then white. */
   badgeVariant?: BadgeVariant;
   /** Short check points under the description. */
   checklist?: string[];
@@ -53,7 +53,7 @@ export interface BentoImage {
  * It sits in the mosaic like a photo does, so a grid can mix both.
  */
 export interface BentoCard {
-  /** The card's colour. Defaults to the grid's `variant`, then `accent`. */
+  /** The card's color. Defaults to the grid's `variant`, then `accent`. */
   variant?: Tone;
   /** `bold` is a solid card; `subtle` is a tinted one. Defaults to `bold`. */
   fillStyle?: Extract<FillStyle, 'bold' | 'subtle'>;
@@ -77,8 +77,8 @@ export interface BentoGridProps {
   /** Two to six photos or cards, arranged for you; extras beyond six are ignored. */
   items: BentoItem[];
   /**
-   * The colour of the photo badges and check marks, and the cards' default
-   * colour. Leave it out for white badges and check marks, which suit any photo.
+   * The color of the photo badges and check marks, and the cards' default
+   * color. Leave it out for white badges and check marks, which suit any photo.
    */
   variant?: Tone;
   /** Defaults to `start`. */
@@ -388,7 +388,7 @@ interface PhotoTileProps {
 }
 
 /*
- * `scheme-light` keeps a photo tile the same in a dark page: its colours are
+ * `scheme-light` keeps a photo tile the same in a dark page: its colors are
  * static white and black, like a photo's.
  */
 function PhotoTile(props: PhotoTileProps) {

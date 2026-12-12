@@ -39,7 +39,7 @@ eyebrow. It isn't interactive; for something people press, use a
   parts={[
     {
       name: 'Container',
-      note: 'A pill in the variant’s colour and fill style.',
+      note: 'A pill in the variant’s color and fill style.',
     },
     {
       name: 'Icon (optional)',
@@ -53,7 +53,7 @@ eyebrow. It isn't interactive; for something people press, use a
 
 ## Semantic variants
 
-When the label carries meaning, use a semantic role: the colour then means
+When the label carries meaning, use a semantic role: the color then means
 the same thing everywhere (green is always "done", red is always "wrong").
 
 <ExampleBlock code={semanticCode}>
@@ -62,7 +62,7 @@ the same thing everywhere (green is always "done", red is always "wrong").
 
 ## Categorical variants
 
-When the colour only tells categories apart, use a categorical colour. They
+When the color only tells categories apart, use a categorical color. They
 carry no meaning, so they never compete with a status.
 
 <ExampleBlock code={categoricalCode}>
@@ -98,9 +98,9 @@ scale: S, M, L and XL are 20, 24, 28 and 32 px tall.
   <SizesOutput />
 </ExampleBlock>
 
-## Static colour
+## Static color
 
-Over photos or a coloured band, `staticColor='white'` or `'black'` ignores the
+Over photos or a colored band, `staticColor='white'` or `'black'` ignores the
 theme. The subtle fill turns into frosted glass.
 
 <ExampleBlock code={staticColorCode}>
@@ -110,7 +110,7 @@ theme. The subtle fill turns into frosted glass.
 ## Accessibility
 
 - A badge is plain text in a `<span>`; screen readers read its label in
-  place. Don't rely on colour alone: the label must say the status.
+  place. Don't rely on color alone: the label must say the status.
 - Text and fill pass 4.5:1 in every variant and fill style, in every theme
   the generator writes (`pnpm check:tokens`).
 - The icon is hidden from screen readers, since the label already says it.
@@ -118,16 +118,16 @@ theme. The subtle fill turns into frosted glass.
 ## Do and don't
 
 <DoDont
-  doText='Use semantic colours for status and categorical colours for categories.'
-  dontText='Use a semantic colour for a category: red reads as an error.'
+  doText='Use semantic colors for status and categorical colors for categories.'
+  dontText='Use a semantic color for a category: red reads as an error.'
 >
   <DoMeaning slot='do' />
   <DontMeaning slot='dont' />
 </DoDont>
 
 <DoDont
-  doText='Use quiet badges for descriptors; keep colour for a real status.'
-  dontText='Colour descriptors for decoration: they compete with the status badges and the accent.'
+  doText='Use quiet badges for descriptors; keep color for a real status.'
+  dontText='Color descriptors for decoration: they compete with the status badges and the accent.'
 >
   <DoQuiet slot='do' />
   <DontDecorative slot='dont' />
@@ -137,7 +137,7 @@ theme. The subtle fill turns into frosted glass.
 
 | Prop          | Type                                                           | Default     |
 | ------------- | -------------------------------------------------------------- | ----------- |
-| `variant`     | a role, `'highlight'`, or a categorical colour                 | `'neutral'` |
+| `variant`     | a role, `'highlight'`, or a categorical color                  | `'neutral'` |
 | `fillStyle`   | `BadgeFillStyle`: `'bold' \| 'subtle' \| 'outline' \| 'quiet'` | `'subtle'`  |
 | `size`        | `'s' \| 'm' \| 'l' \| 'xl'`                                    | `'m'`       |
 | `staticColor` | `'white' \| 'black'`                                           |             |

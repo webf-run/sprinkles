@@ -58,7 +58,7 @@ const IconByType: Record<
   error: CircleExclamationPoint,
 };
 
-/** Toasts take the colour of the bold fill, so buttons inside follow `currentColor`. */
+/** Toasts take the color of the bold fill, so buttons inside follow `currentColor`. */
 const OnFillButton = [
   'inline-flex shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-inherit',
   ControlReset,

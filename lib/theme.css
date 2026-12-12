@@ -7,9 +7,9 @@
  *
  * TOKENS, in tokens/
  *  primitives.css   generated  Spectrum 2 swatches; only tokens refer to them
- *  semantic.css     generated  colour with meaning: roles, surfaces, text,
+ *  semantic.css     generated  color with meaning: roles, surfaces, text,
  *                              borders, focus rings, bands
- *  categorical.css  generated  colour as a label: seafoam, indigo, purple,
+ *  categorical.css  generated  color as a label: seafoam, indigo, purple,
  *                              fuchsia, yellow
  *  options.css      generated  the theme's fonts, title roles, section
  *                              spacing, corners and card shadow
@@ -36,7 +36,7 @@
  *
  * THREE LAYERS
  *  - Foundation, the same on every site: the status roles and categorical
- *    colours (Spectrum 2), the type and spacing scales, motion, and the
+ *    colors (Spectrum 2), the type and spacing scales, motion, and the
  *    overlay shadow.
  *  - App tokens, for lib/components: the `accent` and `neutral` roles, the
  *    surfaces, text, borders and focus ring (Spectrum 2).
@@ -52,7 +52,7 @@
  *  so a theme re-skins all of them.
  *
  * LIGHT AND DARK
- *  Every colour token is `light-dark(<light>, <dark>)`, so it follows the
+ *  Every color token is `light-dark(<light>, <dark>)`, so it follows the
  *  CSS `color-scheme` of the element it is used on. Light is the default; an
  *  app opts in to dark with `color-scheme` on <html> (Tailwind:
  *  `scheme-light-dark` to follow the system, `scheme-dark` to force it), or

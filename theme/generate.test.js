@@ -49,7 +49,7 @@ const ShellinoStyle = {
 };
 
 describe('theme generator', () => {
-  it("reproduces the Shellino site's hand-picked colours", () => {
+  it("reproduces the Shellino site's hand-picked colors", () => {
     // Every value src/styles/tokens.css picked by hand, as Spectrum names.
     const light = (/** @type {string} */ name) =>
       value(name, Shellino).split(' ')[0];
@@ -78,7 +78,7 @@ describe('theme generator', () => {
     assert.doesNotMatch(renderSite({}), /--/);
   });
 
-  it('keeps an accessible brand colour and moves one that is not', () => {
+  it('keeps an accessible brand color and moves one that is not', () => {
     assert.equal(
       value('accent', { accent: '#5d00b1' }).split(' ')[0],
       '#5d00b1'
@@ -136,14 +136,14 @@ describe('theme generator', () => {
     );
   });
 
-  it('rejects component tokens it does not know, raw values and unreadable colours', () => {
+  it('rejects component tokens it does not know, raw values and unreadable colors', () => {
     assert.throws(
       () => tokens({ components: { 'card-fill': 'surface' } }),
       /unknown token "card-fill"/
     );
     assert.throws(
       () => tokens({ components: { 'cta-card-fill': '#f3f3f3' } }),
-      /takes a semantic colour/
+      /takes a semantic color/
     );
     assert.throws(
       () => tokens({ components: { 'eyebrow-padding': '2.5' } }),
@@ -181,7 +181,7 @@ describe('theme generator', () => {
       () => tokens(/** @type {any} */ ({ brand: '#fff' })),
       /unknown input "brand"/
     );
-    assert.throws(() => tokens({ accent: 'violet' }), /hex colour/);
+    assert.throws(() => tokens({ accent: 'violet' }), /hex color/);
     assert.throws(
       () => tokens(/** @type {any} */ ({ radius: 'huge' })),
       /"radius" must be one of/

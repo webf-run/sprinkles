@@ -84,7 +84,7 @@ const button = cva(
       },
     },
     compoundVariants: [
-      // Bold: a solid fill in the role's colour.
+      // Bold: a solid fill in the role's color.
       {
         staticColor: 'none',
         fillStyle: 'bold',
@@ -121,7 +121,7 @@ const button = cva(
           'border-transparent bg-highlight text-highlight-foreground hover:bg-highlight-hover active:bg-highlight-down',
       },
 
-      // Outline: the role's colour as a border and label, tinted on hover.
+      // Outline: the role's color as a border and label, tinted on hover.
       {
         staticColor: 'none',
         fillStyle: 'outline',
@@ -158,7 +158,7 @@ const button = cva(
           'border-highlight text-foreground-strong hover:bg-highlight-subtle active:bg-highlight/24',
       },
 
-      // Static white or black, over photos and colour: the theme is ignored.
+      // Static white or black, over photos and color: the theme is ignored.
       {
         staticColor: 'white',
         fillStyle: 'bold',
@@ -207,11 +207,11 @@ type IconComponent = Component<{
 export interface ButtonProps {
   /** `accent` for the call to action, `primary` for strong neutral actions,
       `secondary` for everything else, `negative` for destructive actions,
-      `highlight` for a design's second emphasis colour. */
+      `highlight` for a design's second emphasis color. */
   variant?: ButtonVariant;
   fillStyle?: ButtonFillStyle;
   size?: Size;
-  /** Over photos or colour: white or black regardless of the theme. */
+  /** Over photos or color: white or black regardless of the theme. */
   staticColor?: StaticColor;
   /** Shows a spinner and blocks presses while keeping the button's width. */
   pending?: boolean;

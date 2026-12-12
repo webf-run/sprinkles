@@ -5,7 +5,7 @@ import { type Tone, ToneFill } from '../core/tone';
 import { cn } from '../utils';
 
 export interface TimelineItem {
-  /** Marker text shown in colour, e.g. a year, a time or `Week 1`. */
+  /** Marker text shown in color, e.g. a year, a time or `Week 1`. */
   label: string;
   /** What happened. */
   text: string;
@@ -33,7 +33,7 @@ export interface TimelineProps {
   items: TimelineItem[];
   /** How the entries are arranged. Defaults to `vertical`. */
   layout?: TimelineLayout;
-  /** The colour of the labels and markers. Defaults to `accent`. */
+  /** The color of the labels and markers. Defaults to `accent`. */
   variant?: TimelineVariant;
   /** What marks each entry. Defaults to `dot`. */
   marker?: TimelineMarker;
@@ -46,7 +46,7 @@ export interface TimelineProps {
  * Tailwind finds them when it scans the library.
  */
 
-/** The colour of a label on the page surface. */
+/** The color of a label on the page surface. */
 const LabelText: Record<Tone, string> = {
   accent: 'text-accent-subtle-foreground',
   neutral: 'text-neutral-subtle-foreground',
@@ -62,12 +62,12 @@ const LabelText: Record<Tone, string> = {
   yellow: 'text-yellow-subtle-foreground',
 };
 
-/** The rail is a tint (30%) of the colour of the list, so it follows the tone. */
+/** The rail is a tint (30%) of the color of the list, so it follows the tone. */
 const Rail = 'border-current/30';
 const RailBar = 'before:border-current/30';
 const RailBarWide = '@lg:before:border-current/30';
 
-/** Colours on a light page and on a dark band; `undefined` falls back to the tone's. */
+/** Colors on a light page and on a dark band; `undefined` falls back to the tone's. */
 const Looks = {
   default: {
     label: undefined,
@@ -75,7 +75,7 @@ const Looks = {
     text: 'text-foreground-strong',
     card: undefined,
   },
-  // On `surface-inverse`: white text and the `highlight` colour, the one
+  // On `surface-inverse`: white text and the `highlight` color, the one
   // tone designed for a dark band.
   inverse: {
     label: 'text-highlight',

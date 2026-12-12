@@ -3,7 +3,7 @@ import Star from 'lucide-solid/icons/star';
 
 /**
  * Photos and cards together: a call-to-action card, a card with a photo set
- * into it, and a stat card, each in its own colour. The grid has no
+ * into it, and a stat card, each in its own color. The grid has no
  * `variant`, so photo badges stay white.
  */
 export default function Example() {

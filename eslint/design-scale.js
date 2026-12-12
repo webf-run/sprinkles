@@ -26,7 +26,7 @@ const Spacing =
   'p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|min-h|max-w|max-h|inset|inset-x|inset-y|top|right|bottom|left|start|end|translate-x|translate-y|basis|indent|scroll-m|scroll-p|leading';
 const Hues =
   'purple|neutral|orange|green|blue|pink|red|yellow|indigo|seafoam|fuchsia|gray|slate|zinc|stone|amber|lime|emerald|teal|cyan|sky|violet|rose';
-const ColourUtilities =
+const ColorUtilities =
   'bg|text|border|border-t|border-r|border-b|border-l|border-x|border-y|from|via|to|fill|stroke|ring|outline|decoration|divide|shadow|caret|placeholder';
 
 const Checks = [
@@ -39,7 +39,7 @@ const Checks = [
     message: 'fractional spacing; use the 4 px grid',
   },
   {
-    pattern: new RegExp(`^(${ColourUtilities})-(${Hues})-\\d+(/\\d+)?$`),
+    pattern: new RegExp(`^(${ColorUtilities})-(${Hues})-\\d+(/\\d+)?$`),
     message: 'palette primitive; use a semantic or categorical token',
   },
   {

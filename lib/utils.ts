@@ -3,7 +3,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 
 /**
  * Registers the custom design-scale classes so tailwind-merge understands them.
- * Without this, `text-(length:--text-fluid-md)` would be mistaken for a text *colour* and
+ * Without this, `text-(length:--text-fluid-md)` would be mistaken for a text *color* and
  * silently removed when it sits next to `text-white`.
  */
 const twMerge = extendTailwindMerge({

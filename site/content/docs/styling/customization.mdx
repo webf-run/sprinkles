@@ -13,7 +13,7 @@ import sectionCode from '../../../examples/styling/section.eg.tsx?raw';
 Sprinkles is made for many different sites, and each one should look like
 itself. You shouldn't have to copy a component, or repeat the same classes
 everywhere you use it, to change how it looks. Instead, you change its design
-tokens: the CSS variables that components take their colours, sizes and
+tokens: the CSS variables that components take their colors, sizes and
 corners from. Change a token once, and every component that uses it changes
 too, across the whole site or inside one part of a page.
 
@@ -29,10 +29,10 @@ through them:
 2. `--color-surface-quiet` is a **semantic token**, named for what it's used
    for rather than for a component: the soft grey that sets a section apart
    from the page. CtaCard uses the same grey. The default theme sets it to
-   `var(--color-gray-42)`. A theme you generate sets it to colour values
+   `var(--color-gray-42)`. A theme you generate sets it to color values
    instead, such as Studio's `light-dark(#f7f1eb, #26221e)`.
 3. `--color-gray-42` is a **primitive**: one of the greys in Sprinkles'
-   [palette](/styling/colour#where-the-colours-come-from), a raw colour
+   [palette](/styling/color#where-the-colors-come-from), a raw color
    value.
 
 So there are two places to change the card's background. Change
@@ -40,7 +40,7 @@ So there are two places to change the card's background. Change
 changes along with the card. Set `--cta-card-fill`, and only CTA cards
 change. You rarely need a primitive yourself, because the tokens cover
 almost everything.
-[Use palette colours by name](/styling/colour#use-palette-colours-by-name)
+[Use palette colors by name](/styling/color#use-palette-colors-by-name)
 shows when you might.
 
 Sizes and corners work the same way. A CTA card's title size is
@@ -55,7 +55,7 @@ From the broadest to the most specific:
 
 | Approach         | What it changes                                                                                         | Where you set it     |
 | ---------------- | ------------------------------------------------------------------------------------------------------- | -------------------- |
-| Your theme       | Your brand: accent colour, greys, fonts, how round corners are, card shadows and spacing                | `theme.json`         |
+| Your theme       | Your brand: accent color, greys, fonts, how round corners are, card shadows and spacing                 | `theme.json`         |
 | Semantic tokens  | One property that many components share, such as the size of every title or the corners of every button | `theme.json`, or CSS |
 | Component tokens | One component that should look different from the rest                                                  | `theme.json`, or CSS |
 | The `class` prop | One element, in one place                                                                               | Your markup          |
@@ -67,12 +67,12 @@ Where you start depends on what you're doing:
   and needs no tools.
 - To fit Sprinkles into a site you already have, match it one token at a
   time. Set the semantic tokens your site already has values for, such as
-  its corners, fonts and brand colour, and a component's own tokens where
+  its corners, fonts and brand color, and a component's own tokens where
   one component needs to look different. So far, Card, CtaCard and Eyebrow
   have component tokens; each component's page lists its tokens under
   "Styling".
-- To give a new site your brand, or to control every colour at once,
-  generate a theme. It sets each colour together with the colours that go
+- To give a new site your brand, or to control every color at once,
+  generate a theme. It sets each color together with the colors that go
   with it, in light and dark mode, and picks every one so that text on it is
   readable.
 
@@ -84,7 +84,7 @@ the same change, and nothing checks it.
 
 ### Your theme
 
-Most of a site's look comes from a handful of decisions: an accent colour,
+Most of a site's look comes from a handful of decisions: an accent color,
 how warm the greys are, the fonts, how round the corners are. Write them in
 `theme.json`, and the `sprinkles theme` command turns them into every token
 Sprinkles uses, in light and dark:
@@ -98,9 +98,9 @@ Sprinkles uses, in light and dark:
 }
 ```
 
-From one colour, such as your accent, the generator makes a hover shade, a
-pressed shade and a text colour that's readable on it, all chosen to work
-together. That's the main reason to generate your colours rather than set
+From one color, such as your accent, the generator makes a hover shade, a
+pressed shade and a text color that's readable on it, all chosen to work
+together. That's the main reason to generate your colors rather than set
 them by hand. [Generate a theme](/styling/generate-theme) explains every
 input.
 
@@ -126,7 +126,7 @@ pill-shaped:
 section titles (by default `5xl`), and `type.title` sets `--text-title`, the size of smaller titles such
 as a CTA card's (by default `3xl`). `type.titleWeight` sets
 `--font-weight-title`, and `corners.control` sets `--radius-control`; `full`
-makes controls pill-shaped. [Semantic tokens](/styling/semantic-tokens) lists
+makes controls pill-shaped. [Design tokens](/styling/design-tokens) lists
 every one, with its default.
 
 ### Component tokens
@@ -153,7 +153,7 @@ without the leading `--`:
 A value can't be raw CSS such as `#eeeeee` or `12px`. It names something
 your theme already has:
 
-- A colour token, without `--color-`: `surface-muted` means
+- A color token, without `--color-`: `surface-muted` means
   `--color-surface-muted`. `transparent` works too.
 - A step of the spacing scale, the number you'd write in a class such as
   `p-3`; each step is 4 px. Two numbers work like CSS `padding`: `1 3` is one
@@ -161,23 +161,23 @@ your theme already has:
 - A font-size step, without `--text-`: `fluid-xs` means `--text-fluid-xs`.
 - A keyword, such as `uppercase`.
 
-When you set a colour, the generator checks it against the text that sits on
+When you set a color, the generator checks it against the text that sits on
 it, in light and dark, and stops with an error if they don't contrast enough.
 
 These are the component tokens so far. Each component's page lists its own
 under **Styling**.
 
-| Token                      | Component | What it changes                      | Default                                                                |
-| -------------------------- | --------- | ------------------------------------ | ---------------------------------------------------------------------- |
-| `--card-border-color`      | Card      | The border                           | `--color-border-muted`                                                 |
-| `--cta-card-fill`          | CtaCard   | The background                       | `--color-surface-quiet`                                                |
-| `--eyebrow-color`          | Eyebrow   | The text colour                      | `--color-accent-subtle-foreground`                                     |
-| `--eyebrow-inverse-color`  | Eyebrow   | The text colour on a dark background | `--color-foreground-inverse`                                           |
-| `--eyebrow-fill`           | Eyebrow   | The chip's background                | Depends on the eyebrow's style; see [Eyebrow](/blocks/eyebrow#styling) |
-| `--eyebrow-border-color`   | Eyebrow   | The chip's border                    | Depends on the eyebrow's style; see [Eyebrow](/blocks/eyebrow#styling) |
-| `--eyebrow-padding`        | Eyebrow   | The space inside the chip            | 4 px at the top and bottom, 12 px at the sides                         |
-| `--eyebrow-text`           | Eyebrow   | The font size                        | `--text-sm`                                                            |
-| `--eyebrow-text-transform` | Eyebrow   | The letter case                      | `none`                                                                 |
+| Token                      | Component | What it changes                     | Default                                                                |
+| -------------------------- | --------- | ----------------------------------- | ---------------------------------------------------------------------- |
+| `--card-border-color`      | Card      | The border                          | `--color-border-muted`                                                 |
+| `--cta-card-fill`          | CtaCard   | The background                      | `--color-surface-quiet`                                                |
+| `--eyebrow-color`          | Eyebrow   | The text color                      | `--color-accent-subtle-foreground`                                     |
+| `--eyebrow-inverse-color`  | Eyebrow   | The text color on a dark background | `--color-foreground-inverse`                                           |
+| `--eyebrow-fill`           | Eyebrow   | The chip's background               | Depends on the eyebrow's style; see [Eyebrow](/blocks/eyebrow#styling) |
+| `--eyebrow-border-color`   | Eyebrow   | The chip's border                   | Depends on the eyebrow's style; see [Eyebrow](/blocks/eyebrow#styling) |
+| `--eyebrow-padding`        | Eyebrow   | The space inside the chip           | 4 px at the top and bottom, 12 px at the sides                         |
+| `--eyebrow-text`           | Eyebrow   | The font size                       | `--text-sm`                                                            |
+| `--eyebrow-text-transform` | Eyebrow   | The letter case                     | `none`                                                                 |
 
 If no token does what you need,
 [open an issue](https://github.com/webf-run/sprinkles/issues) asking for one,
@@ -199,11 +199,11 @@ you find yourself adding the same `class` in two places, Sprinkles is
 probably missing a token for it.
 
 Sprinkles ships a lint rule that keeps your own classes to the sizes, spacing
-steps and colour tokens Sprinkles defines. It flags:
+steps and color tokens Sprinkles defines. It flags:
 
 - arbitrary values, such as `text-[15px]`;
 - fractional spacing, such as `gap-2.5`, since spacing comes in 4 px steps;
-- palette colours, such as `bg-purple-594`, which your theme can't change;
+- palette colors, such as `bg-purple-594`, which your theme can't change;
 - classes that reach inside a component, such as `[&_h3]:text-lg`.
 
 It checks `class`, `class:list`, `classList`, props such as `imageClass`, and
@@ -248,7 +248,7 @@ Any selector works. This one uses a `data-tokens` attribute because menus and
 dialogs that open from the section can carry the same attribute, so the rule
 styles them too; see [Styling overlays](/styling/overlays).
 
-Nothing checks colours you set in CSS, so pick ones your theme already uses
+Nothing checks colors you set in CSS, so pick ones your theme already uses
 for the same kind of thing, as `surface-muted` is here.
 
 Set semantic and component tokens this way. Using a primitive as a value, as
@@ -265,5 +265,5 @@ section does nothing:
 }
 ```
 
-[Semantic tokens](/styling/semantic-tokens#for-one-part-of-a-page) explains
+[Design tokens](/styling/design-tokens#for-one-part-of-a-page) explains
 why.

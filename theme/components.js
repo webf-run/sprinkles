@@ -7,7 +7,7 @@
  * `components.css` in step.
  *
  * Kinds, and the values a theme file may give them:
- *  - `color`: a semantic or categorical colour (`surface-muted`), or
+ *  - `color`: a semantic or categorical color (`surface-muted`), or
  *    `transparent`;
  *  - `spacing`: one or two grid steps (`0`, `1 3`);
  *  - `text`: a fluid type step or a title role (`fluid-xs`, `title`), with
@@ -20,7 +20,7 @@
  * @property {string} name The token, without `--`.
  * @property {string} component
  * @property {'color' | 'spacing' | 'text' | 'keyword'} kind
- * @property {string | null} fallback The colour token a check uses when a theme leaves the token unset; null when the fallback depends on where the component sits.
+ * @property {string | null} fallback The color token a check uses when a theme leaves the token unset; null when the fallback depends on where the component sits.
  * @property {string[]} [values] A keyword's values.
  */
 
@@ -81,9 +81,9 @@ const Surfaces = [
 ];
 
 /**
- * Contrast pairs for colour component tokens: [text, background, minimum].
+ * Contrast pairs for color component tokens: [text, background, minimum].
  * A name is a component token when it is on the list above, otherwise a
- * semantic colour. A pair is skipped when either side is unset with no
+ * semantic color. A pair is skipped when either side is unset with no
  * fallback, or `transparent`: then the text sits on what is behind it, which
  * the other pairs cover.
  * @type {[string, string, number][]}

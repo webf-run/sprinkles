@@ -31,17 +31,17 @@ export default function Example() {
           title: 'Clear skies, coffee, nobody else',
           description: 'Mornings you will want to bottle.',
           credit: {
-            text: 'mirobo · CC0 · colour-graded',
+            text: 'mirobo · CC0 · color-graded',
             href: 'https://commons.wikimedia.org/wiki/File:View_of_lake_in_forest.jpg',
           },
         },
         {
           src: '/images/cc/cool-mountain-lake.jpg',
-          alt: 'A calm blue lake lined with autumn-coloured trees under a clear sky',
+          alt: 'A calm blue lake lined with autumn-colored trees under a clear sky',
           badge: '120 pitches',
           title: 'Open sky',
           credit: {
-            text: 'AS Photography · CC BY 4.0 · colour-graded',
+            text: 'AS Photography · CC BY 4.0 · color-graded',
             href: 'https://commons.wikimedia.org/wiki/File:Mountain_lake_and_a_clear_blue_sky_(54844909972).jpg',
           },
         },

@@ -32,8 +32,8 @@ export interface InlineAlertProps {
   class?: string;
 }
 
-/** Border style: a 2 px rule in the role's bold colour on the page surface. */
-const BorderColour: Record<InlineAlertVariant, string> = {
+/** Border style: a 2 px rule in the role's bold color on the page surface. */
+const BorderColor: Record<InlineAlertVariant, string> = {
   neutral: 'border-border-strong',
   informative: 'border-informative',
   positive: 'border-positive',
@@ -41,8 +41,8 @@ const BorderColour: Record<InlineAlertVariant, string> = {
   negative: 'border-negative',
 };
 
-/** Icons take the role's colour; on a tint, its `-subtle-foreground`, checked against that tint. */
-const IconColour: Record<
+/** Icons take the role's color; on a tint, its `-subtle-foreground`, checked against that tint. */
+const IconColor: Record<
   InlineAlertFillStyle,
   Record<InlineAlertVariant, string>
 > = {
@@ -89,7 +89,7 @@ export function InlineAlert(props: InlineAlertProps) {
       class={cn(
         'box-border flex gap-3 rounded-xl border-2 p-4 text-sm text-foreground',
         fill() === 'border'
-          ? cn('bg-surface', BorderColour[variant()])
+          ? cn('bg-surface', BorderColor[variant()])
           : cn('border-transparent', ToneSubtleSurface[variant()]),
         props.class
       )}
@@ -99,7 +99,7 @@ export function InlineAlert(props: InlineAlertProps) {
           <span class='flex h-5 shrink-0 items-center'>
             <Dynamic
               component={icon()}
-              class={cn('size-5', IconColour[fill()][variant()])}
+              class={cn('size-5', IconColor[fill()][variant()])}
               aria-hidden='true'
             />
           </span>

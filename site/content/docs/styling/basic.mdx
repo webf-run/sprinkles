@@ -1,23 +1,86 @@
 ---
 title: Styling basics
-description: Give your site its own look, first by setting a few design tokens, then by generating a theme.
+description: The key concepts behind Sprinkles' styling, then how to give your site its own look with a few design tokens and a generated theme.
 sidebar:
   label: Basics
   order: 1
 ---
 
-On the [Installation](/getting-started/installation) page, we loaded
-Sprinkles' styles and saw how to turn on dark mode. On this page, we'll give
-your site its own look, first by setting a few design tokens to try it out,
-then by generating a theme for the whole site.
+Before you start customizing Sprinkles, we have to cover a few basic
+concepts about Sprinkles' design tokens and theming.
 
-Out of the box, Sprinkles' accent, the colour that stands for your brand,
-is blue. Links, accent buttons and selected items use it. Backgrounds are
-grey, which works well in light and dark mode, and headings are set in
-Georgia.
+### Key concepts
+
+- The library works with one key color, which represents your brand.
+- Other libraries call this key color the **brand** color or the
+  **primary** color. Sprinkles calls it the **accent**, as Adobe Spectrum
+  does, and its design token is `--color-accent`.
+- In Sprinkles, as in Spectrum, **primary** means something else. A primary
+  button, `<Button variant='primary'>`, is a strong grey button for an
+  important action, and it doesn't use your brand color. For a button in
+  your brand color, use `<Button variant='accent'>`.
+- The accent is what makes all the components look consistent with each
+  other. When you change it, every component that uses it changes too.
+- The library uses **design tokens** that define colors, fonts, spacing and
+  other visual properties.
+- All the design tokens are fully defined as CSS variables. No additional
+  configuration in JavaScript is needed to use them.
+- A **theme** is a collection of design token values that gives your site a
+  consistent look and feel.
+- The default theme supports both light and dark color modes. Most color
+  tokens hold two colors, one for each mode, in CSS's `light-dark()`
+  function.
+- **Color mode** is different from the theme itself. Color mode only
+  affects the lightness or darkness of the colors, not the overall design
+  system. [Themes and color modes](/styling/theme#themes-and-color-modes)
+  shows the difference.
+- The **palette** is the set of named colors that the default theme's
+  tokens use, such as `--color-blue-593`. You can find Sprinkles' color
+  palette on the [How color works](/styling/color#where-the-colors-come-from)
+  page.
+- Design tokens are layered and closely follow Adobe Spectrum's design token
+  methodology. There are three levels, and
+  [Customization](/styling/customization#how-a-component-gets-its-look)
+  follows one value through all three:
+  - A **primitive** is a raw value, such as a color from the palette
+    (`--color-blue-593`) or a step of the radius scale (`--radius-lg`). The
+    default theme uses these primitives to set most semantic tokens.
+  - A **semantic token** is named after what a value is used for, never
+    after a component, such as `--color-accent`. Most components use
+    semantic tokens, and they're the tokens you'll set most often.
+  - A **component token** changes one component only, such as
+    `--cta-card-fill`, the background of a CtaCard.
+- **Sprinkles** uses these design tokens and themes to ensure a consistent
+  look across all components.
+- The default Sprinkles theme is based on a **blue** accent. When you
+  generate your own theme, you can change it to match your brand or design
+  system.
+- A **band** is a full-width background behind a whole section, such as a
+  hero, a call-to-action section or a footer. Sprinkles has three bands. The
+  dark band is near black, the accent band is in your accent color, and the
+  quiet band is a soft grey that sets a section apart from the page. Blocks
+  such as [CtaSection](/blocks/cta-section) draw a band behind themselves,
+  and their `surface` prop picks which one.
+- The **highlight** is a bright second color, used only on the dark band,
+  for example for its call-to-action button
+  (`<Button variant='highlight'>`). It's orange in the default theme.
+- **Contrast** is how much text stands out from its background, written as
+  a ratio such as 4.5:1. Text needs a contrast of at least 4.5:1 to be easy
+  to read.
+
+Out of the box, Sprinkles' accent is **blue**. Links, accent buttons and
+selected items use it. Backgrounds are grey, which works well in light and
+dark mode, and headings are set in Georgia.
+
+Setting your own design tokens is relatively straightforward, with the
+exception of color tokens: most of them need a color for each mode, and
+text on both colors needs enough contrast. We'll explore how to set a few
+key design tokens yourself, before generating a full theme for your site.
 
 ## Try your own look with a few tokens
 
+The key thing to remember is that a design token is just a CSS variable,
+i.e. a **custom property**.
 The quickest way to see Sprinkles in your own look is to set a few design
 tokens yourself. Put this rule in your own stylesheet, below the line that
 imports Sprinkles' styles:
@@ -36,15 +99,15 @@ imports Sprinkles' styles:
 
 Every button, field and link on the page changes at once, because they all
 read these tokens. It takes a minute and needs no tools, so it's a good way
-to experiment. A few colours that go with the accent, such as the focus
+to experiment. A few colors that go with the accent, such as the focus
 ring, stay blue, because they have tokens of their own.
-[Semantic tokens](/styling/semantic-tokens) lists every token you can set.
+[Design tokens](/styling/design-tokens) lists every token you can set.
 
 ## Generate a theme for your whole site
 
 When you're ready to give your whole site your brand, generate a theme. You
 write your decisions in a small JSON file, and the `sprinkles theme` command
-writes every token they change, including all the colours that go with your
+writes every token they change, including all the colors that go with your
 accent:
 
 ```json title="theme.json"
@@ -78,12 +141,12 @@ Sprinkles' styles:
 @import './site-theme.css';
 ```
 
-The generator picks every colour so that text on it is readable in light
+The generator picks every color so that text on it is readable in light
 and dark mode, so you never check contrast by hand. To see the same
 components in another site's theme, try the **Theme** menu in this site's
 header.
 
-Next, [How colour works](/styling/colour) explains where these colours come
+Next, [How color works](/styling/color) explains where these colors come
 from, and [Generate a theme](/styling/generate-theme) shows how to make a
 theme of your own and explains each theme input.
 [Customization](/styling/customization) then gives an overview of every way

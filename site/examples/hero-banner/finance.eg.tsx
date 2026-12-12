@@ -36,7 +36,7 @@ export default function Example() {
       image='/images/cc/cool-finance.jpg'
       imagePosition='center'
       imageCredit={{
-        text: 'Photo: Brian Papantonio · CC BY 2.0 · colour-graded',
+        text: 'Photo: Brian Papantonio · CC BY 2.0 · color-graded',
         href: 'https://commons.wikimedia.org/wiki/File:Denver_Skyline_at_Blue_Hour.jpg',
       }}
       eyebrow='Finance & public services · One secure place'

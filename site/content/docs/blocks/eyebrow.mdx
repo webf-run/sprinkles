@@ -68,7 +68,7 @@ CtaCard already does this for its own eyebrow.
 ## On a dark band or a photo
 
 On a dark background, such as the dark band, the accent band or a photo, add
-`inverse`. The text turns white, or whatever colour your theme gives
+`inverse`. The text turns white, or whatever color your theme gives
 `--eyebrow-inverse-color`. HeroBanner and CtaSection already do this for
 their own eyebrows when they're dark.
 
@@ -92,15 +92,15 @@ Set these tokens in the `components` section of your theme to change every
 eyebrow on your site, or in CSS to change the eyebrows in one part of a
 page. [Customization](/styling/customization) explains both.
 
-| Token                      | What it changes                | Default                                                                                    |
-| -------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
-| `--eyebrow-color`          | The text colour                | `--color-accent-subtle-foreground`                                                         |
-| `--eyebrow-inverse-color`  | The text colour with `inverse` | `--color-foreground-inverse`, which is white                                               |
-| `--eyebrow-fill`           | The chip's background          | `--color-accent-subtle`; `--color-surface` when outlined; translucent white with `inverse` |
-| `--eyebrow-border-color`   | The chip's border              | The text colour, faded; `--color-accent` when outlined                                     |
-| `--eyebrow-padding`        | The space inside the chip      | 4 px top and bottom, 12 px at the sides                                                    |
-| `--eyebrow-text`           | The font size                  | `--text-sm`                                                                                |
-| `--eyebrow-text-transform` | The letter case                | `none`                                                                                     |
+| Token                      | What it changes               | Default                                                                                    |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `--eyebrow-color`          | The text color                | `--color-accent-subtle-foreground`                                                         |
+| `--eyebrow-inverse-color`  | The text color with `inverse` | `--color-foreground-inverse`, which is white                                               |
+| `--eyebrow-fill`           | The chip's background         | `--color-accent-subtle`; `--color-surface` when outlined; translucent white with `inverse` |
+| `--eyebrow-border-color`   | The chip's border             | The text color, faded; `--color-accent` when outlined                                      |
+| `--eyebrow-padding`        | The space inside the chip     | 4 px top and bottom, 12 px at the sides                                                    |
+| `--eyebrow-text`           | The font size                 | `--text-sm`                                                                                |
+| `--eyebrow-text-transform` | The letter case               | `none`                                                                                     |
 
 `--eyebrow-fill` and `--eyebrow-border-color` have a different default for
 each style, but a value you set replaces all of them: `transparent` removes
@@ -111,7 +111,7 @@ the chip from every eyebrow, outlined and inverse ones included.
 `fluid-xs` sets all three. In CSS, set all three yourself, as the
 [plain text example](#plain-text) does.
 
-For plain uppercase labels in your accent colour, with the highlight colour
+For plain uppercase labels in your accent color, with the highlight color
 on dark bands:
 
 ```json title="theme.json"
@@ -128,7 +128,7 @@ on dark bands:
 }
 ```
 
-The generator checks that both text colours stand out from everything they
+The generator checks that both text colors stand out from everything they
 sit on: the page, a CTA card, the dark and accent bands, and the eyebrow's
 own background.
 
@@ -137,7 +137,7 @@ own background.
 - The eyebrow is a paragraph above the heading, not part of it, so the
   heading's accessible name is the title alone.
 - Its text has at least 4.5:1 contrast on everything it sits on, in light
-  and dark, including the colours your theme picks.
+  and dark, including the colors your theme picks.
 - Write the label in sentence case, even when your theme shows it in
   uppercase. Screen readers may spell out text written in capitals.
 

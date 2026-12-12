@@ -20,7 +20,7 @@ export default function Example() {
       align='center'
       image='/images/cc/cool-forest-lake.jpg'
       imageCredit={{
-        text: 'Photo: mirobo · CC0 · colour-graded',
+        text: 'Photo: mirobo · CC0 · color-graded',
         href: 'https://commons.wikimedia.org/wiki/File:View_of_lake_in_forest.jpg',
       }}
       eyebrow='Restoring habitats together'

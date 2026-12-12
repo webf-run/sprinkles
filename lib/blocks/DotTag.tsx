@@ -4,8 +4,8 @@ import { cn } from '../utils';
 export interface DotTagProps {
   label: string;
   /**
-   * The dot's colour. Leave it out for a dot in the text's colour; pick a
-   * tone only when the colour means something (`positive` for open).
+   * The dot's color. Leave it out for a dot in the text's color; pick a
+   * tone only when the color means something (`positive` for open).
    */
   variant?: Tone;
   class?: string;

@@ -1,8 +1,8 @@
 import type { Categorical, FillStyle, Role } from './control';
 
 /**
- * The colours a label or a card can take: a semantic role, the design's
- * `highlight`, or a categorical colour (the docs' Semantic tokens page).
+ * The colors a label or a card can take: a semantic role, the design's
+ * `highlight`, or a categorical color (the docs' Design tokens page).
  * Badge, the marketing cards and anything else that is "tinted" share it, so
  * `variant='positive' fillStyle='subtle'` looks the same everywhere.
  */
@@ -36,7 +36,7 @@ export function toTone(
  * Tailwind finds them when it scans the library.
  */
 
-/** Background and text of each tone at each fill style. `outline` adds only the border colour and text. */
+/** Background and text of each tone at each fill style. `outline` adds only the border color and text. */
 export const ToneFill: Record<Tone, Record<FillStyle, string>> = {
   accent: {
     bold: 'bg-accent text-accent-foreground',
@@ -117,7 +117,7 @@ export const ToneSubtleSurface: Record<Tone, string> = {
 };
 
 /**
- * An icon "chip" in the tone: the quiet fill with the tone's text colour.
+ * An icon "chip" in the tone: the quiet fill with the tone's text color.
  * The icon chip of a card, a feature list or an empty state.
  */
 export const ToneIcon: Record<Tone, string> = {
@@ -135,7 +135,7 @@ export const ToneIcon: Record<Tone, string> = {
   yellow: 'bg-yellow-subtle text-yellow-subtle-foreground',
 };
 
-/** The same chip on a tinted (subtle) card: a surface-coloured chip, so it still stands out. */
+/** The same chip on a tinted (subtle) card: a surface-colored chip, so it still stands out. */
 export const ToneIconOnSubtle: Record<Tone, string> = {
   accent: 'bg-surface text-accent-subtle-foreground',
   neutral: 'bg-surface text-neutral-subtle-foreground',
@@ -151,7 +151,7 @@ export const ToneIconOnSubtle: Record<Tone, string> = {
   yellow: 'bg-surface text-yellow-subtle-foreground',
 };
 
-/** A dot in the tone's bold colour. */
+/** A dot in the tone's bold color. */
 export const ToneDot: Record<Tone, string> = {
   accent: 'bg-accent',
   neutral: 'bg-neutral',

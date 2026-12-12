@@ -57,9 +57,14 @@ Flag every passage with a real problem of this kind, for example:
   reader sees or does;
 - an example or figure that shows a solution before the reader has seen the
   problem it solves, or that makes two points at once;
-- a noun that is shorthand ("a blue" for "a blue colour") or too broad for
-  the sentence to be true as written ("tokens" where only colour tokens are
-  meant).
+- a noun that is shorthand ("a blue" for "a blue color") or too broad for
+  the sentence to be true as written ("tokens" where only color tokens are
+  meant);
+- a term a page uses without defining it, when the Key concepts list at the
+  top of the section's first page doesn't define it either;
+- a word you know from CSS or another library (primary, theme, custom
+  property) that means something different here, without the page saying
+  so.
 
 Don't flag commas, spelling variants or matters of taste that don't hurt
 understanding. Don't invent problems: if a page is fine, say so.

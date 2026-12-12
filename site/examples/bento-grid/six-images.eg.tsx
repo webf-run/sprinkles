@@ -11,7 +11,7 @@ export default function Example() {
       items={[
         {
           src: '/images/cc/restaurant.jpg',
-          alt: 'A table laid with colourful salads and shared plates in a bright dining room',
+          alt: 'A table laid with colorful salads and shared plates in a bright dining room',
           badge: 'Open daily',
           title: 'Sit down to supper',
           description: 'Seasonal plates, made to share.',
@@ -30,7 +30,7 @@ export default function Example() {
           description: 'Order by noon and collect on your way.',
           action: { label: 'Order a hamper', href: '#hamper' },
           credit: {
-            text: 'mirobo · CC0 · colour-graded',
+            text: 'mirobo · CC0 · color-graded',
             href: 'https://commons.wikimedia.org/wiki/File:View_of_lake_in_forest.jpg',
           },
         },

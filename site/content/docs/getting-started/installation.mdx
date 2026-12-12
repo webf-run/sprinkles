@@ -13,8 +13,8 @@ styles, use a first component and turn on dark mode.
 
 ## Before you start
 
-Sprinkles needs Solid 1.9. Solid 2 is now the version npm installs by
-default, and some starters, such as Vite's and Rsbuild's Solid templates and
+Currently, Sprinkles works with Solid 1.9. Solid 2 is now the latest release.
+Some starter kits, such as Vite's and Rsbuild's Solid templates and
 `npx astro add solid`, set up new projects on it. Check that `solid-js` in
 your `package.json` is version 1.9.
 
@@ -54,7 +54,7 @@ npm install lucide-solid
 ## Load the styles
 
 Sprinkles' components are styled with Tailwind CSS v4, and their classes
-read design tokens: CSS variables that hold every colour, font size, corner
+read design tokens: CSS variables that hold every color, font size, corner
 radius and spacing value. Before a component looks right, your site has to
 load those tokens and classes.
 
@@ -108,10 +108,10 @@ own markup, such as `bg-accent` or `text-foreground`.
 
 ### Build for current browsers
 
-Sprinkles' colours use CSS's `light-dark()` function, which holds one colour
+Sprinkles' colors use CSS's `light-dark()` function, which holds one color
 for light mode and one for dark mode. Some bundlers build CSS for older
 browsers by default and rewrite `light-dark()` into a form that breaks every
-Sprinkles colour: buttons lose their background, for example. Vite 8 does
+Sprinkles color: buttons lose their background, for example. Vite 8 does
 this, and so do SolidStart, which builds with Vite, and Rsbuild. Astro
 doesn't, so an Astro site needs no change.
 
@@ -241,11 +241,11 @@ import { SaveButton } from '../components/SaveButton';
 
 ## Turn on dark mode
 
-Light and dark are the two colour modes, and every component works in both.
+Light and dark are the two color modes, and every component works in both.
 In light mode the page is light with dark text. In dark mode it's dark with
-light text, and each colour, your brand colour included, switches to a
+light text, and each color, your brand color included, switches to a
 version made for a dark background. We'll see how in
-[How colour works](/styling/colour). Fonts and corners stay the same in both
+[How color works](/styling/color). Fonts and corners stay the same in both
 modes: they come from a theme, which we'll meet in
 [Styling basics](/styling/basic).
 
@@ -276,7 +276,7 @@ and tooltips don't render where you place them: Sprinkles moves them to the
 end of `<body>`, so they can float above the page. A menu opened from the
 dark section is outside it, so it opens light.
 [Styling overlays](/styling/overlays) shows how to give it the section's
-colour mode.
+color mode.
 
 ### Let visitors choose
 
@@ -310,11 +310,12 @@ applyScheme(saved);
 
 Put the whole snippet in an inline `<script>` in `<head>`, so a returning
 visitor's choice applies before the page appears, without a flash of the
-wrong colour mode. Then call `setScheme` from your toggle.
+wrong color mode. Then call `setScheme` from your toggle.
 
 ## Next steps
 
-- [Styling basics](/styling/basic) shows how to give your site its own look.
+- [Styling basics](/styling/basic) explains the key concepts behind
+  Sprinkles' styling, and shows how to give your site its own look.
 - The [components](/components) and [blocks](/blocks) pages show
   everything Sprinkles has.
 - Each component has a page with its parts, options, states and props. Start
