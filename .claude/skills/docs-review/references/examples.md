@@ -298,7 +298,8 @@ and, after the list, says what's hard before the steps start:
 > Setting your own design tokens is relatively straightforward, with the
 > exception of color tokens: most of them need a color for each mode, and
 > text on both colors needs enough contrast. We'll explore how to set a few
-> key design tokens yourself, before generating a full theme for your site.
+> key design tokens yourself here, and generate a full theme for your site
+> later, on the Theme page.
 
 What changed: the reader gets every word the Styling guide relies on before
 the first step, each in one full sentence with the term in bold, so later
@@ -417,12 +418,40 @@ from the recap to a short paragraph on what the tables show (the input that
 sets each token, and the Tailwind class each token gives you), then to the
 tables. The parts only it had moved to where a reader looks for them:
 
-- The reason a primitive changed on a section does nothing moved to
+- The reason a primitive changed on a section doesn't reach cards moved to
   Customization, next to its own works/doesn't-work pair. Customization had
-  linked to Design tokens for it.
+  linked to Design tokens for it. (It then said the change "does nothing";
+  see "Two pages that disagreed about one rule" below.)
 - The type tokens' line height and letter spacing companions moved next to
   the Type table, beside the related advice about `leading-*` classes.
 - "Set a role's tokens together, and check their contrast" moved under the
   table of a role's tokens, which shows the group.
 - The link to giving a section a theme of its own moved to Customization's
   sentence that nothing checks colors set in CSS.
+
+## Two pages that disagreed about one rule
+
+Before, Customization:
+
+> Changing a primitive itself on a section does nothing: […]
+> `--radius-2xl: 0.5rem;` /* Does nothing: cards don't read --radius-2xl. */
+>
+> Why the second line does nothing: `--radius-surface` is defined once, for
+> the whole page, as a copy of `--radius-2xl`. By the time your section
+> changes `--radius-2xl`, the copy has already been made.
+
+The Theme page, two pages later, said the same change leaves a section
+"half changed", and showed the fix. The code sided with the Theme page:
+cards read `--radius-surface`, but IconTile and the icons in FeatureCard and
+BenefitCard use `rounded-2xl` directly, so they do change.
+
+After, Customization calls the line "Half works", names a component it does
+change (an IconTile of size `xl`), and explains the mechanism in the Theme
+page's words: "A token whose value uses `var()` gets its final value on
+the element where it's written." It then links to the Theme page for
+writing the semantic tokens again.
+
+What changed: the claim was checked against every class in `lib/` that uses
+the primitive, not just the component in the example. "Does nothing" was
+true of cards and false of the page. The "copy" metaphor also went, because
+it explained the same thing in a second set of words.

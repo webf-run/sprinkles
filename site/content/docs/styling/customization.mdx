@@ -2,7 +2,7 @@
 title: Customization
 description: Make Sprinkles look like your site, across the whole site or in one part of a page, without copying components.
 sidebar:
-  order: 3
+  order: 2
 ---
 
 import ExampleBlock from '../../../playground/ExampleBlock.astro';
@@ -17,54 +17,26 @@ tokens: the CSS variables that components take their colors, sizes and
 corners from. Change a token once, and every component that uses it changes
 too, across the whole site or inside one part of a page.
 
-## How a component gets its look
-
-Tokens come in three levels, and each one takes its value from the level
-below it. Follow the background of a CtaCard, the call-to-action card, down
-through them:
-
-1. The card's background is `--cta-card-fill`, a **component token**. It
-   belongs to CtaCard alone. Unless you set it, its value is
-   `var(--color-surface-quiet)`.
-2. `--color-surface-quiet` is a **semantic token**, named for what it's used
-   for rather than for a component: the soft grey that sets a section apart
-   from the page. CtaCard uses the same grey. The default theme sets it to
-   `var(--color-gray-42)`. A theme you generate sets it to color values
-   instead, such as `light-dark(#f7f1eb, #26221e)` in the Studio theme,
-   which you can try in the **Theme** menu in the header.
-3. `--color-gray-42` is a **primitive**: one of the greys in Sprinkles'
-   [palette](/styling/color#where-the-colors-come-from), a raw color
-   value.
-
-So there are two places to change the card's background. Change
-`--color-surface-quiet`, through your theme, and every soft grey section
-changes along with the card. Set `--cta-card-fill`, and only CTA cards
-change. You rarely need a primitive yourself, because the tokens cover
-almost everything.
-[Use palette colors by name](/styling/color#use-palette-colors-by-name)
-shows when you might.
-
-Sizes and corners work the same way. A CTA card's title size is
-`--text-title`, a semantic token whose default is the primitive
-`--text-fluid-3xl`, a step of the type scale. A button's corner is
-`--radius-control`, whose default is `--radius-lg`, a step of the radius
-scale.
+In styling basics, we listed four ways to customize Sprinkles and tried the
+quickest one, setting a few tokens in CSS. On this page, we'll look at each
+way in turn and when to choose it, and then at how to change the look of one
+part of a page.
 
 ## Four ways to change the look
 
 From the broadest to the most specific:
 
-| Approach         | What it changes                                                                                         | Where you set it     |
-| ---------------- | ------------------------------------------------------------------------------------------------------- | -------------------- |
-| Your theme       | Your brand: accent color, greys, fonts, how round corners are, card shadows and spacing                 | `theme.json`         |
-| Semantic tokens  | One property that many components share, such as the size of every title or the corners of every button | `theme.json`, or CSS |
-| Component tokens | One component that should look different from the rest                                                  | `theme.json`, or CSS |
-| The `class` prop | One element, in one place                                                                               | Your markup          |
+| Approach         | What it changes                                                                                         | Where you set it               |
+| ---------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Your theme       | Your brand: accent color, greys, fonts, how round corners are, card shadows and spacing                 | `theme.json`                   |
+| Semantic tokens  | One property that many components share, such as the size of every title or the corners of every button | CSS, and a few in `theme.json` |
+| Component tokens | One component that should look different from the rest                                                  | `theme.json`, or CSS           |
+| The `class` prop | One element, in one place                                                                               | Your markup                    |
 
 Where you start depends on what you're doing:
 
 - To try Sprinkles in your own look, set a few semantic tokens in CSS, as
-  [Styling basics](/styling/basic#try-your-own-look-with-a-few-tokens) shows. It takes a minute
+  [Styling basics](/styling/basic#simple-customization-with-a-few-tokens) shows. It takes a minute
   and needs no tools.
 - To fit Sprinkles into a site you already have, match it one token at a
   time. Set the semantic tokens your site already has values for, such as
@@ -88,7 +60,7 @@ the same change, and nothing checks it.
 Most of a site's look comes from a handful of decisions: an accent color,
 how warm the greys are, the fonts, how round the corners are. Write them in
 `theme.json`, and the `sprinkles theme` command turns them into every token
-Sprinkles uses, in light and dark:
+they change, in light and dark:
 
 ```json title="theme.json"
 {
@@ -102,16 +74,24 @@ Sprinkles uses, in light and dark:
 From one color, such as your accent, the generator makes a hover shade, a
 pressed shade and a text color that's readable on it, all chosen to work
 together. That's the main reason to generate your colors rather than set
-them by hand. [Generate a theme](/styling/generate-theme) explains every
-input.
+them by hand. The command writes a CSS file, which you import after
+Sprinkles' styles. The [Theme](/styling/generate-theme) page shows the
+steps and explains every input.
 
 ### Semantic tokens
 
-You can set semantic tokens in `theme.json`, as below, or in CSS, as
-[Styling basics](/styling/basic#try-your-own-look-with-a-few-tokens) shows. The difference from
-your theme's own inputs is how far they reach. The theme's `radius` makes every corner on the site
-rounder or squarer. The semantic token `--radius-control` changes only the
-corners of controls, such as buttons and fields.
+You can set any semantic token in CSS, as
+[Styling basics](/styling/basic#simple-customization-with-a-few-tokens)
+shows. A few of them also have inputs of their own in `theme.json`: `type`
+sets the size and weight of titles, and `corners` sets the corners of
+controls and cards. The other semantic tokens have no input, so you set
+them in CSS. If you write a token's name in `theme.json`, such as
+`"radius-control"`, the `sprinkles theme` command stops with an error.
+
+The difference from the theme's other inputs is how far they reach. The
+theme's `radius` makes every corner on the site rounder or squarer.
+`corners.control` sets the semantic token `--radius-control`, which changes
+only the corners of controls, such as buttons and fields.
 
 To make every title regular weight and a little smaller, and every control
 pill-shaped:
@@ -256,19 +236,30 @@ page needs colors of its own, give it a
 instead, so its colors are picked and checked together.
 
 Set semantic and component tokens this way. Using a primitive as a value, as
-`var(--radius-lg)` does above, is fine, but changing a primitive itself on a
-section does nothing:
+`var(--radius-lg)` does above, is fine. Changing a primitive itself on a
+section only half works:
 
 ```css
 [data-tokens='soft'] {
   /* Works: cards in this section get smaller corners. */
   --radius-surface: var(--radius-lg);
 
-  /* Does nothing: cards don't read --radius-2xl. */
+  /* Half works: some icons get smaller corners, but cards don't. */
   --radius-2xl: 0.5rem;
 }
 ```
 
-Why the second line does nothing: `--radius-surface` is defined once, for
-the whole page, as a copy of `--radius-2xl`. By the time your section
-changes `--radius-2xl`, the copy has already been made.
+The second line changes only the few components that use `--radius-2xl`
+directly, such as an [IconTile](/blocks/icon-tile) of size `xl`. Cards
+read `--radius-surface`, and the second line doesn't reach them, even
+though `--radius-surface` is `var(--radius-2xl)` by default.
+
+Here's why. A token whose value uses `var()` gets its final value on the
+element where it's written. Sprinkles writes
+`--radius-surface: var(--radius-2xl)` on `<html>`, so on `<html>` it becomes
+1rem, the default, and every element inside inherits that finished 1rem, not
+an instruction to look up `--radius-2xl`. So set the semantic token itself on
+the section, as the first line does. If you do change a primitive on a
+section, write the semantic tokens made from it again in the same rule, as
+[Scope a theme to part of a page](/styling/generate-theme#scope-a-theme-to-part-of-a-page)
+shows.

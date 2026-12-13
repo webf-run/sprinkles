@@ -1,6 +1,6 @@
 ---
 title: Styling basics
-description: The key concepts behind Sprinkles' styling, then how to give your site its own look with a few design tokens and a generated theme.
+description: The key concepts behind Sprinkles' styling, the ways to customize it, and how to give your site its own look with a few design tokens.
 sidebar:
   label: Basics
   order: 1
@@ -32,15 +32,14 @@ concepts about Sprinkles' design tokens and theming.
   function.
 - **Color mode** is different from the theme itself. Color mode only
   affects the lightness or darkness of the colors, not the overall design
-  system. [Themes and color modes](/styling/theme#themes-and-color-modes)
-  shows the difference.
+  system. [Themes and color modes][5] shows the difference.
 - The **palette** is the set of named colors that the default theme's
   tokens use, such as `--color-blue-593`. You can find Sprinkles' color
-  palette on the [How color works](/styling/color#where-the-colors-come-from)
+  palette on the [How color works][6]
   page.
 - Design tokens are layered and closely follow Adobe Spectrum's design token
   methodology. There are three levels, and
-  [Customization](/styling/customization#how-a-component-gets-its-look)
+  [Design tokens][7]
   follows one value through all three:
   - A **primitive** is a raw value, such as a color from the palette
     (`--color-blue-593`) or a step of the radius scale (`--radius-lg`). The
@@ -59,7 +58,7 @@ concepts about Sprinkles' design tokens and theming.
   hero, a call-to-action section or a footer. Sprinkles has three bands. The
   dark band is near black, the accent band is in your accent color, and the
   quiet band is a soft grey that sets a section apart from the page. Blocks
-  such as [CtaSection](/blocks/cta-section) draw a band behind themselves,
+  such as [CtaSection][8] draw a band behind themselves,
   and their `surface` prop picks which one.
 - The **highlight** is a bright second color, used only on the dark band,
   for example for its call-to-action button
@@ -75,15 +74,36 @@ dark mode, and headings are set in Georgia.
 Setting your own design tokens is relatively straightforward, with the
 exception of color tokens: most of them need a color for each mode, and
 text on both colors needs enough contrast. We'll explore how to set a few
-key design tokens yourself, before generating a full theme for your site.
+key design tokens yourself here, and generate a full theme for your site
+later, on the [Theme][4] page.
 
-## Try your own look with a few tokens
+## Ways to customize Sprinkles
 
-The key thing to remember is that a design token is just a CSS variable,
-i.e. a **custom property**.
-The quickest way to see Sprinkles in your own look is to set a few design
-tokens yourself. Put this rule in your own stylesheet, below the line that
-imports Sprinkles' styles:
+Depending on your design needs, there are four ways in which you can customize
+Sprinkles' look:
+
+1. By changing individual semantic tokens in your stylesheet.
+2. By generating a complete theme.
+3. By overriding a specific component's styles via component tokens.
+4. By adding your own classes to a component with the `class` prop. This
+   changes one element in one place, so keep it for layout, such as a width
+   or a margin.
+
+You can also limit a customization to one area of your site or application,
+by setting the tokens on the element that contains it, such as a
+`<section>`, instead of on the whole page. Menus, dialogs and tooltips open
+outside that element, at the end of the page, so they need a little extra
+work, which [Styling overlays][2] explains. The [Customization][1] guide
+explains how to choose and apply these techniques across your site.
+
+---
+
+## Simple customization with a few tokens
+
+The key thing to remember is that a design token is just a CSS variable, i.e.
+a **custom property**. The quickest way to see Sprinkles in your own look is to
+set a few design tokens yourself. Put this rule in your own stylesheet, below
+the line that imports Sprinkles' styles:
 
 ```css
 :root {
@@ -101,53 +121,27 @@ Every button, field and link on the page changes at once, because they all
 read these tokens. It takes a minute and needs no tools, so it's a good way
 to experiment. A few colors that go with the accent, such as the focus
 ring, stay blue, because they have tokens of their own.
-[Design tokens](/styling/design-tokens) lists every token you can set.
+[Design tokens][9] lists every token you can set.
 
-## Generate a theme for your whole site
+---
+
+## What's next
+
+As said earlier, [Customization][1] page explains these four ways in more detail.
 
 When you're ready to give your whole site your brand, generate a theme. You
 write your decisions in a small JSON file, and the `sprinkles theme` command
 writes every token they change, including all the colors that go with your
-accent:
+accent. The [Theme][4] page shows how. Before that, read
+[How color works][3], which explains why most color tokens hold two colors
+and where Sprinkles' colors come from.
 
-```json title="theme.json"
-{
-  "accent": "#5d00b1",
-  "neutral": "warm",
-  "fonts": { "heading": "'Merriweather', serif" }
-}
-```
-
-Then generate a CSS file from it:
-
-```sh
-npx sprinkles theme theme.json > src/styles/site-theme.css
-```
-
-The generated file sets every token your decisions change: here a purple
-accent, slightly warm greys and Merriweather for headings. Import it after
-Sprinkles' styles:
-
-```css title="src/styles/global.css"
-/* Without Tailwind */
-@import '@webf/sprinkles/style.css';
-@import './site-theme.css';
-```
-
-```css title="src/styles/global.css"
-/* With Tailwind */
-@import 'tailwindcss';
-@import '@webf/sprinkles/theme.css';
-@import './site-theme.css';
-```
-
-The generator picks every color so that text on it is readable in light
-and dark mode, so you never check contrast by hand. To see the same
-components in another site's theme, try the **Theme** menu in this site's
-header.
-
-Next, [How color works](/styling/color) explains where these colors come
-from, and [Customization](/styling/customization) gives an overview of
-every way to change how Sprinkles looks.
-[Generate a theme](/styling/generate-theme) then shows how to make a theme
-of your own and explains each theme input.
+[1]: /styling/customization
+[2]: /styling/overlays
+[3]: /styling/color
+[4]: /styling/generate-theme
+[5]: /styling/theme#themes-and-color-modes
+[6]: /styling/color#where-the-colors-come-from
+[7]: /styling/design-tokens#how-a-component-gets-its-look
+[8]: /blocks/cta-section
+[9]: /styling/design-tokens

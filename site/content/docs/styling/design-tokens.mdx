@@ -37,21 +37,48 @@ uses the same names for them._
 
 </Card>
 
-This page lists the semantic tokens, the ones you'll set most often.
+## How a component gets its look
+
+To see how the three levels fit together, follow the background of a `<CtaCard />`,
+the call-to-action card, down through them:
+
+1. The card's background is `--cta-card-fill`, a **component token**. It
+   belongs to CtaCard alone. Unless you set it, its value is
+   `var(--color-surface-quiet)`.
+2. `--color-surface-quiet` is a **semantic token**: the soft grey that sets a
+   section apart from the page. The default theme sets it to
+   `var(--color-gray-42)`. In case of custom theme, your theme sets it to color values
+   instead, such as `light-dark(#f7f1eb, #26221e)` in the Studio theme,
+   which you can try in the **Theme** menu in the header.
+3. `--color-gray-42` is a **primitive**: one of the greys in Sprinkles'
+   [palette](/styling/color#where-the-colors-come-from), a raw color
+   value.
+
+So there are two places to change the card's background. Change
+`--color-surface-quiet` in your CSS, and every soft grey section changes
+along with the card. Set `--cta-card-fill`, and only CTA cards change.
+[Customization](/styling/customization#four-ways-to-change-the-look)
+explains when to choose each.
+
+Sizes and corners work the same way. A CTA card's title size is
+`--text-title`, a semantic token whose default is the primitive
+`--text-fluid-3xl`, a step of the type scale, until your theme picks another
+step. A button's corner is `--radius-control`, whose default is
+`--radius-lg`, a step of the radius scale.
+
+## Semantic tokens
+
+The rest of this page lists the semantic tokens, the ones you'll set most
+often.
 `--text-title` is the font size of titles such as a CTA card's.
 `--radius-control` is the corner radius of every button, field and toggle.
 `--color-surface-quiet` is the soft grey that sets a section apart from the
 page. Change one, and every component that uses it changes with it.
 Component tokens are listed on each component's page, under "Styling".
 
-`--text-title`, for example, takes its value from a primitive, a step of
-Sprinkles' type scale: it's `var(--text-fluid-3xl)` until your theme picks
-another step. [Customization](/styling/customization#how-a-component-gets-its-look)
-shows how the levels fit together.
-
 The tables below list each semantic token, what uses it, and the
 `theme.json` input that sets it, if there is one.
-[Generate a theme](/styling/generate-theme#inputs) explains each input. To
+The [Theme](/styling/generate-theme#inputs) page explains each input. To
 set a token in CSS instead, for the whole site or for one part of a page,
 see [Customization](/styling/customization#style-one-part-of-a-page).
 
@@ -159,7 +186,7 @@ A role's text colors are picked to be readable on that role's backgrounds,
 so all of a role's tokens are picked together. A generated theme does that
 for you. If you set a role's tokens yourself in CSS, set all of them, and
 check their contrast as
-[Write a theme by hand](/styling/theme#check-contrast) shows.
+[Theme - Manual Setup](/styling/theme#check-contrast) shows.
 
 Sprinkles has seven roles:
 

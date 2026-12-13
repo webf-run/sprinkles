@@ -145,8 +145,8 @@ so: "Before you start customizing Sprinkles, we have to cover a few basic
 concepts about Sprinkles' design tokens and theming." Before the steps, say
 which part is hard and why, then what we'll do: "Setting your own design
 tokens is relatively straightforward, with the exception of color tokens
-[…]. We'll explore how to set a few key design tokens yourself, before
-generating a full theme for your site." A reader warned about the hard part
+[…]. We'll explore how to set a few key design tokens yourself here, and
+generate a full theme for your site later, on the Theme page." A reader warned about the hard part
 doesn't think they went wrong when they reach it.
 
 **Explain a concept from what the reader can see.** Start with something on
@@ -243,9 +243,9 @@ In a list of definitions, define each term before any item that uses it.
 The owner reordered the three levels of token to primitive, semantic token,
 component token, because "semantic tokens take their values from
 primitives" means nothing until primitives are defined. Use that order on
-every page that lists them. (Customization walks the other way, from the
-card's background down to the primitive, because it follows one value from
-what the reader sees.)
+every page that lists them. (Design tokens' "How a component gets its
+look" walks the other way, from the card's background down to the
+primitive, because it follows one value from what the reader sees.)
 
 Once Key concepts defines a term, the same page doesn't define it again in
 passing. The owner cut "Out of the box, Sprinkles' accent, the color that
@@ -272,7 +272,14 @@ beside that token's table, a reason beside the example it explains.
 
 When a page is renamed or its purpose changes, read every heading against
 the new title. "Changing them" stopped making sense when "them" stopped
-meaning semantic tokens.
+meaning semantic tokens. The same goes for a page whose place in the
+reading order changes. Once Customization came straight after Styling
+basics' list of four ways, its first section, a walk-through of the three
+levels of token, no longer fit: it explained a concept, and the reader had
+come for the ways to change the look. The owner had it moved to Design
+tokens, the page about the levels, which already linked to it for "how the
+levels fit together". A section belongs on the page whose subject it
+explains, and a page that already points to a section is often its home.
 
 **Answer the question the reader will ask next.** When an explanation
 raises a doubt, answer it right there, in a Starlight `<Card>` whose title
@@ -348,11 +355,23 @@ the spelling of CSS's `color` and of every `--color-*` token, so the reader
 meets one spelling of the word. A heading's anchor takes the heading's
 spelling, so links to it use "color" too (`/styling/color#most-color-tokens-hold-two-colors`).
 
+**Write links as numbered references.** The owner keeps links out of the
+prose, so a sentence reads cleanly in the source: write `[Customization][1]`
+in the text, and list the targets once at the end of the page, one per line
+(`[1]: /styling/customization`). Give each target one number and reuse it
+wherever the page links there again, with whatever link text fits the
+sentence. A new target takes the next free number; don't renumber the list.
+Don't mix the two styles on one page: when you add a link to a page that
+still has inline links (`[text](/path)`), convert the page's other links in
+the same change. Styling basics is the model.
+
 **Keep headings calm.** Every page shows its title from the frontmatter
 `title`, so don't add a `# H1` in the content. A guide page has few h2
 sections, usually three to five, grouped with h3 where needed. Headings say
 what the reader does or learns ("Load the styles", "Style one part of a
-page"), not a category label.
+page"), not a category label. On a reference page, a heading may name its
+section's subject ("Type", "Semantic tokens"), but never describe the page
+itself: the owner called "What the tables show" meaningless.
 
 **Make tables readable cold.** Use a table only for real reference data, with
 a sentence before it saying what it lists. Column headers a newcomer
@@ -377,24 +396,38 @@ and repeats "a design token is just a CSS variable" above the first rule
 that sets one, because that fact is what makes the rule make sense.
 
 When two pages walk the reader through the same steps, keep the steps on
-the page the reader meets first and take them out of the other, but merge
-only the overlap. Installation and Styling basics both explained how to
-load the styles, so that moved to Installation. When the whole of Styling
+the page whose subject they are, and let the other page say in a sentence
+what they do and link to them. Merge only the overlap. Installation and
+Styling basics both explained how to load the styles, so that moved to
+Installation. Styling basics also walked through generating a theme, a
+shorter copy of the Theme page's steps; the owner cut it to a paragraph
+that says what the command does and links to the Theme page. When steps
+leave a page, read every page between it and the steps' new place: once
+Styling basics stopped showing the command, Customization talked about
+`theme.json` with no page before it saying how it becomes CSS. When the whole of Styling
 basics was merged in, the owner moved "Give your site its own look" back
 out: it belongs under Styling, not in Installation. Ask before deleting a
 page. When a page does go, move every link to the new anchors and add a
 redirect for the old URL in `astro.config.ts`, because the site is
 published.
 
-A concept that later pages rely on gets its own page, early in the reading
-order: "How color works" comes right after Styling basics, before Theme and
-Customization. When you add such a page, go through the pages after it and
+A concept that later pages rely on gets its own page, before the first
+page that needs it in full: "How color works" comes right before the
+Theme page. Customization can come before it because Styling basics' Key
+concepts already defines what Customization uses (the palette,
+`light-dark()`, contrast). When you add such a page, go through the pages after it and
 replace their own explanations of the concept with a link to it.
 
 An overview comes before the pages that go into detail. Customization, the
-map of every way to change the look, now comes before Generate a theme,
-which details one of those ways; the owner moved it there. A reader who
-knows the map knows where each detail page fits, and Generate a theme's
+map of every way to change the look, comes right after Styling basics; the
+owner moved it there. Styling basics itself shows the map before its first
+step: a numbered list of the four ways to customize Sprinkles, and a
+sentence on limiting a change to one part of the page, then the one way it
+teaches, with a link to Customization for the rest. Word such a list as the
+page it summarizes does: the first draft listed a `classes` prop that
+doesn't exist, and offered `class` for looks where Customization keeps it
+for layout. A reader who
+knows the map knows where each detail page fits, and the Theme page's
 `components` input points back to a concept Customization has already
 explained. When pages move, update every sentence that depends on the
 order: "the next page", the list of next steps at the end of a page, and a
@@ -451,5 +484,6 @@ fails.
   make one point, named in the sentence before it?
 - Does every rule come with an example of what to write?
 - Do the pages agree with each other and with the code?
+- Are the page's links numbered references, listed once at the end?
 - Do all links and anchors resolve, and does each page still show its title?
 - Did Prettier, `astro check` and the site build pass?

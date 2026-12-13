@@ -3,7 +3,7 @@ title: How color works in Sprinkles
 description: How components get their colors, why most colors have a light-mode and a dark-mode version, and how Sprinkles' default palette supplies them.
 sidebar:
   label: How color works
-  order: 2
+  order: 3
 tableOfContents:
   maxHeadingLevel: 2
 ---
@@ -17,14 +17,14 @@ On the [Installation](/getting-started/installation#turn-on-dark-mode) page, we 
 dark mode, each color switches to a version made for a dark background. On
 this page, we'll explain how that works in more detail, using the blue for a
 link as an example, and see where Sprinkles' colors come from. The pages
-after this one, on themes and customization, assume you know what a token is
-and why most color tokens hold two colors.
+after this one, on generating and writing themes, assume you know what a
+token is and why most color tokens hold two colors.
 
 ## Components use tokens
 
 A Sprinkles component never names a color directly. A link doesn't say
-"blue". It uses `--color-accent`, one of the design tokens we met on the
-Installation page. What matters is the name: `--color-accent` is named for what the
+"blue". It uses `--color-accent`, one of the design tokens we met in
+Styling basics. What matters is the name: `--color-accent` is named for what the
 color is for, not for the color it holds. There's a token for body text,
 `--color-foreground`, one for borders, `--color-border`, one for errors,
 `--color-negative`, and so on. [Design tokens](/styling/design-tokens)
@@ -177,12 +177,12 @@ tokens hold the pairs and you use the tokens.
 ## Your theme brings its own colors
 
 You can set these tokens one at a time, as
-[Styling basics](/styling/basic#try-your-own-look-with-a-few-tokens) shows for a quick try. But
+[Styling basics](/styling/basic#simple-customization-with-a-few-tokens) shows for a quick try. But
 the accent alone is seven tokens, and each one needs a light-mode and a
 dark-mode color that text stays readable on. To give your whole site its
 own colors, you generate a theme instead: you give the theme generator your
 brand color, and it writes every token that color changes.
-[Generate a theme](/styling/generate-theme) shows how. Here,
+The [Theme](/styling/generate-theme) page shows how. Here,
 we'll look at what the generator writes, and how that differs from the
 default theme.
 
