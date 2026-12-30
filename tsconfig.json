@@ -2,7 +2,7 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     // The docs import the library by its package name; check them against
     // the source, not a stale dist/ (astro.config.ts aliases it the same way).
     "paths": { "@webf/sprinkles": ["./lib/index.ts"] }

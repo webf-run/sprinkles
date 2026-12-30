@@ -80,15 +80,16 @@
   },
   "dependencies": {
     "@adobe/leonardo-contrast-colors": "^1.1.0",
-    "@ark-ui/solid": "^5.40.0",
+    "@ark-ui/solid": "6.0.0-next.1",
+    "@lucide/solid": "^1.96.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-solid": "^1.77.0",
     "tailwind-merge": "^3.7.0"
   },
   "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
     "eslint": ">=9",
-    "solid-js": "^1.9.14"
+    "solid-js": "^2.0.0"
   },
   "peerDependenciesMeta": {
     "eslint": {
@@ -99,11 +100,12 @@
     "@adobe/spectrum-tokens": "15.9.1",
     "@astrojs/check": "^0.9.10",
     "@astrojs/mdx": "^8.1.6",
-    "@astrojs/solid-js": "^7.0.2",
+    "@astrojs/solid-js": "^8.0.1",
     "@astrojs/starlight": "^0.43.1",
     "@astrojs/starlight-tailwind": "^5.0.0",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@solidjs/web": "^2.0.6",
     "@tailwindcss/cli": "^4.3.2",
     "@tailwindcss/vite": "^4.3.3",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
@@ -117,7 +119,7 @@
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.5",
-    "solid-js": "^1.9.14",
+    "solid-js": "^2.0.6",
     "starlight-sidebar-topics": "^0.9.0",
     "tailwindcss": "^4.3.3",
     "tsdown": "^0.23.0",
