@@ -178,7 +178,6 @@ export { StatCard } from './blocks/StatCard';
 export { TestimonialCard } from './blocks/TestimonialCard';
 export { Timeline } from './blocks/Timeline';
 
-// Brand marks Lucide doesn't carry. Every other icon comes from lucide-solid.
 export { Facebook } from './icons/Facebook';
 export { Instagram } from './icons/Instagram';
 export { Linkedin } from './icons/Linkedin';
