@@ -58,7 +58,8 @@ letters beats scrolling. For a handful of options, use a
 Options are `{ label, value, disabled? }`, as in Select. Typing keeps the
 options whose label contains the text, ignoring case and accents, so "jose"
 finds "José Álvarez". The value is the option's `value`, or `null`; with
-`name`, that value (not the label) is submitted with a form.
+`name`, that value (not the label) is submitted with a form. Emptying the
+input clears the selection, and `onValueChange` receives `null`.
 
 To load options from a server, listen to `onInputValueChange` and pass the
 results as `items`.
@@ -101,7 +102,7 @@ Read-only shows the value on a muted surface and doesn't open.
 - Built on Ark UI's combobox: the input has `role="combobox"` with
   `aria-expanded` and `aria-activedescendant`, and the list `role="listbox"`.
 - Keyboard: typing or Down opens the list; Up and Down move the highlight;
-  Enter picks; Escape closes, then clears what was typed.
+  Enter picks; Escape closes the list and brings back the selected item.
 - Focus stays in the input while the highlight moves, so people can keep
   typing.
 - The chevron opens the list for pointer users and is skipped by the Tab key.

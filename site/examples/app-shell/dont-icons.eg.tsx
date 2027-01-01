@@ -1,5 +1,5 @@
+import FileText from '@lucide/solid/icons/file-text';
 import { AppShellNavGroup, AppShellNavItem } from '@webf/sprinkles';
-import FileText from 'lucide-solid/icons/file-text';
 
 export default function Example() {
   return (

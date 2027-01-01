@@ -1,5 +1,5 @@
+import CalendarClock from '@lucide/solid/icons/calendar-clock';
 import { AnnouncementCard } from '@webf/sprinkles';
-import CalendarClock from 'lucide-solid/icons/calendar-clock';
 
 export default function Example() {
   return (

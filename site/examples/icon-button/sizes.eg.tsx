@@ -1,5 +1,5 @@
+import Plus from '@lucide/solid/icons/plus';
 import { IconButton } from '@webf/sprinkles';
-import Plus from 'lucide-solid/icons/plus';
 
 export default function Example() {
   return (

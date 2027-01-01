@@ -1,7 +1,7 @@
+import Expand from '@lucide/solid/icons/expand';
+import ImagePlus from '@lucide/solid/icons/image-plus';
+import Trash from '@lucide/solid/icons/trash';
 import { IconButton } from '@webf/sprinkles';
-import Expand from 'lucide-solid/icons/expand';
-import ImagePlus from 'lucide-solid/icons/image-plus';
-import Trash from 'lucide-solid/icons/trash';
 
 export default function Example() {
   return (

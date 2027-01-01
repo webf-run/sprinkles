@@ -1,7 +1,7 @@
+import Briefcase from '@lucide/solid/icons/briefcase';
+import BuildingComplex from '@lucide/solid/icons/building-complex';
+import Users from '@lucide/solid/icons/users';
 import { StatCard } from '@webf/sprinkles';
-import Briefcase from 'lucide-solid/icons/briefcase';
-import BuildingComplex from 'lucide-solid/icons/building-complex';
-import Users from 'lucide-solid/icons/users';
 
 export default function Example() {
   return (

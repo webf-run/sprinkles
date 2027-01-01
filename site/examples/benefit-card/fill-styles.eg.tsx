@@ -1,7 +1,7 @@
+import BuildingComplex from '@lucide/solid/icons/building-complex';
+import GraduationCap from '@lucide/solid/icons/graduation-cap';
+import HeartHandshake from '@lucide/solid/icons/heart-handshake';
 import { BenefitCard } from '@webf/sprinkles';
-import BuildingComplex from 'lucide-solid/icons/building-complex';
-import GraduationCap from 'lucide-solid/icons/graduation-cap';
-import HeartHandshake from 'lucide-solid/icons/heart-handshake';
 
 export default function Example() {
   return (

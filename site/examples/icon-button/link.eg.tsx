@@ -1,5 +1,5 @@
+import ExternalLink from '@lucide/solid/icons/external-link';
 import { IconButton } from '@webf/sprinkles';
-import ExternalLink from 'lucide-solid/icons/external-link';
 
 export default function Example() {
   return (

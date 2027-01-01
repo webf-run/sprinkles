@@ -95,14 +95,14 @@ the number on a muted surface.
 
 ## Accessibility
 
-- Built on Ark UI's number input: the input has `role="spinbutton"` with
-  `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and announces the
-  formatted value (`aria-valuetext`).
+- Built on Ark UI's number input: a text input that screen readers call a
+  "number field" (`aria-roledescription`). They read the formatted value.
 - Keyboard: Up and Down step by `step`; Page Up and Page Down by ten steps;
   Home and End jump to `min` and `max`.
-- The steppers are labelled ("Increase value", "Decrease value") and skipped
+- The steppers are labelled ("increment value", "decrease value") and skipped
   by the Tab key, since the arrow keys do the same.
-- Phones show a numeric keyboard (`inputmode="decimal"`).
+- Phones show a numeric keyboard. The iPhone's has no minus sign, so an iPhone
+  shows the full keyboard unless `min` is 0 or more.
 
 ## Do and don't
 

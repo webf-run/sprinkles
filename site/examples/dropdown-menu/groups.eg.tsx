@@ -1,9 +1,9 @@
+import ChevronDown from '@lucide/solid/icons/chevron-down';
+import Download from '@lucide/solid/icons/download';
+import FilePlus from '@lucide/solid/icons/file-plus';
+import Images from '@lucide/solid/icons/images';
+import Link2 from '@lucide/solid/icons/link-horizontal';
 import { Button, DropdownMenu } from '@webf/sprinkles';
-import ChevronDown from 'lucide-solid/icons/chevron-down';
-import Download from 'lucide-solid/icons/download';
-import FilePlus from 'lucide-solid/icons/file-plus';
-import Images from 'lucide-solid/icons/images';
-import Link2 from 'lucide-solid/icons/link-2';
 
 export default function Example() {
   return (

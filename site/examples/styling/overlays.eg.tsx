@@ -1,5 +1,5 @@
+import ChevronDown from '@lucide/solid/icons/chevron-down';
 import { Button, DropdownMenu } from '@webf/sprinkles';
-import ChevronDown from 'lucide-solid/icons/chevron-down';
 
 const items = [
   { value: 'tour', label: 'Book a tour' },

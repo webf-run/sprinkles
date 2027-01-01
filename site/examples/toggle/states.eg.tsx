@@ -1,5 +1,5 @@
+import Star from '@lucide/solid/icons/star';
 import { Toggle } from '@webf/sprinkles';
-import Star from 'lucide-solid/icons/star';
 
 export default function Example() {
   return (

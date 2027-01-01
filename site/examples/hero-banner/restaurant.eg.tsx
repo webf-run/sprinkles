@@ -1,7 +1,7 @@
+import Clock from '@lucide/solid/icons/clock';
+import Leaf from '@lucide/solid/icons/leaf';
+import Users from '@lucide/solid/icons/users';
 import { HeroBanner } from '@webf/sprinkles';
-import Clock from 'lucide-solid/icons/clock';
-import Leaf from 'lucide-solid/icons/leaf';
-import Users from 'lucide-solid/icons/users';
 import { For } from 'solid-js';
 
 const perks = [

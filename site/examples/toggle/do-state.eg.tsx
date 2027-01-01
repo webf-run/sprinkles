@@ -1,6 +1,6 @@
+import Italic from '@lucide/solid/icons/italic';
+import LetterB from '@lucide/solid/icons/letter-b';
 import { Toggle } from '@webf/sprinkles';
-import Italic from 'lucide-solid/icons/italic';
-import LetterB from 'lucide-solid/icons/letter-b';
 
 export default function Example() {
   return (

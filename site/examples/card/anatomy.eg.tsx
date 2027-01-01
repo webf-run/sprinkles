@@ -1,3 +1,4 @@
+import Ellipsis from '@lucide/solid/icons/ellipsis';
 import {
   Badge,
   Button,
@@ -7,7 +8,6 @@ import {
   CardHeader,
   IconButton,
 } from '@webf/sprinkles';
-import Ellipsis from 'lucide-solid/icons/ellipsis';
 
 export default function Example() {
   return (

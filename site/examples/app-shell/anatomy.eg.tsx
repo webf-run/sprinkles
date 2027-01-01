@@ -1,7 +1,7 @@
+import FileText from '@lucide/solid/icons/file-text';
+import Image from '@lucide/solid/icons/image';
+import Newspaper from '@lucide/solid/icons/newspaper';
 import { AppShellNavGroup, AppShellNavItem } from '@webf/sprinkles';
-import FileText from 'lucide-solid/icons/file-text';
-import Image from 'lucide-solid/icons/image';
-import Newspaper from 'lucide-solid/icons/newspaper';
 
 /** A wireframe of the shell's wide layout, built from its real nav parts. */
 export default function Example() {

@@ -1,5 +1,5 @@
+import Users from '@lucide/solid/icons/users';
 import { Button, Popover } from '@webf/sprinkles';
-import Users from 'lucide-solid/icons/users';
 
 export default function Example() {
   return (

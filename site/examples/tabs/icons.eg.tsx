@@ -1,7 +1,7 @@
+import FileText from '@lucide/solid/icons/file-text';
+import Image from '@lucide/solid/icons/image';
+import Newspaper from '@lucide/solid/icons/newspaper';
 import { Tabs } from '@webf/sprinkles';
-import FileText from 'lucide-solid/icons/file-text';
-import Image from 'lucide-solid/icons/image';
-import Newspaper from 'lucide-solid/icons/newspaper';
 
 export default function Example() {
   return (

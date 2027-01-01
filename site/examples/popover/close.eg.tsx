@@ -1,5 +1,5 @@
+import Plus from '@lucide/solid/icons/plus';
 import { Badge, Button, Popover, TextField } from '@webf/sprinkles';
-import Plus from 'lucide-solid/icons/plus';
 import { For, createSignal } from 'solid-js';
 
 export default function Example() {

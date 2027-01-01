@@ -1,5 +1,5 @@
+import Link2 from '@lucide/solid/icons/link-horizontal';
 import { Button, EmptyState } from '@webf/sprinkles';
-import Link2 from 'lucide-solid/icons/link-2';
 
 export default function Example() {
   return (

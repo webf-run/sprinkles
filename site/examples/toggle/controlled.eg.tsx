@@ -1,5 +1,5 @@
+import MessageSquare from '@lucide/solid/icons/message-square';
 import { Toggle } from '@webf/sprinkles';
-import MessageSquare from 'lucide-solid/icons/message-square';
 import { createSignal } from 'solid-js';
 
 export default function Example() {

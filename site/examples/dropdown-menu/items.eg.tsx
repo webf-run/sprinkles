@@ -1,10 +1,10 @@
+import Archive from '@lucide/solid/icons/archive';
+import Copy from '@lucide/solid/icons/copy';
+import Ellipsis from '@lucide/solid/icons/ellipsis';
+import ExternalLink from '@lucide/solid/icons/external-link';
+import Pencil from '@lucide/solid/icons/pencil';
+import Trash from '@lucide/solid/icons/trash';
 import { Button, DropdownMenu } from '@webf/sprinkles';
-import Archive from 'lucide-solid/icons/archive';
-import Copy from 'lucide-solid/icons/copy';
-import Ellipsis from 'lucide-solid/icons/ellipsis';
-import ExternalLink from 'lucide-solid/icons/external-link';
-import Pencil from 'lucide-solid/icons/pencil';
-import Trash from 'lucide-solid/icons/trash';
 import { createSignal } from 'solid-js';
 
 export default function Example() {

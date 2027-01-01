@@ -1,9 +1,9 @@
+import ChevronDown from '@lucide/solid/icons/chevron-down';
+import Clock from '@lucide/solid/icons/clock';
+import Eye from '@lucide/solid/icons/eye';
+import Send from '@lucide/solid/icons/send';
+import Trash from '@lucide/solid/icons/trash';
 import { Button, DropdownMenu } from '@webf/sprinkles';
-import ChevronDown from 'lucide-solid/icons/chevron-down';
-import Clock from 'lucide-solid/icons/clock';
-import Eye from 'lucide-solid/icons/eye';
-import Send from 'lucide-solid/icons/send';
-import Trash from 'lucide-solid/icons/trash';
 
 export default function Example() {
   return (

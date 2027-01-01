@@ -1,9 +1,9 @@
+import Plus from '@lucide/solid/icons/plus';
+import Save from '@lucide/solid/icons/save';
+import Settings from '@lucide/solid/icons/settings';
+import Sparkles from '@lucide/solid/icons/sparkles';
+import Trash from '@lucide/solid/icons/trash';
 import { IconButton } from '@webf/sprinkles';
-import Plus from 'lucide-solid/icons/plus';
-import Save from 'lucide-solid/icons/save';
-import Settings from 'lucide-solid/icons/settings';
-import Sparkles from 'lucide-solid/icons/sparkles';
-import Trash from 'lucide-solid/icons/trash';
 
 export default function Example() {
   return (

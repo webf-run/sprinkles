@@ -1,6 +1,6 @@
+import FileText from '@lucide/solid/icons/file-text';
+import Plus from '@lucide/solid/icons/plus';
 import { Button, EmptyState } from '@webf/sprinkles';
-import FileText from 'lucide-solid/icons/file-text';
-import Plus from 'lucide-solid/icons/plus';
 
 export default function Example() {
   return (

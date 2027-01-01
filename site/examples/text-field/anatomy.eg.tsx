@@ -1,5 +1,5 @@
+import Link from '@lucide/solid/icons/link';
 import { TextField } from '@webf/sprinkles';
-import Link from 'lucide-solid/icons/link';
 
 export default function Example() {
   return (

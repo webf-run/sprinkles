@@ -1,6 +1,6 @@
+import Calendar from '@lucide/solid/icons/calendar';
+import Newspaper from '@lucide/solid/icons/newspaper';
 import { AnnouncementListItem } from '@webf/sprinkles';
-import Calendar from 'lucide-solid/icons/calendar';
-import Newspaper from 'lucide-solid/icons/newspaper';
 
 export default function Example() {
   return (

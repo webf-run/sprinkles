@@ -1,8 +1,8 @@
+import FileText from '@lucide/solid/icons/file-text';
+import Image from '@lucide/solid/icons/image';
+import Newspaper from '@lucide/solid/icons/newspaper';
+import Settings from '@lucide/solid/icons/settings';
 import { AppShellNavGroup, AppShellNavItem } from '@webf/sprinkles';
-import FileText from 'lucide-solid/icons/file-text';
-import Image from 'lucide-solid/icons/image';
-import Newspaper from 'lucide-solid/icons/newspaper';
-import Settings from 'lucide-solid/icons/settings';
 
 export default function Example() {
   return (

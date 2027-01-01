@@ -1,5 +1,5 @@
+import Trash from '@lucide/solid/icons/trash';
 import { Button } from '@webf/sprinkles';
-import Trash from 'lucide-solid/icons/trash';
 import { createSignal } from 'solid-js';
 
 import { toaster } from './toaster';

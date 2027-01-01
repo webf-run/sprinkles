@@ -1,5 +1,5 @@
+import Search from '@lucide/solid/icons/search';
 import { TextField } from '@webf/sprinkles';
-import Search from 'lucide-solid/icons/search';
 
 export default function Example() {
   return (

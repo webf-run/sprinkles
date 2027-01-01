@@ -1,7 +1,7 @@
+import FileText from '@lucide/solid/icons/file-text';
+import RotateCcwClock from '@lucide/solid/icons/rotate-ccw-clock';
+import Search from '@lucide/solid/icons/search';
 import { Tabs } from '@webf/sprinkles';
-import FileText from 'lucide-solid/icons/file-text';
-import RotateCcwClock from 'lucide-solid/icons/rotate-ccw-clock';
-import Search from 'lucide-solid/icons/search';
 
 export default function Example() {
   return (

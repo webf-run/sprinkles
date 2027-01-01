@@ -1,5 +1,5 @@
 import { Button, Skeleton } from '@webf/sprinkles';
-import { For, Show, createSignal, onMount } from 'solid-js';
+import { For, Show, createSignal, onSettled } from 'solid-js';
 
 const Pages = [
   { title: 'Admissions 2027', edited: 'Asha Rao, 2 hours ago' },
@@ -15,11 +15,11 @@ export default function Example() {
     setLoaded(false);
     setTimeout(() => setLoaded(true), 2000);
   };
-  onMount(load);
+  onSettled(load);
 
   return (
     <section
-      aria-busy={!loaded()}
+      aria-busy={loaded() ? 'false' : 'true'}
       aria-label='Pages'
       class='flex w-full max-w-md flex-col items-start gap-4'
     >

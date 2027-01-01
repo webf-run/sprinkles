@@ -1,7 +1,7 @@
+import MessageSquare from '@lucide/solid/icons/message-square';
+import Pin from '@lucide/solid/icons/pin';
+import Star from '@lucide/solid/icons/star';
 import { Toggle } from '@webf/sprinkles';
-import MessageSquare from 'lucide-solid/icons/message-square';
-import Pin from 'lucide-solid/icons/pin';
-import Star from 'lucide-solid/icons/star';
 
 export default function Example() {
   return (

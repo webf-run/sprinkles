@@ -1,9 +1,9 @@
+import Italic from '@lucide/solid/icons/italic';
+import LetterB from '@lucide/solid/icons/letter-b';
+import TextAlignCenter from '@lucide/solid/icons/text-align-center';
+import TextAlignStart from '@lucide/solid/icons/text-align-start';
+import Underline from '@lucide/solid/icons/underline';
 import { Separator, Toggle } from '@webf/sprinkles';
-import Italic from 'lucide-solid/icons/italic';
-import LetterB from 'lucide-solid/icons/letter-b';
-import TextAlignCenter from 'lucide-solid/icons/text-align-center';
-import TextAlignStart from 'lucide-solid/icons/text-align-start';
-import Underline from 'lucide-solid/icons/underline';
 
 export default function Example() {
   return (

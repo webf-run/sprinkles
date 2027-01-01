@@ -1,12 +1,11 @@
 import { RangeSlider, type RangeSliderValue } from '@webf/sprinkles';
 import { createSignal } from 'solid-js';
 
+const Start: RangeSliderValue = { start: 25, end: 75 };
+
 export default function Example() {
-  const [current, setCurrent] = createSignal<RangeSliderValue>({
-    start: 25,
-    end: 75,
-  });
-  const [final, setFinal] = createSignal<RangeSliderValue>(current());
+  const [current, setCurrent] = createSignal(Start);
+  const [final, setFinal] = createSignal(Start);
 
   return (
     <div class='grid w-full max-w-sm gap-3'>

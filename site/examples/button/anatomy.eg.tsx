@@ -1,6 +1,6 @@
+import ArrowRight from '@lucide/solid/icons/arrow-right';
+import Plus from '@lucide/solid/icons/plus';
 import { Button } from '@webf/sprinkles';
-import ArrowRight from 'lucide-solid/icons/arrow-right';
-import Plus from 'lucide-solid/icons/plus';
 
 export default function Example() {
   return (

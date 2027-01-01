@@ -1,9 +1,9 @@
+import Clock from '@lucide/solid/icons/clock';
+import Leaf from '@lucide/solid/icons/leaf';
+import MapPin from '@lucide/solid/icons/map-pin';
+import Phone from '@lucide/solid/icons/phone';
+import Sprout from '@lucide/solid/icons/sprout';
 import { HeroBanner } from '@webf/sprinkles';
-import Clock from 'lucide-solid/icons/clock';
-import Leaf from 'lucide-solid/icons/leaf';
-import MapPin from 'lucide-solid/icons/map-pin';
-import Phone from 'lucide-solid/icons/phone';
-import Sprout from 'lucide-solid/icons/sprout';
 
 export default function Example() {
   return (

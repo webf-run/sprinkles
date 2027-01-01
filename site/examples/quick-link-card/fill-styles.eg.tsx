@@ -1,5 +1,5 @@
+import Compass from '@lucide/solid/icons/compass';
 import { QuickLinkCard } from '@webf/sprinkles';
-import Compass from 'lucide-solid/icons/compass';
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
+import Share2 from '@lucide/solid/icons/share-2';
 import { Button, Popover, TextField } from '@webf/sprinkles';
-import Share2 from 'lucide-solid/icons/share-2';
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
+import Pin from '@lucide/solid/icons/pin';
 import { Toggle } from '@webf/sprinkles';
-import Pin from 'lucide-solid/icons/pin';
 
 export default function Example() {
   return (

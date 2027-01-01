@@ -1,9 +1,9 @@
+import Award from '@lucide/solid/icons/award';
+import Globe from '@lucide/solid/icons/globe';
+import GraduationCap from '@lucide/solid/icons/graduation-cap';
+import Landmark from '@lucide/solid/icons/landmark';
+import Users from '@lucide/solid/icons/users';
 import { Card, CardBody, HeroBanner, StatCard } from '@webf/sprinkles';
-import Award from 'lucide-solid/icons/award';
-import Globe from 'lucide-solid/icons/globe';
-import GraduationCap from 'lucide-solid/icons/graduation-cap';
-import Landmark from 'lucide-solid/icons/landmark';
-import Users from 'lucide-solid/icons/users';
 import { For } from 'solid-js';
 
 const stats = [

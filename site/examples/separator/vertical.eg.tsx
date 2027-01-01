@@ -1,8 +1,8 @@
+import Copy from '@lucide/solid/icons/copy';
+import ExternalLink from '@lucide/solid/icons/external-link';
+import Pencil from '@lucide/solid/icons/pencil';
+import Trash from '@lucide/solid/icons/trash';
 import { IconButton, Separator } from '@webf/sprinkles';
-import Copy from 'lucide-solid/icons/copy';
-import ExternalLink from 'lucide-solid/icons/external-link';
-import Pencil from 'lucide-solid/icons/pencil';
-import Trash from 'lucide-solid/icons/trash';
 
 export default function Example() {
   return (

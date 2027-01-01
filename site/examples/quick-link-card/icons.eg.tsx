@@ -1,7 +1,7 @@
+import CalendarDays from '@lucide/solid/icons/calendar-days';
+import MapPin from '@lucide/solid/icons/map-pin';
+import Tag from '@lucide/solid/icons/tag';
 import { QuickLinkCard } from '@webf/sprinkles';
-import CalendarDays from 'lucide-solid/icons/calendar-days';
-import MapPin from 'lucide-solid/icons/map-pin';
-import Tag from 'lucide-solid/icons/tag';
 
 export default function Example() {
   return (

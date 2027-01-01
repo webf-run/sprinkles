@@ -1,5 +1,5 @@
+import CircleCheck from '@lucide/solid/icons/circle-check';
 import { Badge } from '@webf/sprinkles';
-import CircleCheck from 'lucide-solid/icons/circle-check';
 
 export default function Example() {
   return (

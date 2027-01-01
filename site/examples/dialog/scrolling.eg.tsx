@@ -1,5 +1,5 @@
+import RotateCcwClock from '@lucide/solid/icons/rotate-ccw-clock';
 import { Badge, Button, Dialog } from '@webf/sprinkles';
-import RotateCcwClock from 'lucide-solid/icons/rotate-ccw-clock';
 
 const Revisions = Array.from({ length: 24 }, (_, index) => ({
   id: 24 - index,

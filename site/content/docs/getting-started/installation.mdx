@@ -5,7 +5,7 @@ sidebar:
   label: Installation
 ---
 
-Sprinkles is a [Solid.js](https://www.solidjs.com) component library styled
+Sprinkles is a [Solid.js][1] component library styled
 with Tailwind CSS. You add it to a project that already uses Solid: an Astro
 site, a SolidStart app, or an app built with Vite, Rsbuild or any other
 bundler that has a Solid plugin. On this page, we'll install it, load its
@@ -13,10 +13,11 @@ styles, use a first component and turn on dark mode.
 
 ## Before you start
 
-Currently, Sprinkles works with Solid 1.9. Solid 2 is now the latest release.
-Some starter kits, such as Vite's and Rsbuild's Solid templates and
-`npx astro add solid`, set up new projects on it. Check that `solid-js` in
-your `package.json` is version 1.9.
+Sprinkles works with Solid 2. Starter kits such as Vite's and Rsbuild's Solid
+templates and `npx astro add solid` set up new projects on it. If your
+project is older, check the version of `solid-js` in your `package.json`. If
+it starts with 1, follow [Solid's migration guide][2] before you install
+Sprinkles.
 
 Sprinkles ships its components as Solid source code that hasn't been
 compiled yet, and your project's Solid plugin compiles them along with your
@@ -44,11 +45,12 @@ bun add @webf/sprinkles
 ```
 
 Components that show an icon, such as a button's `icon` prop, take an icon
-from [lucide-solid](https://lucide.dev/guide/packages/lucide-solid). If you
-pass icons to them, install it as well:
+from [Lucide][3]. If you pass icons to them, install Lucide's
+package for Solid 2 as well. An older package, `lucide-solid`, works only with
+Solid 1.
 
 ```bash
-npm install lucide-solid
+npm install @lucide/solid
 ```
 
 ## Load the styles
@@ -85,7 +87,7 @@ It doesn't reset your page either. Most Tailwind sites include Preflight,
 Tailwind's reset, which clears the browser's default margins, borders and
 fonts on every element. This stylesheet doesn't. Each Sprinkles component
 clears those defaults on its own elements only. See
-[CSS reset](/styling/css-reset).
+[CSS reset][4].
 
 ### With Tailwind CSS v4
 
@@ -98,7 +100,7 @@ Import Sprinkles' tokens after Tailwind in your stylesheet:
 
 Sprinkles needs Tailwind v4, and doesn't work with version 3. If your
 project doesn't run Tailwind yet, set it up first with
-[Tailwind's guide for your framework](https://tailwindcss.com/docs/installation/framework-guides).
+[Tailwind's guide for your framework][5].
 
 Tailwind builds only the classes it finds in the files it scans, and it
 skips packages in `node_modules`. `@webf/sprinkles/theme.css` points
@@ -185,7 +187,7 @@ import { Badge, Button } from '@webf/sprinkles';
 ```
 
 A component that responds to the user needs a
-[client directive](https://docs.astro.build/en/reference/directives-reference/#client-directives),
+[client directive][6],
 which tells Astro to run it in the browser too. Tabs, dialogs, menus, form
 fields and toasts all respond to the user. Astro calls a component that runs
 in the browser an island:
@@ -218,13 +220,13 @@ Astro renders an island on the server, then sends its props to the browser
 as text, so the island can start up there. A function or a piece of JSX
 can't be turned into text, so you can't pass either as a prop from an
 `.astro` file. That rules out any prop that takes a callback, and the
-`icon` prop of a [Button](/actions/button), which takes an icon component
-from lucide-solid. Write a small Solid component that sets those props, and
+`icon` prop of a [Button][7], which takes an icon component
+from `@lucide/solid`. Write a small Solid component that sets those props, and
 use that as the island instead:
 
 ```tsx title="src/components/SaveButton.tsx"
+import Save from '@lucide/solid/icons/save';
 import { Button } from '@webf/sprinkles';
-import Save from 'lucide-solid/icons/save';
 
 export function SaveButton() {
   return <Button icon={Save}>Save</Button>;
@@ -245,9 +247,9 @@ Light and dark are the two color modes, and every component works in both.
 In light mode the page is light with dark text. In dark mode it's dark with
 light text, and each color, your brand color included, switches to a
 version made for a dark background. We'll see how in
-[How color works](/styling/color). Fonts and corners stay the same in both
+[How color works][8]. Fonts and corners stay the same in both
 modes: they come from a theme, which we'll meet in
-[Styling basics](/styling/basic).
+[Styling basics][9].
 
 Light is the default, so a site that does nothing stays light. To change
 that, set CSS's `color-scheme` property on `<html>`. To follow the visitor's
@@ -275,7 +277,7 @@ dark: `.pricing { color-scheme: dark; }`. There's one catch. Menus, dialogs
 and tooltips don't render where you place them: Sprinkles moves them to the
 end of `<body>`, so they can float above the page. A menu opened from the
 dark section is outside it, so it opens light.
-[Styling overlays](/styling/overlays) shows how to give it the section's
+[Styling overlays][10] shows how to give it the section's
 color mode.
 
 ### Let visitors choose
@@ -314,9 +316,22 @@ wrong color mode. Then call `setScheme` from your toggle.
 
 ## Next steps
 
-- [Styling basics](/styling/basic) explains the key concepts behind
+- [Styling basics][9] explains the key concepts behind
   Sprinkles' styling, and shows how to give your site its own look.
-- The [components](/components) and [blocks](/blocks) pages show
+- The [components][11] and [blocks][12] pages show
   everything Sprinkles has.
 - Each component has a page with its parts, options, states and props. Start
-  with [Button](/actions/button).
+  with [Button][7].
+
+[1]: https://www.solidjs.com
+[2]: https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md
+[3]: https://lucide.dev/guide/solid
+[4]: /styling/css-reset
+[5]: https://tailwindcss.com/docs/installation/framework-guides
+[6]: https://docs.astro.build/en/reference/directives-reference/#client-directives
+[7]: /actions/button
+[8]: /styling/color
+[9]: /styling/basic
+[10]: /styling/overlays
+[11]: /components
+[12]: /blocks

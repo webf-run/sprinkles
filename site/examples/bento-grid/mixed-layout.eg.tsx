@@ -1,5 +1,5 @@
+import Star from '@lucide/solid/icons/star';
 import { BentoGrid } from '@webf/sprinkles';
-import Star from 'lucide-solid/icons/star';
 
 /**
  * Photos and cards together: a call-to-action card, a card with a photo set

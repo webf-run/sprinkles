@@ -1,5 +1,5 @@
+import FlaskConical from '@lucide/solid/icons/flask-conical';
 import { FeatureCard } from '@webf/sprinkles';
-import FlaskConical from 'lucide-solid/icons/flask-conical';
 
 export default function Example() {
   return (

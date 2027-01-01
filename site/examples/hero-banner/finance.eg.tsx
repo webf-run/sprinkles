@@ -1,7 +1,7 @@
+import CreditCard from '@lucide/solid/icons/credit-card';
+import FileCheck from '@lucide/solid/icons/file-check';
+import HeartHandshake from '@lucide/solid/icons/heart-handshake';
 import { HeroBanner } from '@webf/sprinkles';
-import CreditCard from 'lucide-solid/icons/credit-card';
-import FileCheck from 'lucide-solid/icons/file-check';
-import HeartHandshake from 'lucide-solid/icons/heart-handshake';
 import { For } from 'solid-js';
 
 const services = [

@@ -3,7 +3,7 @@ import { createSignal } from 'solid-js';
 
 export default function Example() {
   const [current, setCurrent] = createSignal(25);
-  const [final, setFinal] = createSignal(current());
+  const [final, setFinal] = createSignal(25);
 
   return (
     <div class='grid w-full max-w-sm gap-3'>

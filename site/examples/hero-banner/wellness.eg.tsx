@@ -1,7 +1,7 @@
+import CalendarDays from '@lucide/solid/icons/calendar-days';
+import HeartPulse from '@lucide/solid/icons/heart-pulse';
+import Stethoscope from '@lucide/solid/icons/stethoscope';
 import { HeroBanner } from '@webf/sprinkles';
-import CalendarDays from 'lucide-solid/icons/calendar-days';
-import HeartPulse from 'lucide-solid/icons/heart-pulse';
-import Stethoscope from 'lucide-solid/icons/stethoscope';
 import { For } from 'solid-js';
 
 const points = [

@@ -1,6 +1,6 @@
+import Image from '@lucide/solid/icons/image';
+import Upload from '@lucide/solid/icons/upload';
 import { Button, EmptyState } from '@webf/sprinkles';
-import Image from 'lucide-solid/icons/image';
-import Upload from 'lucide-solid/icons/upload';
 
 export default function Example() {
   return (

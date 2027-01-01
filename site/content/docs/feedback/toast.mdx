@@ -41,25 +41,38 @@ with the rest of the app through a context (or a module, if your app allows
 module state); anything that can reach it can send toasts.
 
 ```tsx
-import { type ToastStore, Toaster, createToaster } from '@webf/sprinkles';
+import {
+  Button,
+  type ToastStore,
+  Toaster,
+  createToaster,
+} from '@webf/sprinkles';
 import { createContext, useContext } from 'solid-js';
 
 const ToastContext = createContext<ToastStore>();
-export const useToaster = () => useContext(ToastContext)!;
+export const useToaster = () => useContext(ToastContext);
 
 export function App() {
   const toaster = createToaster();
   return (
-    <ToastContext.Provider value={toaster}>
+    <ToastContext value={toaster}>
       <Toaster toaster={toaster} />
-      <Editor />
-    </ToastContext.Provider>
+      <PublishButton />
+    </ToastContext>
   );
 }
 
-// In any component below App:
-useToaster().success({ title: 'Page published' });
+// Any component below App can send a toast.
+function PublishButton() {
+  const toaster = useToaster();
+  const publish = () => toaster.success({ title: 'Page published' });
+  return <Button onClick={publish}>Publish</Button>;
+}
 ```
+
+Call `useToaster()` at the top of the component, as `PublishButton` does. Solid
+finds a context only while it creates a component, so calling `useToaster()`
+inside the click handler throws an error.
 
 `createToaster` takes Ark UI's options, with these defaults: `placement:
 'bottom-end'`, `overlap: false` (toasts stack instead of piling up), `gap:
@@ -133,8 +146,10 @@ runs, then replaces it with the success or error toast.
 
 ## Accessibility
 
-- The stack is a `region` labelled “Notifications” with `aria-live="polite"`,
-  so screen readers read new toasts without interrupting.
+- The stack is a `region` labelled “Notifications”. Screen readers read a new
+  toast once they finish what they're saying, and an `error` toast at once.
+  To choose yourself, pass `announce: 'polite'`, which waits, or
+  `announce: 'assertive'`, which interrupts.
 - Alt+T moves focus to the stack; Tab reaches each toast's action and close
   button. Escape dismisses the focused toast.
 - The close button is labelled “Dismiss notification”.
@@ -163,12 +178,13 @@ runs, then replaces it with the success or error toast.
 
 Each toast (`toaster.create(options)` and friends):
 
-| Option        | Type                                                                    | Default   |
-| ------------- | ----------------------------------------------------------------------- | --------- |
-| `title`       | `JSX.Element`                                                           |           |
-| `description` | `JSX.Element`                                                           |           |
-| `type`        | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'loading'` | `'info'`  |
-| `action`      | `{ label: string; onClick: () => void }`                                |           |
-| `duration`    | `number` (ms)                                                           | by type   |
-| `closable`    | `boolean`; shows the close button                                       | `true`    |
-| `id`          | `string`; to update or dismiss it later                                 | generated |
+| Option        | Type                                                                    | Default                                         |
+| ------------- | ----------------------------------------------------------------------- | ----------------------------------------------- |
+| `title`       | `JSX.Element`                                                           |                                                 |
+| `description` | `JSX.Element`                                                           |                                                 |
+| `type`        | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'loading'` | `'info'`                                        |
+| `action`      | `{ label: string; onClick: () => void }`                                |                                                 |
+| `duration`    | `number` (ms)                                                           | by type                                         |
+| `announce`    | `'polite' \| 'assertive'`; how screen readers read it                   | `'assertive'` for `error`, otherwise `'polite'` |
+| `closable`    | `boolean`; shows the close button                                       | `true`                                          |
+| `id`          | `string`; to update or dismiss it later                                 | generated                                       |

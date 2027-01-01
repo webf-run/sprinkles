@@ -1,5 +1,5 @@
+import Sparkles from '@lucide/solid/icons/sparkles';
 import { Button } from '@webf/sprinkles';
-import Sparkles from 'lucide-solid/icons/sparkles';
 
 export default function Example() {
   return (

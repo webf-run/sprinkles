@@ -1,5 +1,5 @@
+import Award from '@lucide/solid/icons/award';
 import { StatCard } from '@webf/sprinkles';
-import Award from 'lucide-solid/icons/award';
 
 export default function Example() {
   return (

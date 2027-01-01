@@ -1,6 +1,6 @@
+import Footprints from '@lucide/solid/icons/footprints';
+import Ticket from '@lucide/solid/icons/ticket';
 import { HeroBanner } from '@webf/sprinkles';
-import Footprints from 'lucide-solid/icons/footprints';
-import Ticket from 'lucide-solid/icons/ticket';
 
 /** An outdoor-club hero: copy on the left, the photo clear on the right, a membership card at the bottom. */
 export default function Example() {

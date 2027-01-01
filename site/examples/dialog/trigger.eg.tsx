@@ -1,5 +1,5 @@
+import Pencil from '@lucide/solid/icons/pencil';
 import { Button, Dialog, TextField } from '@webf/sprinkles';
-import Pencil from 'lucide-solid/icons/pencil';
 
 export default function Example() {
   return (

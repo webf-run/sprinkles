@@ -1,5 +1,5 @@
+import SearchX from '@lucide/solid/icons/search-x';
 import { Button, EmptyState } from '@webf/sprinkles';
-import SearchX from 'lucide-solid/icons/search-x';
 
 export default function Example() {
   return (

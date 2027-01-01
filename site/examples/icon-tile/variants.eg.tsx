@@ -1,5 +1,5 @@
+import Bell from '@lucide/solid/icons/bell';
 import { IconTile } from '@webf/sprinkles';
-import Bell from 'lucide-solid/icons/bell';
 
 export default function Example() {
   return (

@@ -1,9 +1,9 @@
+import ChevronDown from '@lucide/solid/icons/chevron-down';
+import Copy from '@lucide/solid/icons/copy';
+import Eye from '@lucide/solid/icons/eye';
+import FolderInput from '@lucide/solid/icons/folder-input';
+import Trash from '@lucide/solid/icons/trash';
 import { Button, DropdownMenu } from '@webf/sprinkles';
-import ChevronDown from 'lucide-solid/icons/chevron-down';
-import Copy from 'lucide-solid/icons/copy';
-import Eye from 'lucide-solid/icons/eye';
-import FolderInput from 'lucide-solid/icons/folder-input';
-import Trash from 'lucide-solid/icons/trash';
 
 export default function Example() {
   return (

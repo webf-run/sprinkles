@@ -1,8 +1,8 @@
+import Dumbbell from '@lucide/solid/icons/dumbbell';
+import FlaskConical from '@lucide/solid/icons/flask-conical';
+import Palette from '@lucide/solid/icons/palette';
+import Trophy from '@lucide/solid/icons/trophy';
 import { FeatureCard } from '@webf/sprinkles';
-import Dumbbell from 'lucide-solid/icons/dumbbell';
-import FlaskConical from 'lucide-solid/icons/flask-conical';
-import Palette from 'lucide-solid/icons/palette';
-import Trophy from 'lucide-solid/icons/trophy';
 
 export default function Example() {
   return (

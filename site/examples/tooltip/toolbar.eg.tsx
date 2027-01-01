@@ -1,8 +1,8 @@
+import Eye from '@lucide/solid/icons/eye';
+import Redo2 from '@lucide/solid/icons/redo-2';
+import RotateCcwClock from '@lucide/solid/icons/rotate-ccw-clock';
+import Undo2 from '@lucide/solid/icons/undo-2';
 import { Button, Tooltip } from '@webf/sprinkles';
-import Eye from 'lucide-solid/icons/eye';
-import Redo2 from 'lucide-solid/icons/redo-2';
-import RotateCcwClock from 'lucide-solid/icons/rotate-ccw-clock';
-import Undo2 from 'lucide-solid/icons/undo-2';
 import type { Component } from 'solid-js';
 
 const Tools: {

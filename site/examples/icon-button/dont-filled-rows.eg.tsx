@@ -1,6 +1,6 @@
+import Pencil from '@lucide/solid/icons/pencil';
+import Trash from '@lucide/solid/icons/trash';
 import { IconButton } from '@webf/sprinkles';
-import Pencil from 'lucide-solid/icons/pencil';
-import Trash from 'lucide-solid/icons/trash';
 
 export default function Example() {
   return (

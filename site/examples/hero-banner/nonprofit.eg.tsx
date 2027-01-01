@@ -1,8 +1,8 @@
+import Heart from '@lucide/solid/icons/heart';
+import MapPin from '@lucide/solid/icons/map-pin';
+import Sprout from '@lucide/solid/icons/sprout';
+import TreePine from '@lucide/solid/icons/tree-pine';
 import { Card, CardBody, HeroBanner, StatCard } from '@webf/sprinkles';
-import Heart from 'lucide-solid/icons/heart';
-import MapPin from 'lucide-solid/icons/map-pin';
-import Sprout from 'lucide-solid/icons/sprout';
-import TreePine from 'lucide-solid/icons/tree-pine';
 import { For } from 'solid-js';
 
 const stats = [

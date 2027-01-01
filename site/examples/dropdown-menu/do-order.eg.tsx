@@ -1,5 +1,5 @@
+import Ellipsis from '@lucide/solid/icons/ellipsis';
 import { Button, DropdownMenu } from '@webf/sprinkles';
-import Ellipsis from 'lucide-solid/icons/ellipsis';
 
 export default function Example() {
   return (

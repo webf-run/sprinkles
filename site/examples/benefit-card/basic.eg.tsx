@@ -1,5 +1,5 @@
+import GraduationCap from '@lucide/solid/icons/graduation-cap';
 import { BenefitCard } from '@webf/sprinkles';
-import GraduationCap from 'lucide-solid/icons/graduation-cap';
 
 export default function Example() {
   return (

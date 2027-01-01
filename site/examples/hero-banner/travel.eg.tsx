@@ -1,5 +1,5 @@
+import Compass from '@lucide/solid/icons/compass';
 import { Badge, HeroBanner } from '@webf/sprinkles';
-import Compass from 'lucide-solid/icons/compass';
 
 /** A travel hero: copy on the right, a starting-price card over the lake. */
 export default function Example() {

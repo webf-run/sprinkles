@@ -1,5 +1,5 @@
+import Copy from '@lucide/solid/icons/copy';
 import { Button, Tooltip } from '@webf/sprinkles';
-import Copy from 'lucide-solid/icons/copy';
 
 export default function Example() {
   return (

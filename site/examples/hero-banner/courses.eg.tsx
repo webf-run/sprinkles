@@ -1,8 +1,8 @@
+import Award from '@lucide/solid/icons/award';
+import BookOpen from '@lucide/solid/icons/book-open';
+import Tag from '@lucide/solid/icons/tag';
+import Video from '@lucide/solid/icons/video';
 import { HeroBanner } from '@webf/sprinkles';
-import Award from 'lucide-solid/icons/award';
-import BookOpen from 'lucide-solid/icons/book-open';
-import Tag from 'lucide-solid/icons/tag';
-import Video from 'lucide-solid/icons/video';
 import { For } from 'solid-js';
 
 const highlights = [

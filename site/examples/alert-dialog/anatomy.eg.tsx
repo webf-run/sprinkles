@@ -1,5 +1,5 @@
+import Trash from '@lucide/solid/icons/trash';
 import { AlertDialog, Button } from '@webf/sprinkles';
-import Trash from 'lucide-solid/icons/trash';
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
 import { Button, Spinner } from '@webf/sprinkles';
-import { Show, createSignal, onMount } from 'solid-js';
+import { Show, createSignal, onSettled } from 'solid-js';
 
 export default function Example() {
   const [loading, setLoading] = createSignal(true);
@@ -8,7 +8,7 @@ export default function Example() {
     setLoading(true);
     setTimeout(() => setLoading(false), 2000);
   };
-  onMount(reload);
+  onSettled(reload);
 
   return (
     <div class='flex w-full flex-col items-start gap-4'>

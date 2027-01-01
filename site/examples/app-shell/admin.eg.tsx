@@ -1,3 +1,13 @@
+import Bell from '@lucide/solid/icons/bell';
+import CircleQuestionMark from '@lucide/solid/icons/circle-question-mark';
+import Ellipsis from '@lucide/solid/icons/ellipsis';
+import FileText from '@lucide/solid/icons/file-text';
+import Image from '@lucide/solid/icons/image';
+import Newspaper from '@lucide/solid/icons/newspaper';
+import Plus from '@lucide/solid/icons/plus';
+import Search from '@lucide/solid/icons/search';
+import Settings from '@lucide/solid/icons/settings';
+import Sprout from '@lucide/solid/icons/sprout';
 import {
   AppShell,
   AppShellNavGroup,
@@ -12,16 +22,6 @@ import {
   TRow,
   Table,
 } from '@webf/sprinkles';
-import Bell from 'lucide-solid/icons/bell';
-import CircleQuestionMark from 'lucide-solid/icons/circle-question-mark';
-import Ellipsis from 'lucide-solid/icons/ellipsis';
-import FileText from 'lucide-solid/icons/file-text';
-import Image from 'lucide-solid/icons/image';
-import Newspaper from 'lucide-solid/icons/newspaper';
-import Plus from 'lucide-solid/icons/plus';
-import Search from 'lucide-solid/icons/search';
-import Settings from 'lucide-solid/icons/settings';
-import Sprout from 'lucide-solid/icons/sprout';
 import { For } from 'solid-js';
 
 const pages = [

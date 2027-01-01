@@ -1,5 +1,5 @@
+import Eye from '@lucide/solid/icons/eye';
 import { Button, Tooltip } from '@webf/sprinkles';
-import Eye from 'lucide-solid/icons/eye';
 
 export default function Example() {
   return (
