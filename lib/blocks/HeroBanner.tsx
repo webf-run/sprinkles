@@ -1,6 +1,6 @@
-import ArrowRight from 'lucide-solid/icons/arrow-right';
-import { type JSX, Show, children, createUniqueId } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import ArrowRight from '@lucide/solid/icons/arrow-right';
+import { type JSX, dynamic } from '@solidjs/web';
+import { Show, children, createUniqueId } from 'solid-js';
 
 import { Badge, type BadgeVariant } from '../components/Badge';
 import { Button, type ButtonVariant } from '../components/Button';
@@ -189,8 +189,7 @@ export function HeroBanner(props: HeroBannerProps) {
         </Show>
       </Show>
 
-      <Dynamic
-        component={`h${props.headingLevel ?? 1}`}
+      <Heading
         id={titleId}
         class={cn(
           'm-0 max-w-3xl font-heading text-display font-title text-balance',
@@ -198,7 +197,7 @@ export function HeroBanner(props: HeroBannerProps) {
         )}
       >
         {props.title}
-      </Dynamic>
+      </Heading>
 
       <Show when={props.description}>
         <p
@@ -316,6 +315,7 @@ export function HeroBanner(props: HeroBannerProps) {
       </div>
     </section>
   );
+  const Heading = dynamic(() => `h${props.headingLevel ?? 1}` as const);
 
   return (
     <div class={cn('HeroBanner', '@container relative w-full', props.class)}>

@@ -1,20 +1,14 @@
 import { useFieldContext } from '@ark-ui/solid/field';
 import { FileUpload as ArkFileUpload } from '@ark-ui/solid/file-upload';
-import CircleExclamationPoint from 'lucide-solid/icons/circle-exclamation-point';
-import FileText from 'lucide-solid/icons/file-text';
-import Upload from 'lucide-solid/icons/upload';
-import X from 'lucide-solid/icons/x';
-import {
-  For,
-  type JSX,
-  Show,
-  children,
-  createUniqueId,
-  splitProps,
-} from 'solid-js';
+import CircleExclamationPoint from '@lucide/solid/icons/circle-exclamation-point';
+import FileText from '@lucide/solid/icons/file-text';
+import Upload from '@lucide/solid/icons/upload';
+import X from '@lucide/solid/icons/x';
+import type { JSX } from '@solidjs/web';
+import { For, Show, children, createUniqueId } from 'solid-js';
 
 import { ControlReset, Disabled, FocusRing, Transition } from '../core/control';
-import { cn } from '../utils';
+import { cn, pick } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 const Dropzone = [
@@ -98,7 +92,8 @@ function describeError(error: string, props: FileUploadProps): string {
  * break the rules are listed with the reason.
  */
 export function FileUpload(props: FileUploadProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -107,8 +102,8 @@ export function FileUpload(props: FileUploadProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
+    'class'
+  );
 
   return (
     <Field {...field}>
@@ -131,6 +126,7 @@ function FileUploadBody(props: FileUploadProps) {
       defaultAcceptedFiles={props.defaultValue}
       onFileChange={(details) => props.onValueChange?.(details.acceptedFiles)}
       accept={props.accept as ArkFileUpload.RootProps['accept']}
+      multiple={maxFiles() > 1}
       maxFiles={maxFiles()}
       maxFileSize={props.maxFileSize}
       name={props.name}
@@ -216,9 +212,9 @@ function FileUploadBody(props: FileUploadProps) {
                         <ArkFileUpload.ItemSizeText class='text-xs text-foreground-muted' />
                       </span>
                       <Show when={!props.readOnly}>
-                        <ArkFileUpload.ItemDeleteTrigger class={RemoveButton}>
+                        <ArkFileUpload.ItemRemoveTrigger class={RemoveButton}>
                           <X class='size-4' aria-hidden='true' />
-                        </ArkFileUpload.ItemDeleteTrigger>
+                        </ArkFileUpload.ItemRemoveTrigger>
                       </Show>
                     </ArkFileUpload.Item>
                   )}
@@ -251,9 +247,9 @@ function FileUploadBody(props: FileUploadProps) {
                           {describeError(rejection.errors[0] ?? '', props)}
                         </span>
                       </span>
-                      <ArkFileUpload.ItemDeleteTrigger class={RemoveButton}>
+                      <ArkFileUpload.ItemRemoveTrigger class={RemoveButton}>
                         <X class='size-4' aria-hidden='true' />
-                      </ArkFileUpload.ItemDeleteTrigger>
+                      </ArkFileUpload.ItemRemoveTrigger>
                     </ArkFileUpload.Item>
                   )}
                 </For>

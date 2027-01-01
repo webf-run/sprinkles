@@ -6,15 +6,14 @@ import {
   createEffect,
   createMemo,
   createSignal,
-  on,
-  onCleanup,
-  onMount,
-  splitProps,
+  omit,
+  onSettled,
+  untrack,
 } from 'solid-js';
 
 import type { Size } from '../core/control';
 import { InputGroupBase, InputSize } from '../core/field';
-import { cn } from '../utils';
+import { cn, pick } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 /** The smallest unit shown: `'hour'` shows only hours, `'second'` adds seconds. */
@@ -214,16 +213,18 @@ function periodFirst(locale: string): boolean {
  */
 function createTimeState(props: TimeFieldProps, cycle: () => 12 | 24) {
   const granularity = () => props.granularity ?? 'minute';
-  const initial = props.value !== undefined ? props.value : props.defaultValue;
-  let lastControlledValue = props.value;
-  let lastEmittedValue: string | null | undefined = initial;
-  let previousCycle = cycle();
-  const [parts, setParts] = createSignal<Parts>(
-    toParts(initial, cycle(), granularity())
+  let lastControlledValue = untrack(() => props.value);
+  let lastEmittedValue = untrack(() =>
+    props.value !== undefined ? props.value : props.defaultValue
   );
+  let previousCycle = untrack(cycle);
+  // What is shown, readable at once: a signal keeps its old value until Solid
+  // has applied the change.
+  let shown = untrack(() => toParts(lastEmittedValue, cycle(), granularity()));
+  const [parts, setParts] = createSignal<Parts>(shown);
   const value = createMemo(() => toValue(parts(), cycle(), granularity()));
   // The last value handed to `onValueChange`, so it only fires on a change.
-  let last = value();
+  let last = untrack(() => toValue(shown, cycle(), granularity()));
   // Digits typed into the segment in focus: "1" then "5" makes 15.
   let buffer = '';
   let bufferKind: Kind | null = null;
@@ -244,9 +245,14 @@ function createTimeState(props: TimeFieldProps, cycle: () => 12 | 24) {
     return step !== undefined && Number.isInteger(step) && step > 0 ? step : 1;
   };
 
+  const show = (next: Parts) => {
+    shown = next;
+    setParts(next);
+  };
+
   /** Shows `next`, and reports the value if it changed. */
   const commit = (next: Parts) => {
-    setParts(next);
+    show(next);
     const result = toValue(next, cycle(), granularity());
     if (result === last) return;
     last = result;
@@ -254,65 +260,61 @@ function createTimeState(props: TimeFieldProps, cycle: () => 12 | 24) {
     props.onValueChange?.(result);
   };
 
-  const update = (patch: Partial<Parts>) => commit({ ...parts(), ...patch });
+  const update = (patch: Partial<Parts>) => commit({ ...shown, ...patch });
 
   // A controlled value that differs from what is shown replaces it. A value
   // echoed back from `onValueChange` is equal, so it never interrupts typing.
   createEffect(
-    on(
-      () => props.value,
-      (next) => {
-        if (next === undefined) return;
-        if (Object.is(next, lastEmittedValue)) {
-          lastControlledValue = next;
-          return;
-        }
-        if (Object.is(next, lastControlledValue)) return;
+    () => props.value,
+    (next) => {
+      if (next === undefined) return;
+      if (Object.is(next, lastEmittedValue)) {
         lastControlledValue = next;
-        const fresh = toParts(next, cycle(), granularity());
-        setParts(fresh);
-        last = toValue(fresh, cycle(), granularity());
-        resetBuffer();
-      },
-      { defer: true }
-    )
+        return;
+      }
+      if (Object.is(next, lastControlledValue)) return;
+      lastControlledValue = next;
+      const fresh = toParts(next, cycle(), granularity());
+      show(fresh);
+      last = toValue(fresh, cycle(), granularity());
+      resetBuffer();
+    },
+    { defer: true }
   );
 
   // Keeps what's typed when the hour cycle or granularity changes.
   createEffect(
-    on(
-      () => [cycle(), granularity()] as const,
-      ([nextCycle]) => {
-        const current = parts();
-        let hour = current.hour;
-        let period = current.period;
+    () => [cycle(), granularity()] as const,
+    ([nextCycle]) => {
+      const current = shown;
+      let hour = current.hour;
+      let period = current.period;
 
-        if (hour !== null && previousCycle !== nextCycle) {
-          if (nextCycle === 12) {
-            period = hour >= 12 ? 'pm' : 'am';
-            hour = hour % 12 || 12;
-          } else {
-            hour = (hour % 12) + (period === 'pm' ? 12 : 0);
-          }
+      if (hour !== null && previousCycle !== nextCycle) {
+        if (nextCycle === 12) {
+          period = hour >= 12 ? 'pm' : 'am';
+          hour = hour % 12 || 12;
+        } else {
+          hour = (hour % 12) + (period === 'pm' ? 12 : 0);
         }
-        previousCycle = nextCycle;
-        resetBuffer();
-        commit({
-          hour,
-          minute: current.minute,
-          second: current.second,
-          period: nextCycle === 12 ? period : null,
-        });
-      },
-      { defer: true }
-    )
+      }
+      previousCycle = nextCycle;
+      resetBuffer();
+      commit({
+        hour,
+        minute: current.minute,
+        second: current.second,
+        period: nextCycle === 12 ? period : null,
+      });
+    },
+    { defer: true }
   );
 
   /** An hour, and with it the period of a 12-hour field that has none yet. */
   const setHour = (hour: number) =>
     update({
       hour,
-      period: cycle() === 12 ? (parts().period ?? seed().period ?? 'am') : null,
+      period: cycle() === 12 ? (shown.period ?? seed().period ?? 'am') : null,
     });
 
   const set = (kind: Kind, n: number) => {
@@ -372,7 +374,7 @@ function createTimeState(props: TimeFieldProps, cycle: () => 12 | 24) {
   /** One arrow press. An empty segment starts at the placeholder time. */
   const step = (kind: Kind, direction: 1 | -1, big = false) => {
     resetBuffer();
-    const current = parts();
+    const current = shown;
     if (kind === 'period') {
       const from = current.period ?? seed().period ?? 'am';
       update({
@@ -447,7 +449,8 @@ type TimeState = ReturnType<typeof createTimeState>;
  * a form or a CMS stores them. Type digits, or use the arrow keys.
  */
 export function TimeField(props: TimeFieldProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -455,12 +458,12 @@ export function TimeField(props: TimeFieldProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
+    'class'
+  );
   const arkLocale = useLocaleContext();
   const locale = () => props.locale ?? arkLocale().locale;
   const cycle = () => props.hourCycle ?? localeCycle(locale());
-  const [, control] = splitProps(props, ['class']);
+  const control = omit(props, 'class');
   const time = createTimeState(props, cycle);
 
   // A malformed `min` or `max` is ignored; `min` after `max` runs past midnight.
@@ -532,10 +535,10 @@ function TimeFieldControl(props: ControlProps) {
 
   // The label points at a segment, which a browser doesn't treat as a
   // labelable control, so it needs its own click handler.
-  onMount(() => {
+  onSettled(() => {
     const label = group.parentElement?.querySelector('label');
     label?.addEventListener('click', focusFirstSegment);
-    onCleanup(() => label?.removeEventListener('click', focusFirstSegment));
+    return () => label?.removeEventListener('click', focusFirstSegment);
   });
 
   // Clicking the field's padding or a colon focuses a segment too.

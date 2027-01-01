@@ -1,6 +1,6 @@
+import { type JSX, dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
-import { type Component, type JSX, Show } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import { type Component, Show } from 'solid-js';
 
 import type { FillStyle, Size, StaticColor } from '../core/control';
 import { type Tone, ToneFill, toTone } from '../core/tone';
@@ -65,7 +65,7 @@ export interface BadgeProps {
   size?: Size;
   /** Over photos or color: white or black regardless of the theme. */
   staticColor?: StaticColor;
-  icon?: Component<{ class?: string; 'aria-hidden'?: boolean | 'true' }>;
+  icon?: Component<{ class?: string; 'aria-hidden'?: 'true' | 'false' }>;
   class?: string;
   children?: JSX.Element;
 }
@@ -85,6 +85,7 @@ export function Badge(props: BadgeProps) {
       ? 'text-foreground-muted'
       : ToneFill[toTone(props.variant)][style];
   };
+  const Icon = dynamic(() => props.icon);
 
   return (
     <span
@@ -95,13 +96,7 @@ export function Badge(props: BadgeProps) {
       )}
     >
       <Show when={props.icon}>
-        {(icon) => (
-          <Dynamic
-            component={icon()}
-            class={IconSizes[size()]}
-            aria-hidden='true'
-          />
-        )}
+        <Icon class={IconSizes[size()]} aria-hidden='true' />
       </Show>
       {props.children}
     </span>

@@ -1,6 +1,6 @@
+import { dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
 import { Show } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
 
 import { CardLift, cardIcon, cardSurface } from '../core/card';
 import type { FillStyle } from '../core/control';
@@ -64,6 +64,7 @@ export function StatCard(props: StatCardProps) {
   const size = () => props.size ?? 'm';
   const tone = () => toTone(props.variant, 'accent');
   const fill = () => props.fillStyle ?? 'outline';
+  const Icon = dynamic(() => props.icon);
 
   return (
     <div
@@ -75,23 +76,18 @@ export function StatCard(props: StatCardProps) {
       )}
     >
       <Show when={props.icon}>
-        {(icon) => (
-          <div
-            aria-hidden='true'
-            class={cn(
-              'flex shrink-0 items-center justify-center rounded-full',
-              Chip[size()],
-              props.iconBackground === false
-                ? 'text-current'
-                : cardIcon(tone(), fill())
-            )}
-          >
-            <Dynamic
-              component={icon()}
-              class={cn('size-6 shrink-0', props.iconClass)}
-            />
-          </div>
-        )}
+        <div
+          aria-hidden='true'
+          class={cn(
+            'flex shrink-0 items-center justify-center rounded-full',
+            Chip[size()],
+            props.iconBackground === false
+              ? 'text-current'
+              : cardIcon(tone(), fill())
+          )}
+        >
+          <Icon class={cn('size-6 shrink-0', props.iconClass)} />
+        </div>
       </Show>
       <p class={cn('m-0 font-semibold', Value[size()], props.valueClass)}>
         {props.value}

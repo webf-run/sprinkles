@@ -1,9 +1,9 @@
 import { Field as ArkField } from '@ark-ui/solid/field';
-import { Show, createSignal, splitProps } from 'solid-js';
+import { Show, createSignal, untrack } from 'solid-js';
 
 import type { Size } from '../core/control';
 import { InputBase } from '../core/field';
-import { cn } from '../utils';
+import { cn, pick, textValue } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 /** InputSize without the fixed height: padding, text and radius at each size. */
@@ -35,7 +35,8 @@ export interface TextAreaProps extends FieldOptions {
 
 /** Multi-line plain text: an excerpt, a meta description, alt text. */
 export function TextArea(props: TextAreaProps) {
-  const [field, input] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -44,46 +45,43 @@ export function TextArea(props: TextAreaProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
-  const size = () => input.size ?? 'm';
+    'class'
+  );
+  const size = () => props.size ?? 'm';
 
   // Typed text, for the counter when uncontrolled.
-  const [typed, setTyped] = createSignal(input.defaultValue ?? '');
-  const text = () => input.value ?? typed();
-  // Solid sets a textarea's `value` only after hydration, so the first text
-  // also goes in as content: the server-rendered page shows it too.
-  const initialText = text();
+  const [typed, setTyped] = createSignal(
+    untrack(() => props.defaultValue ?? '')
+  );
+  const text = () => props.value ?? typed();
 
   return (
     <Field {...field}>
       <ArkField.Textarea
-        name={input.name}
-        value={text()}
-        placeholder={input.placeholder}
-        rows={input.rows ?? 3}
-        maxLength={input.maxLength}
-        autoresize={input.autoResize}
-        aria-label={input['aria-label']}
+        name={props.name}
+        {...textValue(props)}
+        placeholder={props.placeholder}
+        rows={props.rows ?? 3}
+        maxlength={props.maxLength}
+        autoresize={props.autoResize}
+        aria-label={props['aria-label']}
         onInput={(event) => {
           setTyped(event.currentTarget.value);
-          input.onValueChange?.(event.currentTarget.value);
+          props.onValueChange?.(event.currentTarget.value);
         }}
         class={cn(
           InputBase,
           TextAreaSize[size()],
           'block',
-          input.autoResize ? 'resize-none' : 'resize-y'
+          props.autoResize ? 'resize-none' : 'resize-y'
         )}
-      >
-        {initialText}
-      </ArkField.Textarea>
-      <Show when={input.showCount && input.maxLength !== undefined}>
+      />
+      <Show when={props.showCount && props.maxLength !== undefined}>
         <span
           class='self-end text-xs text-foreground-muted tabular-nums'
           aria-hidden='true'
         >
-          {text().length} / {input.maxLength}
+          {text().length} / {props.maxLength}
         </span>
       </Show>
     </Field>

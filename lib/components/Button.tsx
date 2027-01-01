@@ -1,6 +1,6 @@
+import { type JSX, dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
-import { type Component, type JSX, Show, splitProps } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import { type Component, Show, omit } from 'solid-js';
 
 import {
   ControlGap,
@@ -17,7 +17,7 @@ import {
   type StaticColor,
   Transition,
 } from '../core/control';
-import { cn } from '../utils';
+import { type AriaBoolean, ariaValue, cn } from '../utils';
 import { Spinner } from './Spinner';
 
 export type ButtonVariant =
@@ -201,7 +201,7 @@ const DisabledLook =
 
 type IconComponent = Component<{
   class?: string;
-  'aria-hidden'?: boolean | 'true';
+  'aria-hidden'?: 'true' | 'false';
 }>;
 
 export interface ButtonProps {
@@ -221,16 +221,16 @@ export interface ButtonProps {
   target?: string;
   rel?: string;
   type?: 'button' | 'submit' | 'reset';
-  /** Icon before the label (a lucide-solid icon). */
+  /** Icon before the label (a Lucide icon). */
   icon?: IconComponent;
   /** Icon after the label. */
   iconEnd?: IconComponent;
   /** Required when the button has no visible label. */
   'aria-label'?: string;
   /** For a button that opens a menu, popover or drawer. */
-  'aria-expanded'?: boolean;
+  'aria-expanded'?: AriaBoolean;
   'aria-controls'?: string;
-  'aria-haspopup'?: boolean | 'menu' | 'dialog' | 'listbox';
+  'aria-haspopup'?: AriaBoolean | 'menu' | 'dialog' | 'listbox';
   id?: string;
   ref?: (element: HTMLElement) => void;
   form?: string;
@@ -245,7 +245,8 @@ export interface ButtonProps {
  * jump, announces itself as busy, and ignores presses.
  */
 export function Button(props: ButtonProps) {
-  const [local, rest] = splitProps(props, [
+  const rest = omit(
+    props,
     'variant',
     'fillStyle',
     'size',
@@ -258,21 +259,23 @@ export function Button(props: ButtonProps) {
     'class',
     'children',
     'type',
-  ]);
+    'aria-expanded',
+    'aria-haspopup'
+  );
 
-  const size = () => local.size ?? 'm';
-  const unavailable = () => Boolean(local.disabled);
+  const size = () => props.size ?? 'm';
+  const unavailable = () => Boolean(props.disabled);
   const classes = () =>
     cn(
       button({
-        variant: local.variant,
-        fillStyle: local.fillStyle,
-        staticColor: local.staticColor ?? 'none',
+        variant: props.variant,
+        fillStyle: props.fillStyle,
+        staticColor: props.staticColor ?? 'none',
         size: size(),
-        inactive: Boolean(local.pending),
+        inactive: Boolean(props.pending),
       }),
       unavailable() && DisabledLook,
-      local.class
+      props.class
     );
 
   const content = () => (
@@ -281,50 +284,42 @@ export function Button(props: ButtonProps) {
         class={cn(
           'inline-flex items-center',
           ControlGap[size()],
-          local.pending && 'invisible'
+          props.pending && 'invisible'
         )}
       >
-        <Show when={local.icon}>
-          {(icon) => (
-            <Dynamic
-              component={icon()}
-              class={IconSize[size()]}
-              aria-hidden='true'
-            />
-          )}
+        <Show when={props.icon}>
+          <Icon class={IconSize[size()]} aria-hidden='true' />
         </Show>
-        <Show when={local.children}>
-          <span>{local.children}</span>
+        <Show when={props.children}>
+          <span>{props.children}</span>
         </Show>
-        <Show when={local.iconEnd}>
-          {(icon) => (
-            <Dynamic
-              component={icon()}
-              class={IconSize[size()]}
-              aria-hidden='true'
-            />
-          )}
+        <Show when={props.iconEnd}>
+          <IconEnd class={IconSize[size()]} aria-hidden='true' />
         </Show>
       </span>
-      <Show when={local.pending}>
+      <Show when={props.pending}>
         <span class='absolute inset-0 flex items-center justify-center'>
           <Spinner tone='current' size='s' label='Pending' />
         </span>
       </Show>
     </>
   );
+  const Icon = dynamic(() => props.icon);
+  const IconEnd = dynamic(() => props.iconEnd);
 
   return (
     <Show
-      when={local.href !== undefined && !unavailable()}
+      when={props.href !== undefined && !unavailable()}
       fallback={
         <button
           {...rest}
-          type={local.type ?? 'button'}
+          type={props.type ?? 'button'}
           class={classes()}
           disabled={unavailable()}
-          aria-busy={local.pending || undefined}
-          aria-disabled={local.pending || undefined}
+          aria-expanded={ariaValue(props['aria-expanded'])}
+          aria-haspopup={ariaValue(props['aria-haspopup'])}
+          aria-busy={props.pending ? 'true' : undefined}
+          aria-disabled={props.pending ? 'true' : undefined}
         >
           {content()}
         </button>
@@ -332,9 +327,11 @@ export function Button(props: ButtonProps) {
     >
       <a
         {...rest}
-        href={local.href}
+        href={props.href}
         class={classes()}
-        aria-busy={local.pending || undefined}
+        aria-expanded={ariaValue(props['aria-expanded'])}
+        aria-haspopup={ariaValue(props['aria-haspopup'])}
+        aria-busy={props.pending ? 'true' : undefined}
       >
         {content()}
       </a>

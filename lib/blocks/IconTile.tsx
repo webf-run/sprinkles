@@ -1,5 +1,5 @@
+import { dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
-import { Dynamic } from 'solid-js/web';
 
 import type { FillStyle } from '../core/control';
 import { type Tone, ToneFill, toTone } from '../core/tone';
@@ -36,13 +36,14 @@ export function IconTile(props: IconTileProps) {
     props.variant === 'inverse'
       ? 'bg-surface-inverse text-foreground-inverse'
       : ToneFill[toTone(props.variant)][props.fillStyle ?? 'bold'];
+  const Icon = dynamic(() => props.icon);
 
   return (
     <span
       aria-hidden='true'
       class={cn(tile({ size: props.size }), color(), props.class)}
     >
-      <Dynamic component={props.icon} />
+      <Icon />
     </span>
   );
 }

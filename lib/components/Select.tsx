@@ -2,10 +2,10 @@ import {
   Select as ArkSelect,
   createListCollection,
 } from '@ark-ui/solid/select';
-import Check from 'lucide-solid/icons/check';
-import ChevronDown from 'lucide-solid/icons/chevron-down';
-import { For, type JSX, createMemo, splitProps } from 'solid-js';
-import { Portal } from 'solid-js/web';
+import Check from '@lucide/solid/icons/check';
+import ChevronDown from '@lucide/solid/icons/chevron-down';
+import { type JSX, Portal } from '@solidjs/web';
+import { For, createMemo } from 'solid-js';
 
 import { IconSize, type Size } from '../core/control';
 import { InputBase, InputSize } from '../core/field';
@@ -16,7 +16,7 @@ import {
   ListItemSize,
   PopoverSurface,
 } from '../core/popover';
-import { cn } from '../utils';
+import { cn, pick } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 /** One option of a Select or Combobox. */
@@ -84,7 +84,8 @@ function toList(
  * trigger looks like the other inputs; the options open in a popover.
  */
 export function Select(props: SelectProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -93,8 +94,8 @@ export function Select(props: SelectProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
+    'class'
+  );
   const size = () => props.size ?? 'm';
   const collection = createMemo(() =>
     createListCollection({ items: props.items })
@@ -143,7 +144,7 @@ export function Select(props: SelectProps) {
         </ArkSelect.Control>
 
         <Portal>
-          <ArkSelect.Positioner data-tokens={props.tokens}>
+          <ArkSelect.Positioner data-tokens={props.tokens} class='z-50'>
             <ArkSelect.Content class={PopoverSurface}>
               <ArkSelect.List class={ListBox}>
                 <For

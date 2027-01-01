@@ -15,7 +15,7 @@ export const PopMotion =
 
 /** The floating surface: a list, a calendar, a menu or a panel. */
 export const PopoverSurface = [
-  'z-50 box-border rounded-lg border border-border-muted bg-surface text-foreground-strong shadow-overlay outline-none',
+  'box-border rounded-lg border border-border-muted bg-surface text-foreground-strong shadow-overlay outline-none',
   PopMotion,
 ].join(' ');
 

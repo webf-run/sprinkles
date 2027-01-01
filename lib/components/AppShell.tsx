@@ -1,18 +1,16 @@
 import { Dialog } from '@ark-ui/solid/dialog';
-import MenuIcon from 'lucide-solid/icons/menu';
-import XIcon from 'lucide-solid/icons/x';
+import MenuIcon from '@lucide/solid/icons/menu';
+import XIcon from '@lucide/solid/icons/x';
+import { type JSX, Portal, dynamic } from '@solidjs/web';
 import {
   type Component,
-  type JSX,
   Show,
   children,
   createSignal,
   createUniqueId,
-  onCleanup,
-  onMount,
-  splitProps,
+  omit,
+  onSettled,
 } from 'solid-js';
-import { Dynamic, Portal } from 'solid-js/web';
 
 import { FocusRing, Transition } from '../core/control';
 import { cn } from '../utils';
@@ -20,7 +18,7 @@ import { IconButton } from './IconButton';
 
 type IconComponent = Component<{
   class?: string;
-  'aria-hidden'?: boolean | 'true';
+  'aria-hidden'?: 'true' | 'false';
 }>;
 
 export interface AppShellProps {
@@ -69,14 +67,14 @@ export function AppShell(props: AppShellProps) {
   let aside: HTMLElement | undefined;
 
   // Close the drawer once the shell is wide enough to show the sidebar.
-  onMount(() => {
+  onSettled(() => {
     if (typeof ResizeObserver === 'undefined' || !root) return;
     const observer = new ResizeObserver(() => {
       if (open() && aside && getComputedStyle(aside).display !== 'none')
         setOpen(false);
     });
     observer.observe(root);
-    onCleanup(() => observer.disconnect());
+    return () => observer.disconnect();
   });
 
   // Following a link in the drawer closes it, for apps that route without a page load.
@@ -237,7 +235,7 @@ export function AppShellNavGroup(props: AppShellNavGroupProps) {
 
 export interface AppShellNavItemProps {
   href: string;
-  /** A lucide-solid icon before the label. */
+  /** A Lucide icon before the label. */
   icon?: IconComponent;
   /** The page being shown: highlighted, and announced as the current page. */
   current?: boolean;
@@ -258,32 +256,21 @@ const NavLink = [
 
 /** A sidebar link with an icon; `current` marks the page being shown. */
 export function AppShellNavItem(props: AppShellNavItemProps) {
-  const [local, rest] = splitProps(props, [
-    'icon',
-    'current',
-    'end',
-    'class',
-    'children',
-  ]);
-  const end = children(() => local.end);
+  const rest = omit(props, 'icon', 'current', 'end', 'class', 'children');
+  const end = children(() => props.end);
+  const Icon = dynamic(() => props.icon);
 
   return (
     <li class='m-0 p-0'>
       <a
         {...rest}
-        aria-current={local.current ? 'page' : undefined}
-        class={cn(NavLink, local.class)}
+        aria-current={props.current ? 'page' : undefined}
+        class={cn(NavLink, props.class)}
       >
-        <Show when={local.icon}>
-          {(icon) => (
-            <Dynamic
-              component={icon()}
-              class='size-4 shrink-0'
-              aria-hidden='true'
-            />
-          )}
+        <Show when={props.icon}>
+          <Icon class='size-4 shrink-0' aria-hidden='true' />
         </Show>
-        <span class='min-w-0 flex-1 truncate'>{local.children}</span>
+        <span class='min-w-0 flex-1 truncate'>{props.children}</span>
         <Show when={end()}>
           <span class='shrink-0 text-xs tabular-nums'>{end()}</span>
         </Show>

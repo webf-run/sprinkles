@@ -15,7 +15,7 @@ Documentation, with every component and block: <https://sprinkles.webf.run>.
 
 Components are published as uncompiled Solid JSX (`dist/index.jsx`, under the
 `solid` export condition), so the same build works for client rendering, SSR
-and hydration. It needs Solid 1.9, and your bundler must compile Solid JSX
+and hydration. It needs Solid 2 (`solid-js` and `@solidjs/web`), and your bundler must compile Solid JSX
 from dependencies: the Solid plugins for Astro, SolidStart, Vite and Rsbuild
 do this out of the box.
 

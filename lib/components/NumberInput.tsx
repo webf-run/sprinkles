@@ -1,8 +1,7 @@
-import { useLocaleContext } from '@ark-ui/solid/locale';
 import { NumberInput as ArkNumberInput } from '@ark-ui/solid/number-input';
-import Minus from 'lucide-solid/icons/minus';
-import Plus from 'lucide-solid/icons/plus';
-import { Show, createEffect, createSignal, on, splitProps } from 'solid-js';
+import Minus from '@lucide/solid/icons/minus';
+import Plus from '@lucide/solid/icons/plus';
+import { Show } from 'solid-js';
 
 import {
   ControlReset,
@@ -17,7 +16,7 @@ import {
   TrailingButtonEnd,
   TrailingButtonSize,
 } from '../core/field';
-import { cn } from '../utils';
+import { cn, pick } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 /** Room for the two stepper buttons, plus the input's own padding. */
@@ -57,18 +56,13 @@ export interface NumberInputProps extends FieldOptions {
   class?: string;
 }
 
-/** The plain number, for the hidden form input. */
-const toPlainText = (value: number | null | undefined) =>
-  value === null || value === undefined || Number.isNaN(value)
-    ? ''
-    : String(value);
-
 /**
  * A number with stepper buttons: a sort order, a price, a word limit. Arrow
  * keys step by `step`, Page Up and Down by ten steps.
  */
 export function NumberInput(props: NumberInputProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -77,51 +71,16 @@ export function NumberInput(props: NumberInputProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
-  const size = () => props.size ?? 'm';
-  const locale = useLocaleContext();
-  const initial = props.value !== undefined ? props.value : props.defaultValue;
-
-  // Ark parses its text with `formatOptions`, so a number from outside is
-  // formatted first: with `style: 'percent'`, 0.15 must reach it as "15%".
-  const toText = (value: number | null | undefined) => {
-    if (value === null || value === undefined || Number.isNaN(value)) return '';
-    if (!props.formatOptions) return String(value);
-    return new Intl.NumberFormat(locale().locale, props.formatOptions).format(
-      value
-    );
-  };
-
-  // Ark edits text ("1." on the way to "1.5"), the app wants a number. Keep
-  // the text here and follow a controlled `value` only when the number differs,
-  // so a parent echoing the value back never interrupts typing.
-  const [text, setText] = createSignal(toText(initial));
-  const [number, setNumber] = createSignal<number | null>(initial ?? null);
-  createEffect(
-    on(
-      () => props.value,
-      (value) => {
-        if (value === undefined || value === number()) return;
-        setNumber(value);
-        setText(toText(value));
-      },
-      { defer: true }
-    )
+    'class'
   );
+  const size = () => props.size ?? 'm';
 
   return (
     <Field {...field}>
       <ArkNumberInput.Root
-        value={text()}
-        onValueChange={(details) => {
-          const value = Number.isNaN(details.valueAsNumber)
-            ? null
-            : details.valueAsNumber;
-          setText(details.value);
-          setNumber(value);
-          props.onValueChange?.(value);
-        }}
+        value={props.value}
+        defaultValue={props.defaultValue}
+        onValueChange={(details) => props.onValueChange?.(details.value)}
         min={props.min}
         max={props.max}
         step={props.step}
@@ -157,13 +116,17 @@ export function NumberInput(props: NumberInputProps) {
             </div>
           </Show>
         </ArkNumberInput.Control>
+        <ArkNumberInput.Context>
+          {(api) => (
+            <input
+              type='hidden'
+              name={props.name}
+              value={String(api().value ?? '')}
+              disabled={props.disabled}
+            />
+          )}
+        </ArkNumberInput.Context>
       </ArkNumberInput.Root>
-      <input
-        type='hidden'
-        name={props.name}
-        value={toPlainText(number())}
-        disabled={props.disabled}
-      />
     </Field>
   );
 }

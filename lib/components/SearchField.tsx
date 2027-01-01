@@ -1,7 +1,7 @@
 import { Field as ArkField } from '@ark-ui/solid/field';
-import Search from 'lucide-solid/icons/search';
-import X from 'lucide-solid/icons/x';
-import { Show, createSignal, splitProps } from 'solid-js';
+import Search from '@lucide/solid/icons/search';
+import X from '@lucide/solid/icons/x';
+import { Show, createSignal, untrack } from 'solid-js';
 
 import {
   ControlReset,
@@ -19,7 +19,7 @@ import {
   TrailingButtonEnd,
   TrailingButtonSize,
 } from '../core/field';
-import { cn } from '../utils';
+import { cn, pick, textValue } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 export interface SearchFieldProps extends FieldOptions {
@@ -67,7 +67,8 @@ export interface SearchFieldProps extends FieldOptions {
  * Enter also submits the form.
  */
 export function SearchField(props: SearchFieldProps) {
-  const [field, input] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -76,26 +77,30 @@ export function SearchField(props: SearchFieldProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
-  const size = () => input.size ?? 'm';
+    'class'
+  );
+  const size = () => props.size ?? 'm';
 
   // Controlled when `value` is given, uncontrolled otherwise.
-  const [inner, setInner] = createSignal(input.defaultValue ?? '');
-  const text = () => input.value ?? inner();
+  const [inner, setInner] = createSignal(
+    untrack(() => props.defaultValue ?? '')
+  );
+  const text = () => props.value ?? inner();
   const editable = () => !field.disabled && !field.readOnly;
 
   let el: HTMLInputElement | undefined;
 
   function change(next: string) {
     setInner(next);
-    input.onValueChange?.(next);
+    props.onValueChange?.(next);
   }
 
   function clear() {
     if (text() === '') return;
+    // An uncontrolled input keeps its own text, so it's emptied here.
+    if (el && props.value === undefined) el.value = '';
     change('');
-    input.onClear?.();
+    props.onClear?.();
     el?.focus();
   }
 
@@ -111,25 +116,25 @@ export function SearchField(props: SearchFieldProps) {
         />
         <ArkField.Input
           ref={el}
-          name={input.name}
-          type={input.type ?? 'search'}
-          value={text()}
-          placeholder={input.placeholder}
-          autocomplete={input.autocomplete}
-          maxLength={input.maxLength}
-          minLength={input.minLength}
-          pattern={input.pattern}
-          enterkeyhint={input.enterKeyHint ?? 'search'}
-          inputmode={input.inputMode}
-          spellcheck={input.spellCheck}
-          aria-label={input['aria-label']}
+          name={props.name}
+          type={props.type ?? 'search'}
+          {...textValue(props)}
+          placeholder={props.placeholder}
+          autocomplete={props.autocomplete}
+          maxlength={props.maxLength}
+          minlength={props.minLength}
+          pattern={props.pattern}
+          enterkeyhint={props.enterKeyHint ?? 'search'}
+          inputmode={props.inputMode}
+          spellcheck={props.spellCheck}
+          aria-label={props['aria-label']}
           onInput={(event) => change(event.currentTarget.value)}
           onKeyDown={(event) => {
             // Enter that confirms an IME word is not a search. Safari ends
             // the composition first, so there only keyCode 229 shows it.
             const composing = event.isComposing || event.keyCode === 229;
             if (event.key === 'Enter' && !composing) {
-              input.onSubmit?.(text());
+              props.onSubmit?.(text());
             } else if (event.key === 'Escape' && editable() && text() !== '') {
               // Keep Escape from also closing a dialog this field sits in.
               event.preventDefault();
@@ -153,7 +158,7 @@ export function SearchField(props: SearchFieldProps) {
           <button
             type='button'
             tabindex='-1'
-            aria-label={input.clearLabel ?? 'Clear search'}
+            aria-label={props.clearLabel ?? 'Clear search'}
             class={cn(
               'absolute inset-y-px right-px flex items-center justify-center border-0 bg-transparent p-0',
               ControlReset,

@@ -1,5 +1,5 @@
-import { type JSX, Show, children, splitProps } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import { type JSX, dynamic } from '@solidjs/web';
+import { Show, children, omit } from 'solid-js';
 
 import { FocusRing } from '../core/control';
 import { cn } from '../utils';
@@ -35,21 +35,22 @@ export interface CardProps {
  * and the card spaces them evenly.
  */
 export function Card(props: CardProps) {
-  const [local, rest] = splitProps(props, ['as', 'href', 'class', 'children']);
+  const rest = omit(props, 'as', 'href', 'class', 'children');
   const classes = () =>
-    cn(CardBase, local.href !== undefined && CardLink, local.class);
+    cn(CardBase, props.href !== undefined && CardLink, props.class);
+  const Surface = dynamic(() => props.as ?? 'div');
 
   return (
     <Show
-      when={local.href !== undefined}
+      when={props.href !== undefined}
       fallback={
-        <Dynamic component={local.as ?? 'div'} {...rest} class={classes()}>
-          {local.children}
-        </Dynamic>
+        <Surface {...rest} class={classes()}>
+          {props.children}
+        </Surface>
       }
     >
-      <a {...rest} href={local.href} class={classes()}>
-        {local.children}
+      <a {...rest} href={props.href} class={classes()}>
+        {props.children}
       </a>
     </Show>
   );
@@ -73,17 +74,15 @@ export function CardHeader(props: CardHeaderProps) {
   const title = children(() => props.title);
   const description = children(() => props.description);
   const actions = children(() => props.actions);
+  const Heading = dynamic(() => `h${props.headingLevel ?? 3}` as const);
 
   return (
     <div class={cn('flex items-start gap-4 px-6', props.class)}>
       <div class='flex min-w-0 flex-1 flex-col gap-1'>
         <Show when={title()}>
-          <Dynamic
-            component={`h${props.headingLevel ?? 3}`}
-            class='m-0 text-base leading-snug font-semibold text-foreground-strongest'
-          >
+          <Heading class='m-0 text-base leading-snug font-semibold text-foreground-strongest'>
             {title()}
-          </Dynamic>
+          </Heading>
         </Show>
         <Show when={description()}>
           <p class='m-0 text-sm text-foreground-muted'>{description()}</p>

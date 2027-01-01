@@ -1,6 +1,6 @@
 import { useLocaleContext } from '@ark-ui/solid/locale';
 import { Slider as ArkSlider } from '@ark-ui/solid/slider';
-import CircleExclamationPoint from 'lucide-solid/icons/circle-exclamation-point';
+import CircleExclamationPoint from '@lucide/solid/icons/circle-exclamation-point';
 import { Show, children, createMemo, createUniqueId, untrack } from 'solid-js';
 
 import {
@@ -252,16 +252,11 @@ export function SliderBase(props: SliderBaseProps) {
       ? `${labelId()} ${thumbId(index)}`
       : labelId();
   };
-  /** Only when some thumb has a name of its own; one thumb with a label has none. */
-  const ariaLabels = () => {
-    const labels = thumbs.map(thumbAriaLabel);
-    return labels.some(Boolean) ? labels.map((l) => l ?? '') : undefined;
-  };
 
   return (
     <ArkSlider.Root
       id={baseId()}
-      ids={{ label: labelId(), thumb: thumbId }}
+      ids={{ label: labelId() }}
       min={props.min}
       max={props.max}
       step={props.step}
@@ -271,8 +266,8 @@ export function SliderBase(props: SliderBaseProps) {
       disabled={props.disabled}
       readOnly={props.readOnly}
       invalid={props.invalid}
-      aria-label={ariaLabels()}
-      aria-labelledby={thumbs.map(thumbLabelledBy)}
+      getAriaLabel={({ index }) => thumbAriaLabel(index) ?? ''}
+      getAriaLabelledBy={({ index }) => thumbLabelledBy(index)}
       getAriaValueText={({ value }) => format()(value)}
       onValueChange={(details) => props.onValueChange?.(details.value)}
       onValueChangeEnd={(details) => props.onValueChangeEnd?.(details.value)}
@@ -348,6 +343,7 @@ export function SliderBase(props: SliderBaseProps) {
                   {thumbs.map((index) => (
                     <ArkSlider.Thumb
                       index={index}
+                      id={thumbId(index)}
                       aria-describedby={describedBy()}
                       class={cn(
                         'group/thumb flex items-center justify-center outline-none',

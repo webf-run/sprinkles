@@ -1,4 +1,4 @@
-import { splitProps } from 'solid-js';
+import { omit } from 'solid-js';
 
 import { SliderBase, type SliderOptions } from './SliderBase';
 
@@ -29,7 +29,8 @@ export interface SliderProps extends SliderOptions {
  * the number must be exact, use a NumberInput.
  */
 export function Slider(props: SliderProps) {
-  const [local, options] = splitProps(props, [
+  const options = omit(
+    props,
     'value',
     'defaultValue',
     'onValueChange',
@@ -37,22 +38,22 @@ export function Slider(props: SliderProps) {
     'min',
     'max',
     'step',
-    'name',
-  ]);
-  const min = () => local.min ?? 0;
+    'name'
+  );
+  const min = () => props.min ?? 0;
 
   return (
     <SliderBase
       {...options}
       min={min()}
-      max={local.max ?? 100}
-      step={local.step ?? 1}
+      max={props.max ?? 100}
+      step={props.step ?? 1}
       minStepsBetweenThumbs={0}
-      value={local.value === undefined ? undefined : [local.value]}
-      defaultValue={[local.defaultValue ?? min()]}
-      onValueChange={(value) => local.onValueChange?.(value[0] ?? min())}
-      onValueChangeEnd={(value) => local.onValueChangeEnd?.(value[0] ?? min())}
-      names={[local.name]}
+      value={props.value === undefined ? undefined : [props.value]}
+      defaultValue={[props.defaultValue ?? min()]}
+      onValueChange={(value) => props.onValueChange?.(value[0] ?? min())}
+      onValueChangeEnd={(value) => props.onValueChangeEnd?.(value[0] ?? min())}
+      names={[props.name]}
     />
   );
 }

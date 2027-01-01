@@ -1,7 +1,7 @@
 import { Toggle as ArkToggle } from '@ark-ui/solid/toggle';
+import { type JSX, dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
-import { type Component, type JSX, Show, children, splitProps } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import { type Component, Show, children, omit } from 'solid-js';
 
 import {
   ControlGap,
@@ -20,7 +20,7 @@ import { cn } from '../utils';
 
 type IconComponent = Component<{
   class?: string;
-  'aria-hidden'?: boolean | 'true';
+  'aria-hidden'?: 'true' | 'false';
 }>;
 
 /**
@@ -104,7 +104,7 @@ export interface ToggleProps {
   size?: Size;
   /** No fill until hovered, for toolbars. Pressed still shows the bold fill. */
   quiet?: boolean;
-  /** An icon (a lucide-solid icon) before the label, or on its own. */
+  /** An icon (a Lucide icon) before the label, or on its own. */
   icon?: IconComponent;
   /** Required when there is no visible label. Name the setting, not the state: “Bold”, “Pin page”. */
   'aria-label'?: string;
@@ -121,37 +121,35 @@ export interface ToggleProps {
  * that takes effect immediately in a form, use a Switch instead.
  */
 export function Toggle(props: ToggleProps) {
-  const [local, rest] = splitProps(props, [
+  const rest = omit(
+    props,
     'size',
     'quiet',
     'icon',
     'class',
     'children',
-  ]);
-  const size = () => local.size ?? 'm';
+    'onPressedChange'
+  );
+  const size = () => props.size ?? 'm';
   // Resolved once: the label decides whether the toggle is square.
-  const label = children(() => local.children);
+  const label = children(() => props.children);
+  const Icon = dynamic(() => props.icon);
 
   return (
     <ArkToggle.Root
       {...rest}
+      onPressedChange={(details) => props.onPressedChange?.(details.pressed)}
       class={cn(
         toggle({
           size: size(),
-          quiet: Boolean(local.quiet),
+          quiet: Boolean(props.quiet),
           iconOnly: !label(),
         }),
-        local.class
+        props.class
       )}
     >
-      <Show when={local.icon}>
-        {(icon) => (
-          <Dynamic
-            component={icon()}
-            class={cn('shrink-0', IconSize[size()])}
-            aria-hidden='true'
-          />
-        )}
+      <Show when={props.icon}>
+        <Icon class={cn('shrink-0', IconSize[size()])} aria-hidden='true' />
       </Show>
       <Show when={label()}>
         <span>{label()}</span>

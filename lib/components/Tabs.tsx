@@ -1,23 +1,22 @@
 import { Tabs as ArkTabs } from '@ark-ui/solid/tabs';
+import { type JSX, dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
 import {
   type Component,
   For,
-  type JSX,
   Show,
   createContext,
   createMemo,
-  splitProps,
+  omit,
   useContext,
 } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
 
 import { Disabled, FocusRing, Transition } from '../core/control';
 import { cn } from '../utils';
 
 type IconComponent = Component<{
   class?: string;
-  'aria-hidden'?: boolean | 'true';
+  'aria-hidden'?: 'true' | 'false';
 }>;
 
 export type TabsSize = 's' | 'm' | 'l';
@@ -145,46 +144,49 @@ export interface TabsProps {
  * Home and End jump to the first and last.
  */
 export function Tabs(props: TabsProps) {
-  const [local, rest] = splitProps(props, [
+  const rest = omit(
+    props,
     'items',
     'size',
     'orientation',
     'onValueChange',
     'aria-label',
     'class',
-    'children',
-  ]);
+    'children'
+  );
   // Read `items` once: inline JSX in it would be created anew on every read,
   // and the server and client would then disagree while hydrating.
-  const items = createMemo(() => local.items);
+  const items = createMemo(() => props.items);
   // Getters keep the context reactive to prop changes.
   const style: TabsStyle = {
     get size() {
-      return local.size ?? 'm';
+      return props.size ?? 'm';
     },
     get orientation() {
-      return local.orientation ?? 'horizontal';
+      return props.orientation ?? 'horizontal';
     },
   };
 
   return (
-    <TabsStyleContext.Provider value={style}>
+    <TabsStyleContext value={style}>
       <ArkTabs.Root
         {...rest}
         orientation={style.orientation}
-        onValueChange={(details) => local.onValueChange?.(details.value)}
+        onValueChange={(details) => {
+          if (details.value !== null) props.onValueChange?.(details.value);
+        }}
         class={cn(
           'flex min-w-0',
           style.orientation === 'vertical'
             ? 'flex-row items-start'
             : 'flex-col',
-          local.class
+          props.class
         )}
       >
-        <Show when={items()} fallback={local.children}>
+        <Show when={items()} fallback={props.children}>
           {(list) => (
             <>
-              <TabList aria-label={local['aria-label']}>
+              <TabList aria-label={props['aria-label']}>
                 <For each={list()}>
                   {(item) => (
                     <Tab
@@ -206,7 +208,7 @@ export function Tabs(props: TabsProps) {
           )}
         </Show>
       </ArkTabs.Root>
-    </TabsStyleContext.Provider>
+    </TabsStyleContext>
   );
 }
 
@@ -244,6 +246,8 @@ export interface TabProps {
 /** One tab: a label, with an optional icon before it. */
 export function Tab(props: TabProps) {
   const style = useContext(TabsStyleContext);
+  const Icon = dynamic(() => props.icon);
+
   return (
     <ArkTabs.Trigger
       value={props.value}
@@ -254,13 +258,10 @@ export function Tab(props: TabProps) {
       )}
     >
       <Show when={props.icon}>
-        {(icon) => (
-          <Dynamic
-            component={icon()}
-            class={cn('shrink-0', TabIconSize[style.size])}
-            aria-hidden='true'
-          />
-        )}
+        <Icon
+          class={cn('shrink-0', TabIconSize[style.size])}
+          aria-hidden='true'
+        />
       </Show>
       {props.children}
     </ArkTabs.Trigger>

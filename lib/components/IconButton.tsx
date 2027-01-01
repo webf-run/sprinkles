@@ -1,12 +1,13 @@
-import { type Component, type JSX, splitProps } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { type Component, omit } from 'solid-js';
 
 import type { Size, StaticColor } from '../core/control';
-import { cn } from '../utils';
+import { type AriaBoolean, cn } from '../utils';
 import { Button, type ButtonFillStyle, type ButtonVariant } from './Button';
 
 type IconComponent = Component<{
   class?: string;
-  'aria-hidden'?: boolean | 'true';
+  'aria-hidden'?: 'true' | 'false';
 }>;
 
 /** Square at every size: the control's height as its width too. */
@@ -47,7 +48,7 @@ const DisabledQuiet =
 const DisabledFilled = 'hover:bg-neutral-subtle active:bg-neutral-subtle';
 
 export interface IconButtonProps {
-  /** The one icon (a lucide-solid icon), sized by the button. */
+  /** The one icon (a Lucide icon), sized by the button. */
   icon: IconComponent;
   /** Names the action for screen readers: “Edit page”, not “Pencil”. */
   'aria-label': string;
@@ -70,9 +71,9 @@ export interface IconButtonProps {
   form?: string;
   id?: string;
   /** For buttons that open a menu, dialog or drawer. */
-  'aria-expanded'?: boolean;
+  'aria-expanded'?: AriaBoolean;
   'aria-controls'?: string;
-  'aria-haspopup'?: boolean | 'menu' | 'dialog' | 'listbox';
+  'aria-haspopup'?: AriaBoolean | 'menu' | 'dialog' | 'listbox';
   'aria-describedby'?: string;
   onClick?: JSX.EventHandlerUnion<HTMLElement, MouseEvent>;
   class?: string;
@@ -84,27 +85,28 @@ export interface IconButtonProps {
  * drops the fill until hover.
  */
 export function IconButton(props: IconButtonProps) {
-  const [local, rest] = splitProps(props, [
+  const rest = omit(
+    props,
     'variant',
     'size',
     'staticColor',
     'quiet',
     'disabled',
-    'class',
-  ]);
+    'class'
+  );
 
-  const size = () => local.size ?? 'm';
-  const variant = () => local.variant ?? 'secondary';
+  const size = () => props.size ?? 'm';
+  const variant = () => props.variant ?? 'secondary';
 
   const quietLook = () => {
-    if (!local.quiet) return undefined;
-    return local.staticColor
-      ? QuietStaticLook[local.staticColor]
+    if (!props.quiet) return undefined;
+    return props.staticColor
+      ? QuietStaticLook[props.staticColor]
       : QuietLook[variant()];
   };
   const disabledLook = () => {
-    if (!local.disabled) return undefined;
-    return local.quiet ? DisabledQuiet : DisabledFilled;
+    if (!props.disabled) return undefined;
+    return props.quiet ? DisabledQuiet : DisabledFilled;
   };
 
   return (
@@ -112,14 +114,14 @@ export function IconButton(props: IconButtonProps) {
       {...rest}
       variant={variant()}
       size={size()}
-      staticColor={local.staticColor}
-      disabled={local.disabled}
+      staticColor={props.staticColor}
+      disabled={props.disabled}
       class={cn(
         'box-border px-0',
         Square[size()],
         quietLook(),
         disabledLook(),
-        local.class
+        props.class
       )}
     />
   );

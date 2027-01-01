@@ -1,5 +1,5 @@
+import { dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
-import { Dynamic } from 'solid-js/web';
 
 import { CardLift, cardIcon, cardSurface } from '../core/card';
 import type { FillStyle } from '../core/control';
@@ -48,6 +48,7 @@ export function FeatureCard(props: FeatureCardProps) {
   const size = () => props.size ?? 'm';
   const tone = () => toTone(props.variant, 'accent');
   const fill = () => props.fillStyle ?? 'outline';
+  const CardIcon = dynamic(() => props.icon);
 
   return (
     <div
@@ -67,7 +68,7 @@ export function FeatureCard(props: FeatureCardProps) {
           props.iconClass
         )}
       >
-        <Dynamic component={props.icon} class={Icon[size()]} />
+        <CardIcon class={Icon[size()]} />
       </div>
       <div class='flex min-w-0 flex-col justify-center gap-1'>
         <h4

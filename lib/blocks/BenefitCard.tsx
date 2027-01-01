@@ -1,7 +1,7 @@
+import Check from '@lucide/solid/icons/check';
+import { dynamic } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
-import Check from 'lucide-solid/icons/check';
 import { For, Show } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
 
 import { CardLift, cardIcon, cardSurface } from '../core/card';
 import type { FillStyle } from '../core/control';
@@ -55,6 +55,7 @@ export function BenefitCard(props: BenefitCardProps) {
   const size = () => props.size ?? 'm';
   const tone = () => toTone(props.variant, 'accent');
   const fill = () => props.fillStyle ?? 'outline';
+  const CardIcon = dynamic(() => props.icon);
 
   return (
     <div
@@ -66,20 +67,18 @@ export function BenefitCard(props: BenefitCardProps) {
       )}
     >
       <Show when={props.icon}>
-        {(icon) => (
-          <div
-            aria-hidden='true'
-            class={cn(
-              'flex shrink-0 items-center justify-center',
-              props.iconBackground === false
-                ? 'text-current'
-                : [Chip[size()], cardIcon(tone(), fill())],
-              props.iconClass
-            )}
-          >
-            <Dynamic component={icon()} class={Icon[size()]} />
-          </div>
-        )}
+        <div
+          aria-hidden='true'
+          class={cn(
+            'flex shrink-0 items-center justify-center',
+            props.iconBackground === false
+              ? 'text-current'
+              : [Chip[size()], cardIcon(tone(), fill())],
+            props.iconClass
+          )}
+        >
+          <CardIcon class={Icon[size()]} />
+        </div>
       </Show>
 
       <div class={cn('flex min-w-0 flex-col', Gap[size()])}>

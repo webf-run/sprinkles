@@ -1,14 +1,14 @@
-import ArrowDown from 'lucide-solid/icons/arrow-down';
-import ArrowUp from 'lucide-solid/icons/arrow-up';
-import ChevronsUpDown from 'lucide-solid/icons/chevrons-up-down';
+import ArrowDown from '@lucide/solid/icons/arrow-down';
+import ArrowUp from '@lucide/solid/icons/arrow-up';
+import ChevronsUpDown from '@lucide/solid/icons/chevrons-up-down';
+import type { JSX } from '@solidjs/web';
 import {
-  type JSX,
   Match,
   Show,
   Switch,
   children,
   createContext,
-  splitProps,
+  omit,
   useContext,
 } from 'solid-js';
 
@@ -72,34 +72,35 @@ export interface TableProps {
  * these parts only show their state. Wide tables scroll sideways.
  */
 export function Table(props: TableProps) {
-  const [local, rest] = splitProps(props, [
+  const rest = omit(
+    props,
     'density',
     'striped',
     'stickyHeader',
     'caption',
     'class',
-    'children',
-  ]);
+    'children'
+  );
   // Getters keep the context reactive to prop changes.
   const style: TableStyle = {
     get density() {
-      return local.density ?? 'regular';
+      return props.density ?? 'regular';
     },
     get striped() {
-      return Boolean(local.striped);
+      return Boolean(props.striped);
     },
     get stickyHeader() {
-      return Boolean(local.stickyHeader);
+      return Boolean(props.stickyHeader);
     },
   };
-  const caption = children(() => local.caption);
+  const caption = children(() => props.caption);
 
   return (
-    <TableStyleContext.Provider value={style}>
+    <TableStyleContext value={style}>
       <div
         class={cn(
           'relative box-border w-full min-w-0 overflow-auto',
-          local.class
+          props.class
         )}
       >
         <table
@@ -111,10 +112,10 @@ export function Table(props: TableProps) {
               {caption()}
             </caption>
           </Show>
-          {local.children}
+          {props.children}
         </table>
       </div>
-    </TableStyleContext.Provider>
+    </TableStyleContext>
   );
 }
 
@@ -126,9 +127,9 @@ export interface TableSectionProps {
 /** The header rows. */
 export function THead(props: TableSectionProps) {
   return (
-    <TableHeadContext.Provider value={true}>
+    <TableHeadContext value={true}>
       <thead class={props.class}>{props.children}</thead>
-    </TableHeadContext.Provider>
+    </TableHeadContext>
   );
 }
 
@@ -148,24 +149,24 @@ export interface TRowProps {
 
 /** A row. Body rows highlight on hover; a selected row takes the accent tint. */
 export function TRow(props: TRowProps) {
-  const [local, rest] = splitProps(props, ['selected', 'class', 'children']);
+  const rest = omit(props, 'selected', 'class', 'children');
   const style = useContext(TableStyleContext);
   const inHead = useContext(TableHeadContext);
 
   return (
     <tr
       {...rest}
-      aria-selected={!inHead && local.selected ? 'true' : undefined}
+      aria-selected={!inHead && props.selected ? 'true' : undefined}
       class={cn(
         !inHead && [
           'motion-safe:transition-colors motion-safe:duration-100 motion-safe:ease-standard',
           style.striped && 'even:bg-surface-muted',
           'hover:bg-neutral-subtle selected:bg-accent-subtle selected:hover:bg-accent/12',
         ],
-        local.class
+        props.class
       )}
     >
-      {local.children}
+      {props.children}
     </tr>
   );
 }
@@ -184,8 +185,8 @@ export function TCell(props: TCellProps) {
   const style = useContext(TableStyleContext);
   return (
     <td
-      colSpan={props.colSpan}
-      rowSpan={props.rowSpan}
+      colspan={props.colSpan}
+      rowspan={props.rowSpan}
       class={cn(
         'box-border border-b border-border-muted align-middle',
         CellDensity[style.density],
@@ -232,8 +233,8 @@ export function TH(props: THProps) {
   return (
     <th
       scope={props.scope ?? (inHead ? 'col' : 'row')}
-      colSpan={props.colSpan}
-      rowSpan={props.rowSpan}
+      colspan={props.colSpan}
+      rowspan={props.rowSpan}
       aria-sort={sortable() && sort() !== 'none' ? sort() : undefined}
       class={cn(
         'box-border align-middle font-semibold whitespace-nowrap',

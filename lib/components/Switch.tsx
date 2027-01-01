@@ -1,9 +1,8 @@
-import { Field as ArkField } from '@ark-ui/solid/field';
 import { Switch as ArkSwitch } from '@ark-ui/solid/switch';
-import { Show, children, splitProps } from 'solid-js';
+import { Show, children } from 'solid-js';
 
 import { ControlText, type Size } from '../core/control';
-import { cn } from '../utils';
+import { cn, pick } from '../utils';
 import {
   ToggleCursor,
   ToggleFocusRing,
@@ -13,7 +12,7 @@ import {
   ToggleRow,
   ToggleRowSize,
 } from './Checkbox';
-import { Field, type FieldOptions } from './Field';
+import { Field, type FieldOptions, RequiredMark } from './Field';
 
 /** Track: twice as wide as it is tall; the 2 px border insets the thumb. */
 const TrackSize: Record<Size, string> = {
@@ -120,7 +119,8 @@ export interface SwitchProps extends FieldOptions {
  * "Allow comments". For a choice that is saved with a form, use Checkbox.
  */
 export function Switch(props: SwitchProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'description',
     'errorText',
     'required',
@@ -128,8 +128,8 @@ export function Switch(props: SwitchProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
+    'class'
+  );
   const size = () => props.size ?? 'm';
   // A JSX label is read once: reading it again would create it twice on the server.
   const label = children(() => props.label);
@@ -158,7 +158,7 @@ export function Switch(props: SwitchProps) {
                     on: api().checked,
                     disabled: props.disabled,
                     readOnly: props.readOnly,
-                    invalid: props.invalid,
+                    invalid: api().getRootState().invalid,
                     emphasized: props.emphasized,
                   });
                 return (
@@ -188,12 +188,7 @@ export function Switch(props: SwitchProps) {
           <Show when={label()}>
             <ArkSwitch.Label class={cn(ToggleLabel, ControlText[size()])}>
               {label()}
-              <ArkField.RequiredIndicator
-                class='ml-1 text-negative'
-                aria-hidden='true'
-              >
-                *
-              </ArkField.RequiredIndicator>
+              <RequiredMark />
             </ArkSwitch.Label>
           </Show>
         </span>

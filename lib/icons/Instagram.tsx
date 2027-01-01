@@ -1,4 +1,5 @@
-import { type JSX, splitProps } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { omit } from 'solid-js';
 
 interface InstagramProps extends JSX.SvgSVGAttributes<SVGSVGElement> {
   size?: number | string;
@@ -7,16 +8,16 @@ interface InstagramProps extends JSX.SvgSVGAttributes<SVGSVGElement> {
 }
 
 export function Instagram(props: InstagramProps): JSX.Element {
-  const [local, rest] = splitProps(props, ['size', 'strokeWidth', 'class']);
+  const rest = omit(props, 'size', 'strokeWidth', 'class');
 
   return (
     <svg
-      width={local.size ?? 24}
-      height={local.size ?? 24}
+      width={props.size ?? 24}
+      height={props.size ?? 24}
       viewBox='0 0 18 19'
       fill='none'
       xmlns='http://www.w3.org/2000/svg'
-      class={local.class ?? ''}
+      class={props.class ?? ''}
       {...rest}
     >
       <path

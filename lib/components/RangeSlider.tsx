@@ -1,4 +1,4 @@
-import { splitProps } from 'solid-js';
+import { omit } from 'solid-js';
 
 import { SliderBase, type SliderOptions } from './SliderBase';
 
@@ -38,7 +38,8 @@ export interface RangeSliderProps extends SliderOptions {
  * the numbers must be exact, use two NumberInputs.
  */
 export function RangeSlider(props: RangeSliderProps) {
-  const [local, options] = splitProps(props, [
+  const options = omit(
+    props,
     'value',
     'defaultValue',
     'onValueChange',
@@ -49,10 +50,10 @@ export function RangeSlider(props: RangeSliderProps) {
     'minStepsBetweenThumbs',
     'startName',
     'endName',
-    'thumbLabels',
-  ]);
-  const min = () => local.min ?? 0;
-  const max = () => local.max ?? 100;
+    'thumbLabels'
+  );
+  const min = () => props.min ?? 0;
+  const max = () => props.max ?? 100;
   const toValue = (value: number[]): RangeSliderValue => ({
     start: value[0] ?? min(),
     end: value[1] ?? max(),
@@ -63,18 +64,18 @@ export function RangeSlider(props: RangeSliderProps) {
       {...options}
       min={min()}
       max={max()}
-      step={local.step ?? 1}
-      minStepsBetweenThumbs={local.minStepsBetweenThumbs ?? 0}
-      value={local.value ? [local.value.start, local.value.end] : undefined}
+      step={props.step ?? 1}
+      minStepsBetweenThumbs={props.minStepsBetweenThumbs ?? 0}
+      value={props.value ? [props.value.start, props.value.end] : undefined}
       defaultValue={
-        local.defaultValue
-          ? [local.defaultValue.start, local.defaultValue.end]
+        props.defaultValue
+          ? [props.defaultValue.start, props.defaultValue.end]
           : [min(), max()]
       }
-      onValueChange={(value) => local.onValueChange?.(toValue(value))}
-      onValueChangeEnd={(value) => local.onValueChangeEnd?.(toValue(value))}
-      thumbLabels={local.thumbLabels ?? ['Minimum', 'Maximum']}
-      names={[local.startName, local.endName]}
+      onValueChange={(value) => props.onValueChange?.(toValue(value))}
+      onValueChangeEnd={(value) => props.onValueChangeEnd?.(toValue(value))}
+      thumbLabels={props.thumbLabels ?? ['Minimum', 'Maximum']}
+      names={[props.startName, props.endName]}
     />
   );
 }

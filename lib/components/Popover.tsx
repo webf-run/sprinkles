@@ -1,6 +1,6 @@
 import { Popover as ArkPopover, usePopover } from '@ark-ui/solid/popover';
-import { type JSX, Show } from 'solid-js';
-import { Portal } from 'solid-js/web';
+import { type JSX, Portal } from '@solidjs/web';
+import { Show } from 'solid-js';
 
 import { PopMotion } from '../core/popover';
 import { cn } from '../utils';
@@ -67,11 +67,11 @@ export function Popover(props: PopoverProps) {
       />
 
       <Portal>
-        <ArkPopover.Positioner data-tokens={props.tokens}>
+        <ArkPopover.Positioner data-tokens={props.tokens} class='z-50'>
           <ArkPopover.Content
             aria-label={props['aria-label']}
             class={cn(
-              'relative z-50 box-border flex max-w-sm min-w-48 flex-col gap-2 rounded-lg border border-border-muted bg-surface p-4',
+              'relative box-border flex max-w-sm min-w-48 flex-col gap-2 rounded-lg border border-border-muted bg-surface p-4',
               'text-sm text-foreground shadow-overlay outline-none',
               PopMotion,
               props.class

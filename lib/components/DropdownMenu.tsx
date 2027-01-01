@@ -1,6 +1,6 @@
 import { Menu as ArkMenu } from '@ark-ui/solid/menu';
-import { type Component, For, type JSX, Match, Show, Switch } from 'solid-js';
-import { Dynamic, Portal } from 'solid-js/web';
+import { type JSX, Portal, dynamic } from '@solidjs/web';
+import { type Component, For, Match, Show, Switch } from 'solid-js';
 
 import { Transition } from '../core/control';
 import { PopMotion } from '../core/popover';
@@ -9,7 +9,7 @@ import type { TriggerProps } from './Dialog';
 
 type IconComponent = Component<{
   class?: string;
-  'aria-hidden'?: boolean | 'true';
+  'aria-hidden'?: 'true' | 'false';
 }>;
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
@@ -21,7 +21,7 @@ export interface DropdownMenuItem {
   /** Passed to `onSelect`; unique within the menu. */
   value: string;
   label: JSX.Element;
-  /** A lucide-solid icon before the label. */
+  /** A Lucide icon before the label. */
   icon?: IconComponent;
   /** A keyboard shortcut to show, such as `⌘D`. Display only: bind it yourself. */
   shortcut?: string;
@@ -81,6 +81,8 @@ const ItemTone = {
 };
 
 function MenuItem(props: { item: DropdownMenuItem }) {
+  const Icon = dynamic(() => props.item.icon);
+
   return (
     <ArkMenu.Item
       value={props.item.value}
@@ -95,18 +97,15 @@ function MenuItem(props: { item: DropdownMenuItem }) {
       )}
     >
       <Show when={props.item.icon}>
-        {(icon) => (
-          <Dynamic
-            component={icon()}
-            aria-hidden='true'
-            class={cn(
-              'size-4 shrink-0',
-              !props.item.negative &&
-                !props.item.disabled &&
-                'text-foreground-muted'
-            )}
-          />
-        )}
+        <Icon
+          aria-hidden='true'
+          class={cn(
+            'size-4 shrink-0',
+            !props.item.negative &&
+              !props.item.disabled &&
+              'text-foreground-muted'
+          )}
+        />
       </Show>
       <ArkMenu.ItemText class='min-w-0 flex-1 truncate'>
         {props.item.label}
@@ -143,41 +142,43 @@ export function DropdownMenu(props: DropdownMenuProps) {
       />
 
       <Portal>
-        <ArkMenu.Positioner data-tokens={props.tokens}>
+        <ArkMenu.Positioner data-tokens={props.tokens} class='z-50'>
           <ArkMenu.Content
             class={cn(
-              'z-50 box-border flex max-h-96 min-w-48 flex-col gap-px overflow-y-auto rounded-lg border border-border-muted bg-surface p-1',
+              'box-border flex max-h-96 min-w-48 flex-col rounded-lg border border-border-muted bg-surface',
               'text-foreground-strong shadow-overlay outline-none',
               PopMotion,
               props.class
             )}
             style={{ 'transform-origin': 'var(--transform-origin)' }}
           >
-            <For each={props.items}>
-              {(entry) => (
-                <Switch
-                  fallback={<MenuItem item={entry as DropdownMenuItem} />}
-                >
-                  <Match when={entry.type === 'separator'}>
-                    <ArkMenu.Separator class='mx-0 my-1 h-px shrink-0 border-0 bg-border-muted' />
-                  </Match>
-                  <Match when={entry.type === 'group' && entry}>
-                    {(group) => (
-                      <ArkMenu.ItemGroup class='flex flex-col gap-px'>
-                        <Show when={group().label}>
-                          <ArkMenu.ItemGroupLabel class='px-2 pt-2 pb-1 text-xs font-semibold text-foreground-muted'>
-                            {group().label}
-                          </ArkMenu.ItemGroupLabel>
-                        </Show>
-                        <For each={group().items}>
-                          {(item) => <MenuItem item={item} />}
-                        </For>
-                      </ArkMenu.ItemGroup>
-                    )}
-                  </Match>
-                </Switch>
-              )}
-            </For>
+            <ArkMenu.List class='flex min-h-0 flex-1 flex-col gap-px overflow-y-auto p-1'>
+              <For each={props.items}>
+                {(entry) => (
+                  <Switch
+                    fallback={<MenuItem item={entry as DropdownMenuItem} />}
+                  >
+                    <Match when={entry.type === 'separator'}>
+                      <ArkMenu.Separator class='mx-0 my-1 h-px shrink-0 border-0 bg-border-muted' />
+                    </Match>
+                    <Match when={entry.type === 'group' && entry}>
+                      {(group) => (
+                        <ArkMenu.ItemGroup class='flex flex-col gap-px'>
+                          <Show when={group().label}>
+                            <ArkMenu.ItemGroupLabel class='px-2 pt-2 pb-1 text-xs font-semibold text-foreground-muted'>
+                              {group().label}
+                            </ArkMenu.ItemGroupLabel>
+                          </Show>
+                          <For each={group().items}>
+                            {(item) => <MenuItem item={item} />}
+                          </For>
+                        </ArkMenu.ItemGroup>
+                      )}
+                    </Match>
+                  </Switch>
+                )}
+              </For>
+            </ArkMenu.List>
           </ArkMenu.Content>
         </ArkMenu.Positioner>
       </Portal>

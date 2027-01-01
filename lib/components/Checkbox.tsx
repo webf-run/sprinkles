@@ -1,12 +1,11 @@
 import { Checkbox as ArkCheckbox } from '@ark-ui/solid/checkbox';
-import { Field as ArkField } from '@ark-ui/solid/field';
-import Check from 'lucide-solid/icons/check';
-import Minus from 'lucide-solid/icons/minus';
-import { Show, children, splitProps } from 'solid-js';
+import Check from '@lucide/solid/icons/check';
+import Minus from '@lucide/solid/icons/minus';
+import { Show, children } from 'solid-js';
 
 import { ControlText, type Size } from '../core/control';
-import { cn } from '../utils';
-import { Field, type FieldOptions } from './Field';
+import { cn, pick } from '../utils';
+import { Field, type FieldOptions, RequiredMark } from './Field';
 
 /*
  * Checkbox and Switch share one row: the control, then its label. The row is
@@ -133,7 +132,8 @@ export interface CheckboxProps extends FieldOptions {
  * set. For a setting that takes effect immediately, use Switch.
  */
 export function Checkbox(props: CheckboxProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'description',
     'errorText',
     'required',
@@ -141,8 +141,8 @@ export function Checkbox(props: CheckboxProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
+    'class'
+  );
   const size = () => props.size ?? 'm';
   // A JSX label is read once: reading it again would create it twice on the server.
   const label = children(() => props.label);
@@ -180,7 +180,7 @@ export function Checkbox(props: CheckboxProps) {
                       selected: checkbox().checked || checkbox().indeterminate,
                       disabled: props.disabled,
                       readOnly: props.readOnly,
-                      invalid: props.invalid,
+                      invalid: checkbox().getRootState().invalid,
                       emphasized: props.emphasized,
                     })
                   )}
@@ -206,12 +206,7 @@ export function Checkbox(props: CheckboxProps) {
           <Show when={label()}>
             <ArkCheckbox.Label class={cn(ToggleLabel, ControlText[size()])}>
               {label()}
-              <ArkField.RequiredIndicator
-                class='ml-1 text-negative'
-                aria-hidden='true'
-              >
-                *
-              </ArkField.RequiredIndicator>
+              <RequiredMark />
             </ArkCheckbox.Label>
           </Show>
         </span>

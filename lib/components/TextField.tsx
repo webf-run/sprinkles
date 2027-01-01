@@ -1,6 +1,6 @@
 import { Field as ArkField } from '@ark-ui/solid/field';
-import { type Component, Show, splitProps } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import { dynamic } from '@solidjs/web';
+import { type Component, Show } from 'solid-js';
 
 import type { Size } from '../core/control';
 import {
@@ -9,7 +9,7 @@ import {
   InputIconPosition,
   InputSize,
 } from '../core/field';
-import { cn } from '../utils';
+import { cn, pick, textValue } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 export interface TextFieldProps extends FieldOptions {
@@ -22,15 +22,16 @@ export interface TextFieldProps extends FieldOptions {
   placeholder?: string;
   autocomplete?: string;
   maxLength?: number;
-  /** A leading icon (a lucide-solid icon), e.g. a search glass. */
-  icon?: Component<{ class?: string; 'aria-hidden'?: boolean | 'true' }>;
+  /** A leading icon (a Lucide icon), e.g. a search glass. */
+  icon?: Component<{ class?: string; 'aria-hidden'?: 'true' | 'false' }>;
   'aria-label'?: string;
   class?: string;
 }
 
 /** A single-line text input with its label, help and error text. */
 export function TextField(props: TextFieldProps) {
-  const [field, input] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -39,38 +40,36 @@ export function TextField(props: TextFieldProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
-  const size = () => input.size ?? 'm';
+    'class'
+  );
+  const size = () => props.size ?? 'm';
+  const Icon = dynamic(() => props.icon);
 
   return (
     <Field {...field}>
       <div class='relative flex items-center'>
-        <Show when={input.icon}>
-          {(icon) => (
-            <Dynamic
-              component={icon()}
-              aria-hidden='true'
-              class={cn(
-                'pointer-events-none absolute text-foreground-muted',
-                InputIconPosition[size()]
-              )}
-            />
-          )}
+        <Show when={props.icon}>
+          <Icon
+            aria-hidden='true'
+            class={cn(
+              'pointer-events-none absolute text-foreground-muted',
+              InputIconPosition[size()]
+            )}
+          />
         </Show>
         <ArkField.Input
-          name={input.name}
-          type={input.type ?? 'text'}
-          value={input.value ?? input.defaultValue ?? ''}
-          placeholder={input.placeholder}
-          autocomplete={input.autocomplete}
-          maxLength={input.maxLength}
-          aria-label={input['aria-label']}
-          onInput={(event) => input.onValueChange?.(event.currentTarget.value)}
+          name={props.name}
+          type={props.type ?? 'text'}
+          {...textValue(props)}
+          placeholder={props.placeholder}
+          autocomplete={props.autocomplete}
+          maxlength={props.maxLength}
+          aria-label={props['aria-label']}
+          onInput={(event) => props.onValueChange?.(event.currentTarget.value)}
           class={cn(
             InputBase,
             InputSize[size()],
-            input.icon && InputIconPadding[size()]
+            props.icon && InputIconPadding[size()]
           )}
         />
       </div>

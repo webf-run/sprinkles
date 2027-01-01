@@ -1,14 +1,7 @@
-import Menu from 'lucide-solid/icons/menu';
-import X from 'lucide-solid/icons/x';
-import {
-  For,
-  type JSX,
-  Show,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-  onMount,
-} from 'solid-js';
+import Menu from '@lucide/solid/icons/menu';
+import X from '@lucide/solid/icons/x';
+import type { JSX } from '@solidjs/web';
+import { For, Show, createSignal, createUniqueId, onSettled } from 'solid-js';
 
 import {
   ControlHeight,
@@ -18,7 +11,7 @@ import {
   IconSize,
   Transition,
 } from '../core/control';
-import { cn } from '../utils';
+import { ariaValue, cn } from '../utils';
 
 export interface NavItem {
   label: string;
@@ -96,7 +89,7 @@ export function Navbar(props: NavbarProps) {
   // Browser-only listeners: close on Escape, on a press outside, and when
   // the bar grows wide enough to show its links inline (the menu button is
   // hidden then).
-  onMount(() => {
+  onSettled(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !open()) return;
       close();
@@ -118,11 +111,11 @@ export function Navbar(props: NavbarProps) {
     document.addEventListener('pointerdown', onPointerDown);
     if (rootRef) resizeObserver.observe(rootRef);
 
-    onCleanup(() => {
+    return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('pointerdown', onPointerDown);
       resizeObserver.disconnect();
-    });
+    };
   });
 
   const brand = () =>
@@ -189,7 +182,7 @@ export function Navbar(props: NavbarProps) {
               type='button'
               class={MenuButton}
               aria-label={props.menuLabel ?? 'Menu'}
-              aria-expanded={open()}
+              aria-expanded={ariaValue(open())}
               aria-controls={panelId}
               onClick={() => setOpen(!open())}
             >

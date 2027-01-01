@@ -1,5 +1,6 @@
+import type { JSX } from '@solidjs/web';
 import { cva } from 'class-variance-authority';
-import { type JSX, splitProps } from 'solid-js';
+import { omit } from 'solid-js';
 
 import { FocusRing, type StaticColor, Transition } from '../core/control';
 import { cn } from '../utils';
@@ -49,27 +50,28 @@ export interface LinkProps extends Omit<
  * `<Button href>` instead.
  */
 export function Link(props: LinkProps) {
-  const [local, rest] = splitProps(props, [
+  const rest = omit(
+    props,
     'variant',
     'staticColor',
     'quiet',
     'class',
-    'children',
-  ]);
+    'children'
+  );
 
   return (
     <a
       {...rest}
       class={cn(
         link({
-          variant: local.variant,
-          staticColor: local.staticColor ?? 'none',
-          quiet: Boolean(local.quiet),
+          variant: props.variant,
+          staticColor: props.staticColor ?? 'none',
+          quiet: Boolean(props.quiet),
         }),
-        local.class
+        props.class
       )}
     >
-      {local.children}
+      {props.children}
     </a>
   );
 }

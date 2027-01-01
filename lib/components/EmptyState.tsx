@@ -1,16 +1,16 @@
-import { type Component, type JSX, Show } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import { type JSX, dynamic } from '@solidjs/web';
+import { type Component, Show } from 'solid-js';
 
 import { ToneIcon } from '../core/tone';
 import { cn } from '../utils';
 
 type IconComponent = Component<{
   class?: string;
-  'aria-hidden'?: boolean | 'true';
+  'aria-hidden'?: 'true' | 'false';
 }>;
 
 export interface EmptyStateProps {
-  /** A lucide-solid icon, shown in a round chip. */
+  /** A Lucide icon, shown in a round chip. */
   icon?: IconComponent;
   /** A custom illustration instead of the icon. */
   illustration?: JSX.Element;
@@ -33,6 +33,8 @@ export interface EmptyStateProps {
  */
 export function EmptyState(props: EmptyStateProps) {
   const small = () => props.size === 's';
+  const Icon = dynamic(() => props.icon);
+  const Heading = dynamic(() => `h${props.headingLevel ?? 3}` as const);
 
   return (
     <div
@@ -46,21 +48,15 @@ export function EmptyState(props: EmptyStateProps) {
         when={props.illustration}
         fallback={
           <Show when={props.icon}>
-            {(icon) => (
-              <span
-                class={cn(
-                  'mb-1 flex shrink-0 items-center justify-center rounded-full',
-                  small() ? 'size-10' : 'size-12',
-                  ToneIcon.neutral
-                )}
-              >
-                <Dynamic
-                  component={icon()}
-                  class={small() ? 'size-5' : 'size-6'}
-                  aria-hidden='true'
-                />
-              </span>
-            )}
+            <span
+              class={cn(
+                'mb-1 flex shrink-0 items-center justify-center rounded-full',
+                small() ? 'size-10' : 'size-12',
+                ToneIcon.neutral
+              )}
+            >
+              <Icon class={small() ? 'size-5' : 'size-6'} aria-hidden='true' />
+            </span>
           </Show>
         }
       >
@@ -69,15 +65,14 @@ export function EmptyState(props: EmptyStateProps) {
         </div>
       </Show>
 
-      <Dynamic
-        component={`h${props.headingLevel ?? 3}`}
+      <Heading
         class={cn(
           'm-0 font-semibold text-foreground-strong',
           small() ? 'text-base' : 'text-lg'
         )}
       >
         {props.heading}
-      </Dynamic>
+      </Heading>
 
       <Show when={props.description}>
         <p class='m-0 max-w-sm text-sm text-foreground-muted'>

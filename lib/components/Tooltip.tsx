@@ -1,6 +1,5 @@
 import { Tooltip as ArkTooltip } from '@ark-ui/solid/tooltip';
-import type { JSX } from 'solid-js';
-import { Portal } from 'solid-js/web';
+import { type JSX, Portal } from '@solidjs/web';
 
 import { cn } from '../utils';
 import type { TriggerProps } from './Dialog';
@@ -48,6 +47,7 @@ export function Tooltip(props: TooltipProps) {
       openDelay={props.openDelay ?? 500}
       closeDelay={props.closeDelay ?? 100}
       disabled={props.disabled}
+      interactive={false}
       positioning={{ placement: props.placement ?? 'top', gutter: 8 }}
       lazyMount
       unmountOnExit
@@ -59,10 +59,10 @@ export function Tooltip(props: TooltipProps) {
       />
 
       <Portal>
-        <ArkTooltip.Positioner data-tokens={props.tokens}>
+        <ArkTooltip.Positioner data-tokens={props.tokens} class='z-50'>
           <ArkTooltip.Content
             class={cn(
-              'relative z-50 box-border max-w-xs rounded-md bg-neutral px-2 py-1 text-xs leading-4 font-medium text-neutral-foreground',
+              'relative box-border max-w-xs rounded-md bg-neutral px-2 py-1 text-xs leading-4 font-medium text-neutral-foreground',
               Fade,
               props.class
             )}

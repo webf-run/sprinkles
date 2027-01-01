@@ -2,10 +2,10 @@ import {
   Combobox as ArkCombobox,
   createListCollection,
 } from '@ark-ui/solid/combobox';
-import Check from 'lucide-solid/icons/check';
-import ChevronDown from 'lucide-solid/icons/chevron-down';
-import { For, type JSX, createMemo, createSignal, splitProps } from 'solid-js';
-import { Portal } from 'solid-js/web';
+import Check from '@lucide/solid/icons/check';
+import ChevronDown from '@lucide/solid/icons/chevron-down';
+import { type JSX, Portal } from '@solidjs/web';
+import { For, createMemo, createSignal } from 'solid-js';
 
 import { IconSize, type Size } from '../core/control';
 import {
@@ -22,7 +22,7 @@ import {
   ListItemSize,
   PopoverSurface,
 } from '../core/popover';
-import { cn } from '../utils';
+import { cn, pick } from '../utils';
 import { Field, type FieldOptions } from './Field';
 import type { SelectItem } from './Select';
 
@@ -63,7 +63,8 @@ function normalise(text: string): string {
  * tags, categories. For a short list, use Select.
  */
 export function Combobox(props: ComboboxProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -72,15 +73,12 @@ export function Combobox(props: ComboboxProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
+    'class'
+  );
   const size = () => props.size ?? 'm';
 
   // What people have typed; cleared when the input shows a selection instead.
   const [query, setQuery] = createSignal('');
-  // The selection, kept for the hidden form input when uncontrolled.
-  const [selected, setSelected] = createSignal(props.defaultValue ?? null);
-  const current = () => (props.value !== undefined ? props.value : selected());
 
   const matches = createMemo(() => {
     const text = normalise(query().trim());
@@ -100,11 +98,9 @@ export function Combobox(props: ComboboxProps) {
         collection={collection()}
         value={toList(props.value)}
         defaultValue={toList(props.defaultValue)}
-        onValueChange={(details) => {
-          const value = details.value[0] ?? null;
-          setSelected(value);
-          props.onValueChange?.(value);
-        }}
+        onValueChange={(details) =>
+          props.onValueChange?.(details.value[0] ?? null)
+        }
         onInputValueChange={(details) => {
           setQuery(details.reason === 'input-change' ? details.inputValue : '');
           props.onInputValueChange?.(details.inputValue);
@@ -113,6 +109,7 @@ export function Combobox(props: ComboboxProps) {
           // Reopening shows every option again, not just the last search.
           if (details.open && details.reason !== 'input-change') setQuery('');
         }}
+        name={props.name}
         placeholder={props.placeholder}
         openOnClick
         positioning={{ placement: 'bottom-start', sameWidth: true, gutter: 4 }}
@@ -136,10 +133,11 @@ export function Combobox(props: ComboboxProps) {
           >
             <ChevronDown class={IconSize[size()]} aria-hidden='true' />
           </ArkCombobox.Trigger>
+          <ArkCombobox.HiddenInput />
         </ArkCombobox.Control>
 
         <Portal>
-          <ArkCombobox.Positioner data-tokens={props.tokens}>
+          <ArkCombobox.Positioner data-tokens={props.tokens} class='z-50'>
             <ArkCombobox.Content class={PopoverSurface}>
               <ArkCombobox.List class={ListBox}>
                 <For
@@ -172,12 +170,6 @@ export function Combobox(props: ComboboxProps) {
           </ArkCombobox.Positioner>
         </Portal>
       </ArkCombobox.Root>
-      <input
-        type='hidden'
-        name={props.name}
-        value={current() ?? ''}
-        disabled={props.disabled}
-      />
     </Field>
   );
 }

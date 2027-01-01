@@ -1,4 +1,4 @@
-import ArrowRight from 'lucide-solid/icons/arrow-right';
+import ArrowRight from '@lucide/solid/icons/arrow-right';
 import { Show } from 'solid-js';
 
 import { Badge, type BadgeVariant } from '../components/Badge';

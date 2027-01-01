@@ -6,13 +6,13 @@ import {
   type ToastOptions,
   createToaster as createArkToaster,
 } from '@ark-ui/solid/toast';
-import CircleCheck from 'lucide-solid/icons/circle-check';
-import CircleExclamationPoint from 'lucide-solid/icons/circle-exclamation-point';
-import Info from 'lucide-solid/icons/info';
-import TriangleExclamationPoint from 'lucide-solid/icons/triangle-exclamation-point';
-import X from 'lucide-solid/icons/x';
+import CircleCheck from '@lucide/solid/icons/circle-check';
+import CircleExclamationPoint from '@lucide/solid/icons/circle-exclamation-point';
+import Info from '@lucide/solid/icons/info';
+import TriangleExclamationPoint from '@lucide/solid/icons/triangle-exclamation-point';
+import X from '@lucide/solid/icons/x';
+import { Portal, dynamic } from '@solidjs/web';
 import { type Accessor, type Component, Match, Show, Switch } from 'solid-js';
-import { Dynamic, Portal } from 'solid-js/web';
 
 import { ControlReset, FocusRing, Transition } from '../core/control';
 import { ToneFill } from '../core/tone';
@@ -78,6 +78,7 @@ const Motion =
 function ToastItem(props: { toast: Accessor<ToastOptions> }) {
   const type = () => props.toast().type ?? '';
   const tone = () => ToneByType[type()] ?? 'neutral';
+  const Icon = dynamic(() => IconByType[type()]);
 
   return (
     <ArkToast.Root
@@ -103,11 +104,9 @@ function ToastItem(props: { toast: Accessor<ToastOptions> }) {
           </span>
         </Match>
         <Match when={IconByType[type()]}>
-          {(icon) => (
-            <span class='flex h-6 shrink-0 items-center'>
-              <Dynamic component={icon()} class='size-5' aria-hidden='true' />
-            </span>
-          )}
+          <span class='flex h-6 shrink-0 items-center'>
+            <Icon class='size-5' aria-hidden='true' />
+          </span>
         </Match>
       </Switch>
 
@@ -166,7 +165,7 @@ export function Toaster(props: ToasterProps) {
       <ArkToaster
         toaster={props.toaster}
         label={props.label}
-        class={props.class}
+        class={cn('z-60', props.class)}
       >
         {(toast) => <ToastItem toast={toast} />}
       </ArkToaster>

@@ -10,8 +10,8 @@ Solid.js component library styled with Tailwind CSS v4, plus an Astro Starlight 
     marketing cards' look (`card.ts`), popovers and lists (`popover.ts`).
   - `components/`: app controls; interactive ones are built on Ark UI.
   - `blocks/`: marketing sections and cards for websites.
-  - `icons/`: brand marks only. Every other icon comes from `lucide-solid`,
-    imported one by one (`lucide-solid/icons/arrow-right`).
+  - `icons/`: brand marks only. Every other icon comes from `@lucide/solid`,
+    imported one by one (`@lucide/solid/icons/arrow-right`).
 - `eslint/`: the `design-scale` lint rule, shipped as
   `@webf/sprinkles/eslint` so sites stay on the scale too. It lives outside
   `lib/` because Tailwind scans `lib/`, and the rule's example class names
@@ -159,12 +159,21 @@ what it uses instead of relying on Preflight:
 
 ## Component rules
 
-- Solid 1.9 and Ark UI v5. SSR-safe: no `window`, `document` or
+- Solid 2 and Ark UI v6. SSR-safe: no `window`, `document` or
   `localStorage` during render or at module top level; no module-level state.
-- **Read JSX props once.** Solid's server `Show` reads `when` again, so a
-  prop holding JSX that is read in `when` and in the body is created twice
-  and breaks hydration. Resolve it first: `const label = children(() =>
+- **Read JSX props once.** Every read of a prop holding JSX creates it again,
+  so reading it in `Show`'s `when` and in its body creates it twice and breaks
+  hydration. Resolve it first: `const label = children(() =>
 props.label)`.
+- **ARIA values are words.** Solid removes an attribute that is `false` and
+  leaves one that is `true` empty: write `aria-expanded={ariaValue(open())}`.
+- **Text inputs take `textValue(props)`**, never a `value` the app didn't
+  give: Solid writes `value` again whenever the input updates, over what
+  people typed.
+- **A set signal still reads as its old value** until Solid applies the
+  change. Code that needs the new value at once keeps it in a variable
+  (`TimeField`).
+- Ark sets no `z-index`: every positioner is `z-50`, and the toaster `z-60`.
 - **Light and dark:** color tokens are `light-dark(<light>, <dark>)` and
   follow `color-scheme` (light unless the app opts in). Components never use
   `dark:` variants; a new color token needs both values, and

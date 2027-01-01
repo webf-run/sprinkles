@@ -1,8 +1,8 @@
-import Mail from 'lucide-solid/icons/mail';
-import MapPin from 'lucide-solid/icons/map-pin';
-import Phone from 'lucide-solid/icons/phone';
-import { For, type JSX, Show } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import Mail from '@lucide/solid/icons/mail';
+import MapPin from '@lucide/solid/icons/map-pin';
+import Phone from '@lucide/solid/icons/phone';
+import { type JSX, dynamic } from '@solidjs/web';
+import { For, Show } from 'solid-js';
 
 import { Button } from '../components/Button';
 import { Link } from '../components/Link';
@@ -18,7 +18,7 @@ export interface FooterSocial {
   /** Names the link for screen readers, e.g. "Instagram". */
   label: string;
   href: string;
-  /** A brand mark (`Instagram`, `Facebook`, `Linkedin`) or a lucide-solid icon. */
+  /** A brand mark (`Instagram`, `Facebook`, `Linkedin`) or a Lucide icon. */
   icon: IconComponent;
 }
 
@@ -198,10 +198,12 @@ function ContactItem(props: {
   iconClass: string;
   children: JSX.Element;
 }) {
+  const Icon = dynamic(() => props.icon);
+
   return (
     <li class='flex items-start gap-3'>
       <span aria-hidden='true' class='flex h-lh shrink-0 items-center'>
-        <Dynamic component={props.icon} class={cn('size-5', props.iconClass)} />
+        <Icon class={cn('size-5', props.iconClass)} />
       </span>
       <span class='min-w-0'>{props.children}</span>
     </li>

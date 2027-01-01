@@ -1,9 +1,9 @@
-import CircleCheck from 'lucide-solid/icons/circle-check';
-import CircleExclamationPoint from 'lucide-solid/icons/circle-exclamation-point';
-import Info from 'lucide-solid/icons/info';
-import TriangleExclamationPoint from 'lucide-solid/icons/triangle-exclamation-point';
-import { type Component, type JSX, Show } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
+import CircleCheck from '@lucide/solid/icons/circle-check';
+import CircleExclamationPoint from '@lucide/solid/icons/circle-exclamation-point';
+import Info from '@lucide/solid/icons/info';
+import TriangleExclamationPoint from '@lucide/solid/icons/triangle-exclamation-point';
+import { type JSX, dynamic } from '@solidjs/web';
+import { type Component, Show } from 'solid-js';
 
 import { ToneSubtleSurface } from '../core/tone';
 import { cn } from '../utils';
@@ -82,6 +82,7 @@ const Icons: Record<
 export function InlineAlert(props: InlineAlertProps) {
   const variant = () => props.variant ?? 'neutral';
   const fill = () => props.fillStyle ?? 'border';
+  const Icon = dynamic(() => Icons[variant()]);
 
   return (
     <div
@@ -95,15 +96,12 @@ export function InlineAlert(props: InlineAlertProps) {
       )}
     >
       <Show when={Icons[variant()]}>
-        {(icon) => (
-          <span class='flex h-5 shrink-0 items-center'>
-            <Dynamic
-              component={icon()}
-              class={cn('size-5', IconColor[fill()][variant()])}
-              aria-hidden='true'
-            />
-          </span>
-        )}
+        <span class='flex h-5 shrink-0 items-center'>
+          <Icon
+            class={cn('size-5', IconColor[fill()][variant()])}
+            aria-hidden='true'
+          />
+        </span>
       </Show>
 
       <div class='flex min-w-0 flex-1 flex-col gap-1'>

@@ -1,6 +1,6 @@
-import ArrowRight from 'lucide-solid/icons/arrow-right';
+import ArrowRight from '@lucide/solid/icons/arrow-right';
+import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
 
 import { CardLift, cardIcon, cardSurface } from '../core/card';
 import { type FillStyle, FocusWithinRing } from '../core/control';
@@ -29,6 +29,7 @@ export interface QuickLinkCardProps {
 export function QuickLinkCard(props: QuickLinkCardProps) {
   const tone = () => toTone(props.variant, 'accent');
   const fill = () => props.fillStyle ?? 'outline';
+  const Icon = dynamic(() => props.icon);
 
   return (
     <article
@@ -51,7 +52,7 @@ export function QuickLinkCard(props: QuickLinkCardProps) {
           )}
         >
           <Show when={props.icon} fallback={props.step}>
-            {(icon) => <Dynamic component={icon()} class='size-6' />}
+            <Icon class='size-6' />
           </Show>
         </span>
       </Show>

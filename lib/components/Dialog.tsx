@@ -1,24 +1,35 @@
 import { Dialog as ArkDialog, useDialog } from '@ark-ui/solid/dialog';
-import X from 'lucide-solid/icons/x';
-import { type JSX, Show } from 'solid-js';
-import { Portal } from 'solid-js/web';
+import X from '@lucide/solid/icons/x';
+import { type JSX, Portal } from '@solidjs/web';
+import { Show } from 'solid-js';
 
-import { cn } from '../utils';
+import { type AriaBoolean, cn } from '../utils';
 import { IconButton } from './IconButton';
 
 export type DialogSize = 's' | 'm' | 'l';
 
 /**
  * Props Ark puts on a trigger (id, ARIA state, event handlers): spread them
- * on a Button or IconButton. Ark sets `aria-expanded` and `aria-haspopup` as
- * booleans and role names, so they're typed the way Button takes them.
+ * on a Button or IconButton, whose types they follow.
  */
 export type TriggerProps = Omit<
   JSX.HTMLAttributes<HTMLElement>,
-  'aria-expanded' | 'aria-haspopup' | 'ref'
+  | 'aria-controls'
+  | 'aria-describedby'
+  | 'aria-expanded'
+  | 'aria-haspopup'
+  | 'aria-label'
+  | 'class'
+  | 'id'
+  | 'ref'
 > & {
-  'aria-expanded'?: boolean;
-  'aria-haspopup'?: boolean | 'menu' | 'dialog' | 'listbox';
+  'aria-controls'?: string;
+  'aria-describedby'?: string;
+  'aria-expanded'?: AriaBoolean;
+  'aria-haspopup'?: AriaBoolean | 'menu' | 'dialog' | 'listbox';
+  'aria-label'?: string;
+  class?: string;
+  id?: string;
 };
 
 export interface DialogProps {
@@ -77,8 +88,19 @@ export function Dialog(props: DialogProps) {
     defaultOpen: props.defaultOpen,
     onOpenChange: (details) => props.onOpenChange?.(details.open),
     role: props.role,
-    closeOnEscape: props.closeOnEscape,
-    closeOnInteractOutside: props.closeOnInteractOutside,
+    dismissable: ({ reason }) => {
+      switch (reason) {
+        // `close-watcher` is Android's Back.
+        case 'escape-key':
+        case 'close-watcher':
+          return props.closeOnEscape ?? true;
+        case 'interact-outside':
+        case 'focus-outside':
+          return props.closeOnInteractOutside ?? true;
+        default:
+          return true;
+      }
+    },
   }));
 
   const close = () => api().setOpen(false);
@@ -92,11 +114,11 @@ export function Dialog(props: DialogProps) {
   return (
     <ArkDialog.RootProvider value={api} lazyMount unmountOnExit>
       <Show when={props.trigger}>
-        {(render) => (
-          <ArkDialog.Trigger
-            asChild={(triggerProps) => render()(triggerProps() as TriggerProps)}
-          />
-        )}
+        <ArkDialog.Trigger
+          asChild={(triggerProps) =>
+            props.trigger?.(triggerProps() as TriggerProps)
+          }
+        />
       </Show>
 
       <Portal>

@@ -1,4 +1,4 @@
-import ChevronDown from 'lucide-solid/icons/chevron-down';
+import ChevronDown from '@lucide/solid/icons/chevron-down';
 import { For, createUniqueId } from 'solid-js';
 
 import { FocusRing, Transition } from '../core/control';

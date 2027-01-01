@@ -4,11 +4,11 @@ import {
   parseDate,
 } from '@ark-ui/solid/date-picker';
 import { useFieldContext } from '@ark-ui/solid/field';
-import CalendarIcon from 'lucide-solid/icons/calendar';
-import ChevronLeft from 'lucide-solid/icons/chevron-left';
-import ChevronRight from 'lucide-solid/icons/chevron-right';
-import { Index, createMemo, createSignal, splitProps } from 'solid-js';
-import { Portal } from 'solid-js/web';
+import CalendarIcon from '@lucide/solid/icons/calendar';
+import ChevronLeft from '@lucide/solid/icons/chevron-left';
+import ChevronRight from '@lucide/solid/icons/chevron-right';
+import { Portal } from '@solidjs/web';
+import { For, createMemo, createSignal, untrack } from 'solid-js';
 
 import {
   ControlReset,
@@ -26,7 +26,7 @@ import {
   TrailingButtonSize,
 } from '../core/field';
 import { PopoverSurface } from '../core/popover';
-import { cn } from '../utils';
+import { cn, pick } from '../utils';
 import { Field, type FieldOptions } from './Field';
 
 /** Previous and next month (or year, or decade). */
@@ -116,7 +116,8 @@ function toDates(iso: string | null | undefined): DateValue[] | undefined {
  * Values go in and out as ISO text (`YYYY-MM-DD`), the way the CMS stores them.
  */
 export function DatePicker(props: DatePickerProps) {
-  const [field] = splitProps(props, [
+  const field = pick(
+    props,
     'label',
     'description',
     'errorText',
@@ -125,8 +126,8 @@ export function DatePicker(props: DatePickerProps) {
     'disabled',
     'readOnly',
     'id',
-    'class',
-  ]);
+    'class'
+  );
 
   return (
     <Field {...field}>
@@ -141,9 +142,14 @@ function DatePickerControl(props: DatePickerProps) {
   const size = () => props.size ?? 'm';
 
   // The ISO value, kept for the hidden form input when uncontrolled.
-  const [picked, setPicked] = createSignal(props.defaultValue ?? null);
+  const [picked, setPicked] = createSignal(
+    untrack(() => props.defaultValue ?? null)
+  );
   const current = () => (props.value !== undefined ? props.value : picked());
   const value = createMemo(() => toDates(props.value));
+  // The text in the box. Ark keeps only the date, and Solid writes `value`
+  // again whenever the input updates, over what people are typing.
+  const [typed, setTyped] = createSignal<string>();
 
   return (
     <>
@@ -173,16 +179,21 @@ function DatePickerControl(props: DatePickerProps) {
         class='w-full'
       >
         <ArkDatePicker.Control class='group/control relative flex items-center'>
-          <ArkDatePicker.Input
-            aria-label={props['aria-label']}
-            aria-describedby={fieldContext?.().ariaDescribedby}
-            class={cn(
-              InputBase,
-              InputSize[size()],
-              InputTrailingPadding[size()],
-              'group-hover/control:border-foreground-muted'
+          <ArkDatePicker.Context>
+            {(api) => (
+              <ArkDatePicker.Input
+                value={typed() ?? api().valueAsString[0] ?? ''}
+                onInput={(event) => setTyped(event.currentTarget.value)}
+                aria-label={props['aria-label']}
+                class={cn(
+                  InputBase,
+                  InputSize[size()],
+                  InputTrailingPadding[size()],
+                  'group-hover/control:border-foreground-muted'
+                )}
+              />
             )}
-          />
+          </ArkDatePicker.Context>
           <ArkDatePicker.Trigger
             disabled={props.disabled || props.readOnly}
             class={cn(
@@ -197,7 +208,7 @@ function DatePickerControl(props: DatePickerProps) {
         </ArkDatePicker.Control>
 
         <Portal>
-          <ArkDatePicker.Positioner data-tokens={props.tokens}>
+          <ArkDatePicker.Positioner data-tokens={props.tokens} class='z-50'>
             <ArkDatePicker.Content class={cn(PopoverSurface, 'w-72 p-3')}>
               <ArkDatePicker.View view='day'>
                 <ArkDatePicker.Context>
@@ -207,7 +218,7 @@ function DatePickerControl(props: DatePickerProps) {
                       <ArkDatePicker.Table class={Table}>
                         <ArkDatePicker.TableHead>
                           <ArkDatePicker.TableRow>
-                            <Index each={api().weekDays}>
+                            <For keyed={false} each={api().weekDays}>
                               {(weekDay) => (
                                 <ArkDatePicker.TableHeader
                                   abbr={weekDay().long}
@@ -216,14 +227,14 @@ function DatePickerControl(props: DatePickerProps) {
                                   {weekDay().narrow}
                                 </ArkDatePicker.TableHeader>
                               )}
-                            </Index>
+                            </For>
                           </ArkDatePicker.TableRow>
                         </ArkDatePicker.TableHead>
                         <ArkDatePicker.TableBody>
-                          <Index each={api().weeks}>
+                          <For keyed={false} each={api().weeks}>
                             {(week) => (
                               <ArkDatePicker.TableRow>
-                                <Index each={week()}>
+                                <For keyed={false} each={week()}>
                                   {(day) => (
                                     <ArkDatePicker.TableCell
                                       value={day()}
@@ -236,10 +247,10 @@ function DatePickerControl(props: DatePickerProps) {
                                       </ArkDatePicker.TableCellTrigger>
                                     </ArkDatePicker.TableCell>
                                   )}
-                                </Index>
+                                </For>
                               </ArkDatePicker.TableRow>
                             )}
-                          </Index>
+                          </For>
                         </ArkDatePicker.TableBody>
                       </ArkDatePicker.Table>
                     </>
@@ -254,7 +265,8 @@ function DatePickerControl(props: DatePickerProps) {
                       <ViewHeader />
                       <ArkDatePicker.Table columns={4} class={Table}>
                         <ArkDatePicker.TableBody>
-                          <Index
+                          <For
+                            keyed={false}
                             each={api().getMonthsGrid({
                               columns: 4,
                               format: 'short',
@@ -262,7 +274,7 @@ function DatePickerControl(props: DatePickerProps) {
                           >
                             {(months) => (
                               <ArkDatePicker.TableRow>
-                                <Index each={months()}>
+                                <For keyed={false} each={months()}>
                                   {(month) => (
                                     <ArkDatePicker.TableCell
                                       value={month().value}
@@ -275,10 +287,10 @@ function DatePickerControl(props: DatePickerProps) {
                                       </ArkDatePicker.TableCellTrigger>
                                     </ArkDatePicker.TableCell>
                                   )}
-                                </Index>
+                                </For>
                               </ArkDatePicker.TableRow>
                             )}
-                          </Index>
+                          </For>
                         </ArkDatePicker.TableBody>
                       </ArkDatePicker.Table>
                     </>
@@ -293,10 +305,13 @@ function DatePickerControl(props: DatePickerProps) {
                       <ViewHeader />
                       <ArkDatePicker.Table columns={4} class={Table}>
                         <ArkDatePicker.TableBody>
-                          <Index each={api().getYearsGrid({ columns: 4 })}>
+                          <For
+                            keyed={false}
+                            each={api().getYearsGrid({ columns: 4 })}
+                          >
                             {(years) => (
                               <ArkDatePicker.TableRow>
-                                <Index each={years()}>
+                                <For keyed={false} each={years()}>
                                   {(year) => (
                                     <ArkDatePicker.TableCell
                                       value={year().value}
@@ -309,10 +324,10 @@ function DatePickerControl(props: DatePickerProps) {
                                       </ArkDatePicker.TableCellTrigger>
                                     </ArkDatePicker.TableCell>
                                   )}
-                                </Index>
+                                </For>
                               </ArkDatePicker.TableRow>
                             )}
-                          </Index>
+                          </For>
                         </ArkDatePicker.TableBody>
                       </ArkDatePicker.Table>
                     </>

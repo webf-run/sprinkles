@@ -1,4 +1,4 @@
-import ArrowRight from 'lucide-solid/icons/arrow-right';
+import ArrowRight from '@lucide/solid/icons/arrow-right';
 
 import { Button } from '../components/Button';
 import { cn } from '../utils';

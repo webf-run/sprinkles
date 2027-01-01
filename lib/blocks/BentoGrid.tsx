@@ -1,8 +1,8 @@
-import ArrowUpRight from 'lucide-solid/icons/arrow-up-right';
-import Check from 'lucide-solid/icons/check';
-import Heart from 'lucide-solid/icons/heart';
+import ArrowUpRight from '@lucide/solid/icons/arrow-up-right';
+import Check from '@lucide/solid/icons/check';
+import Heart from '@lucide/solid/icons/heart';
+import { dynamic } from '@solidjs/web';
 import { For, Show, createSignal } from 'solid-js';
-import { Dynamic } from 'solid-js/web';
 
 import { Badge, type BadgeVariant } from '../components/Badge';
 import { Button, type ButtonVariant } from '../components/Button';
@@ -10,7 +10,7 @@ import { cardIcon, cardSurface } from '../core/card';
 import { type FillStyle, FocusRing, Transition } from '../core/control';
 import { type Tone, ToneFill } from '../core/tone';
 import type { IconComponent } from '../types';
-import { cn } from '../utils';
+import { ariaValue, cn } from '../utils';
 
 /** Where the photo is anchored inside its tile, so the subject stays in frame as the tile changes shape. */
 export type BentoImagePosition = 'center' | 'top' | 'bottom' | 'left' | 'right';
@@ -249,6 +249,8 @@ function CardTile(props: CardTileProps) {
   const fill = () => props.card.fillStyle ?? 'bold';
   const bold = () => fill() === 'bold';
   const room = () => roomOf(props.slot);
+  const Icon = dynamic(() => props.card.icon);
+  const Heading = dynamic(() => `h${props.headingLevel}` as const);
 
   return (
     <div
@@ -261,17 +263,15 @@ function CardTile(props: CardTileProps) {
       <Show when={props.card.icon || props.card.badge}>
         <div class='flex items-start justify-between gap-3'>
           <Show when={props.card.icon}>
-            {(icon) => (
-              <span
-                aria-hidden='true'
-                class={cn(
-                  'flex size-10 shrink-0 items-center justify-center rounded-xl',
-                  cardIcon(tone(), fill())
-                )}
-              >
-                <Dynamic component={icon()} class='size-5' />
-              </span>
-            )}
+            <span
+              aria-hidden='true'
+              class={cn(
+                'flex size-10 shrink-0 items-center justify-center rounded-xl',
+                cardIcon(tone(), fill())
+              )}
+            >
+              <Icon class='size-5' />
+            </span>
           </Show>
           <Show when={props.card.badge}>
             <Badge
@@ -316,9 +316,7 @@ function CardTile(props: CardTileProps) {
             </p>
           </Show>
 
-          <Dynamic component={`h${props.headingLevel}`} class={Title}>
-            {props.card.title}
-          </Dynamic>
+          <Heading class={Title}>{props.card.title}</Heading>
         </div>
 
         <Show when={props.card.description || props.card.checklist?.length}>
@@ -405,6 +403,7 @@ function PhotoTile(props: PhotoTileProps) {
     setSaved(next);
     props.onFavoriteChange?.(props.image, next);
   };
+  const Heading = dynamic(() => `h${props.headingLevel}` as const);
 
   return (
     <figure
@@ -440,7 +439,7 @@ function PhotoTile(props: PhotoTileProps) {
       <Show when={props.favorites}>
         <button
           type='button'
-          aria-pressed={saved()}
+          aria-pressed={ariaValue(saved())}
           aria-label={`Save ${props.image.title ?? props.image.alt}`}
           onClick={toggle}
           class={cn(
@@ -467,9 +466,7 @@ function PhotoTile(props: PhotoTileProps) {
           )}
         >
           <Show when={props.image.title}>
-            <Dynamic component={`h${props.headingLevel}`} class={Title}>
-              {props.image.title}
-            </Dynamic>
+            <Heading class={Title}>{props.image.title}</Heading>
           </Show>
 
           <Show when={hasDetails()}>

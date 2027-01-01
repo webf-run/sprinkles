@@ -1,6 +1,6 @@
+import Quote from '@lucide/solid/icons/quote';
+import Star from '@lucide/solid/icons/star';
 import { cva } from 'class-variance-authority';
-import Quote from 'lucide-solid/icons/quote';
-import Star from 'lucide-solid/icons/star';
 import { For, Show } from 'solid-js';
 
 import { cardIcon, cardSurface } from '../core/card';
